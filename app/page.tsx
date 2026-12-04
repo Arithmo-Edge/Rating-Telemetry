@@ -260,7 +260,7 @@ export default function HomePage() {
             </Link>
           ))}
 
-          <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-slate-50/75 p-5 transition-colors hover:border-[#4F46E5]">
+          <div className="md:col-span-2 flex flex-col gap-3 rounded-xl border border-slate-200 bg-slate-50/75 p-5 transition-colors hover:border-[#4F46E5]">
             <div className="flex items-center justify-between gap-2">
               <div className="font-mono text-xs font-semibold tracking-wider text-[#4F46E5]">
                 SISTER FEDERATED PORTALS

@@ -1,8 +1,10 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
-import { CheckCircle2, Clock } from 'lucide-react';
+import Link from 'next/link';
+import { Award, CheckCircle2, Clock } from 'lucide-react';
 import {
+  ALL_ROUNDER_RANK_TIERS,
   HOME_SIMULATOR_ARENAS,
   HOME_SIMULATOR_PRESETS,
   computeAllRounderComposite,
@@ -208,6 +210,20 @@ export function MasterCompositeSimulator() {
 
   const forgePct = Math.min(100, Math.max(0, (result.overallAllRounder / 1500) * 100));
 
+  const allRounderRank = useMemo(() => {
+    const val = result.overallAllRounder;
+    if (val < 600) return ALL_ROUNDER_RANK_TIERS[0];
+    if (val < 900) return ALL_ROUNDER_RANK_TIERS[1];
+    if (val < 1200) return ALL_ROUNDER_RANK_TIERS[2];
+    if (val < 1500) return ALL_ROUNDER_RANK_TIERS[3];
+    if (val < 1800) return ALL_ROUNDER_RANK_TIERS[4];
+    if (val < 2100) return ALL_ROUNDER_RANK_TIERS[5];
+    if (val < 2400) return ALL_ROUNDER_RANK_TIERS[6];
+    if (val < 2700) return ALL_ROUNDER_RANK_TIERS[7];
+    if (val < 3000) return ALL_ROUNDER_RANK_TIERS[8];
+    return ALL_ROUNDER_RANK_TIERS[9];
+  }, [result.overallAllRounder]);
+
   const updateArenaValue = (index: number, field: 'gen' | 'exp', value: number) => {
     setActivePreset('');
     setArenas((prev) =>
@@ -276,12 +292,26 @@ export function MasterCompositeSimulator() {
               </div>
             </div>
 
-            <FormulaBox
+              <FormulaBox
               formula="Overall All-Rounder = Σ(5 Arenas) + 0.35×Champ + 0.50×Academy"
               copyText="Overall All-Rounder ELO = Sum(i=1 to 5)[Arena ELO_i] + (0.35 * Championship ELO) + (0.50 * Member Academy ELO)"
               copyLabel="Copied to clipboard"
               accent="cyan"
             />
+
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-indigo-200 bg-indigo-50/75 px-3.5 py-2">
+              <div className="flex items-center gap-2 font-mono text-xs">
+                <Award className="h-4 w-4 text-[#4F46E5] shrink-0" aria-hidden="true" />
+                <span className="text-[#475569]">Track #16 Rank ({allRounderRank.band}):</span>
+                <strong className="text-[#4F46E5]">{allRounderRank.title}</strong>
+              </div>
+              <Link
+                href="/tiers-and-ranks"
+                className="font-mono text-xs font-semibold text-[#0284C7] hover:underline whitespace-nowrap"
+              >
+                View Full 95+ Rank Matrix →
+              </Link>
+            </div>
           </div>
 
           <ArenaRadarPentagon axes={radarAxes} />

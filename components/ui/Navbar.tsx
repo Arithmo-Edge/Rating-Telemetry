@@ -14,7 +14,13 @@ import {
   X,
 } from 'lucide-react';
 import {
+  ACADEMY_DIVISIONS,
+  ACADEMY_MEMBER_RANK_TIERS,
+  ALL_ROUNDER_RANK_TIERS,
   CHAMPIONSHIP_CALIBRATION_CURVE,
+  CHAMPIONSHIP_RANK_TIERS,
+  CONTRIBUTION_RANK_TIERS,
+  CORE_ARENA_RANK_BANDS,
   DYNAMIC_EXPECTATION_MODELS,
   HQ_MERIT_LADDER,
   ROUTES,
@@ -140,6 +146,42 @@ export function Navbar() {
         title: `${b.handle} (${b.targetElo} ELO)`,
         subtitle: `${b.domain} · ${b.purpose}`,
         href: '/merit-elo#anti-farm-tester',
+      })),
+      ...CORE_ARENA_RANK_BANDS.map((band) => ({
+        kind: `Arena ${band.band}`,
+        title: `${band.nt} · ${band.alg} · ${band.geo} · ${band.comb} · ${band.mixed}`,
+        subtitle: `Arena Rank ELO = (General + Expert) / 2 · ${band.significance}`,
+        href: '/tiers-and-ranks#core-arenas-ranks',
+      })),
+      ...ALL_ROUNDER_RANK_TIERS.map((tier) => ({
+        kind: `Track #16 · ${tier.band}`,
+        title: tier.title,
+        subtitle: `All-Rounder Rank · ${tier.significance}`,
+        href: '/tiers-and-ranks#all-rounder-ranks',
+      })),
+      ...CHAMPIONSHIP_RANK_TIERS.map((tier) => ({
+        kind: `Track #17 · ${tier.band}`,
+        title: tier.title,
+        subtitle: `Championship Rank · ${tier.significance}`,
+        href: '/tiers-and-ranks#championship-ranks',
+      })),
+      ...CONTRIBUTION_RANK_TIERS.map((tier) => ({
+        kind: `Track #18 · ${tier.band}`,
+        title: tier.title,
+        subtitle: `Contribution Rank · ${tier.significance}`,
+        href: '/tiers-and-ranks#contribution-ranks',
+      })),
+      ...ACADEMY_DIVISIONS.map((div) => ({
+        kind: `Academy ${div.num}`,
+        title: `${div.num} — ${div.name} (${div.rangeLabel})`,
+        subtitle: `Group Academy Division · Cap ${div.capLabel}`,
+        href: '/tiers-and-ranks#academy-ranks',
+      })),
+      ...ACADEMY_MEMBER_RANK_TIERS.map((tier) => ({
+        kind: `Track #20 · ${tier.band}`,
+        title: tier.title,
+        subtitle: `Member Academy Rank · ${tier.significance}`,
+        href: '/tiers-and-ranks#academy-ranks',
       })),
     ];
 

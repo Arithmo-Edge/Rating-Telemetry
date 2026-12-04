@@ -1,11 +1,13 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
+import Link from 'next/link';
 import {
   CORE_FIVE_DOMAINS,
   SEGMENT_RATING_CAPS,
   TWENTY_ELO_TRACKS,
   computeArenaAverage,
+  resolveCoreArenaRankBand,
   resolveDivision,
 } from '@/data/telemetry-registry';
 import type { SegmentRatingCap } from '@/types/telemetry';
@@ -79,6 +81,17 @@ export function CoreArenasWorkspace() {
   const genSeg = resolveDivision(genElo, SEGMENT_RATING_CAPS);
   const expSeg = resolveDivision(expElo, SEGMENT_RATING_CAPS);
   const arenaSeg = resolveDivision(arenaAvg, SEGMENT_RATING_CAPS);
+  const arenaBand = resolveCoreArenaRankBand(arenaAvg);
+  const earnedArenaTitle =
+    selectedKey === 'number-theory'
+      ? arenaBand.nt
+      : selectedKey === 'algebra'
+        ? arenaBand.alg
+        : selectedKey === 'geometry'
+          ? arenaBand.geo
+          : selectedKey === 'combinatorics'
+            ? arenaBand.comb
+            : arenaBand.mixed;
 
   const activeVar =
     EXPECTATION_VARIABLES.find((v) => v.id === activeVarId) || EXPECTATION_VARIABLES[0];
@@ -221,6 +234,18 @@ export function CoreArenasWorkspace() {
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="text-[#475569]">Expert Segment:</span>
                   <strong className="text-[#4F46E5]">{formatSegmentText(expSeg, expElo)}</strong>
+                </div>
+                <div className="mt-1 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-indigo-200 bg-indigo-50/70 px-3 py-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-[#475569]">Arena Rank ({arenaBand.band}):</span>
+                    <strong className="text-[#4F46E5]">{earnedArenaTitle}</strong>
+                  </div>
+                  <Link
+                    href="/tiers-and-ranks#core-arenas-ranks"
+                    className="font-mono text-xs font-semibold text-[#0284C7] hover:underline whitespace-nowrap"
+                  >
+                    View Full 95+ Rank Matrix →
+                  </Link>
                 </div>
               </div>
             </div>

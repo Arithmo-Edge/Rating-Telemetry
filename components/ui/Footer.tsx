@@ -10,6 +10,7 @@ import {
   Code2,
   Compass,
   Copy,
+  Crown,
   ExternalLink,
   Home,
   Layers,
@@ -41,6 +42,8 @@ function getRouteIcon(id: RouteId) {
       return Users;
     case 'merit-elo':
       return ShieldCheck;
+    case 'tiers-and-ranks':
+      return Crown;
     default:
       return Compass;
   }

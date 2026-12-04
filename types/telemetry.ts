@@ -4,7 +4,8 @@ export type RouteId =
   | 'all-rounder'
   | 'championship-elo'
   | 'academy-elo'
-  | 'merit-elo';
+  | 'merit-elo'
+  | 'tiers-and-ranks';
 
 export type TrackCategory =
   | 'General Arena'
@@ -166,4 +167,70 @@ export interface AntiFarmLockResult {
   diff: number;
   badge: string;
   ruleText: string;
+}
+
+export type RankTierVisualTone =
+  | 'slate'
+  | 'cyan'
+  | 'indigo'
+  | 'emerald'
+  | 'violet'
+  | 'gold';
+
+export interface CoreArenaRankBand {
+  band: string;
+  min: number;
+  max: number;
+  nt: string;
+  alg: string;
+  geo: string;
+  comb: string;
+  mixed: string;
+  significance: string;
+  gateNote?: string;
+  tone: RankTierVisualTone;
+}
+
+export interface CoreArenaTierDetail {
+  band: string;
+  min: number;
+  max: number;
+  title: string;
+  meaning: string;
+  milestone: string;
+  tone: RankTierVisualTone;
+  isForgeGate?: boolean;
+}
+
+export interface CoreArenaDeepProfile {
+  key: 'number-theory' | 'algebra' | 'geometry' | 'combinatorics' | 'mixed';
+  num: string;
+  shortLabel: string;
+  name: string;
+  generalTrack: string;
+  expertTrack: string;
+  arenaTrack: string;
+  formulaText: string;
+  mechanicsSummary: string;
+  expectationNote: string;
+  tiers: CoreArenaTierDetail[];
+}
+
+export interface MacroRankTier {
+  band: string;
+  title: string;
+  significance: string;
+  gateOrPerk?: string;
+  highlight?: boolean;
+}
+
+export interface MacroOverviewSummaryRow {
+  trackLabel: string;
+  trackTitle: string;
+  tierCountLabel: string;
+  rangeLabel: string;
+  formulaAndSeed: string;
+  keyHighlights: string;
+  anchorId: string;
+  accent: 'cyan' | 'indigo' | 'emerald' | 'amber' | 'violet';
 }
