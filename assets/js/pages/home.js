@@ -435,11 +435,9 @@ function render() {
     }
 
     if (outWc && outWcDetail) {
-      outWc.textContent = result.worldCupReady ? 'Top 128 Ready' : 'Qualifying';
-      outWc.className = `ae-stat-value ${result.worldCupReady ? 'text-cyan' : 'text-amber'}`;
-      outWcDetail.textContent = result.worldCupReady
-        ? `Above 2250.0 Top 128 World Cup seeding cutoff (+${(result.overallAllRounder - 2250).toFixed(1)})`
-        : `${(2250 - result.overallAllRounder).toFixed(1)} ELO below Top 128 World Cup threshold`;
+      outWc.textContent = result.forgeEligible ? 'Contending' : 'Top 128 Cut';
+      outWc.className = `ae-stat-value ${result.forgeEligible ? 'text-cyan' : 'text-amber'}`;
+      outWcDetail.textContent = 'Top 128 on the Overall All-Rounder ELO leaderboard qualify annually';
     }
   }
 

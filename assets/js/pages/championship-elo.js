@@ -1,5 +1,5 @@
 import { initLayout } from '../core/layout.js';
-import { CHAMPIONSHIP_CONTESTS, computeExpectedScore } from '../core/data.js';
+import { CHAMPIONSHIP_CALIBRATION_CURVE } from '../core/data.js';
 
 initLayout();
 
@@ -8,109 +8,253 @@ const app = document.getElementById('app-root');
 if (app) {
   app.innerHTML = `
     <div class="ae-container">
-      <section class="ae-section ae-section-amber">
-        <div class="ae-kicker">ROUTE 04 · TRACK #17 CHAMPIONSHIP</div>
-        <h1 class="ae-h1">Championship ELO &amp; 500-Seed Calibration</h1>
+      <!-- 1. HERO & TELEMETRY OVERVIEW -->
+      <section id="champ-hero" class="ae-section ae-section-amber">
+        <div class="ae-kicker">ROUTE 04 · TRACK #17 · FLAGSHIP TOURNAMENT TELEMETRY</div>
+        <h1 class="ae-h1">04. Championship ELO &amp; 500-Seed Calibration (Track #17)</h1>
         <p class="ae-lead">
-          Track #17 initializes every competitor at a calibrated 500 seed and tracks performance across Contests #1–#6. Final Championship ELO feeds 35% weight directly into Track #16 Overall All-Rounder and Mixed Arena (#05) Expectation.
+          High-stakes flagship tournament telemetry for Saturday National/Seasonal Championships and periodic Sunday Mega Contests.
         </p>
-        <div class="ae-btn-row">
-          <a href="../" class="ae-btn ae-btn-ghost">← Back to Hub</a>
-          <a href="../academy-elo/" class="ae-btn ae-btn-primary">20th Academy ELO →</a>
-        </div>
-      </section>
 
-      <section id="seed-simulator" class="ae-section ae-section-cyan">
-        <h2 class="ae-h2">
-          Contests #1–#6 Calibration Simulator
-          <a href="#seed-simulator" class="ae-h2-anchor" aria-label="Anchor to Seed Simulator">#</a>
-        </h2>
         <div class="ae-grid-2x2">
           <div class="ae-card">
-            <div class="ae-control-row">
-              <div class="ae-control-head">
-                <label for="ch-pre">Current Championship ELO (Seed 500)</label>
-                <span id="ch-pre-val" class="font-mono text-cyan tabular-nums">500</span>
-              </div>
-              <input id="ch-pre" type="range" min="200" max="1500" step="10" value="500" class="ae-range" />
-            </div>
-            <div class="ae-control-row">
-              <div class="ae-control-head">
-                <label for="ch-field">Contest Field Median ELO</label>
-                <span id="ch-field-val" class="font-mono text-violet tabular-nums">580</span>
-              </div>
-              <input id="ch-field" type="range" min="200" max="1500" step="10" value="580" class="ae-range" />
-            </div>
-            <div class="ae-control-row">
-              <div class="ae-control-head">
-                <label for="ch-score">Contest Normalized Score (0.0 – 1.0)</label>
-                <span id="ch-score-val" class="font-mono text-emerald tabular-nums">0.75</span>
-              </div>
-              <input id="ch-score" type="range" min="0" max="1" step="0.05" value="0.75" class="ae-range" />
-            </div>
-          </div>
-
-          <div class="ae-card">
-            <div class="ae-kicker">POST-CONTEST TELEMETRY</div>
-            <div class="ae-stat-value" id="ch-post-out">512.8</div>
-            <div class="ae-meta-line font-mono" id="ch-delta-out">Δ +12.8 ELO · All-Rounder (35%): +179.5</div>
+            <div class="ae-kicker">COVERED FLAGSHIP EVENTS</div>
+            <h3 class="ae-card-title">National Championships &amp; Sunday Mega Contests</h3>
             <p class="ae-card-body">
-              Calibrated with Contest #1–#6 dynamic K-attenuation (K=36 opening down to K=22 finale).
+              Governs Saturday National &amp; Seasonal Championships (such as the <strong style="color:#f8fafc;">21–22 December BdMO Warm-Up Championship</strong>) and periodic Sunday Mega Contests (such as <strong style="color:#f8fafc;">The Infinite Gauntlet</strong>).
+            </p>
+          </div>
+          <div class="ae-card">
+            <div class="ae-kicker">ALL-ROUNDER CROSS-FEED</div>
+            <div class="ae-stat-value text-amber">35% Weight</div>
+            <p class="ae-card-body">
+              Exactly <span class="font-mono text-amber">35% (0.35 × Championship ELO)</span> feeds directly into <a href="../all-rounder/" class="text-cyan" style="text-decoration:underline;">Track #16 (Overall All-Rounder ELO)</a>.
             </p>
           </div>
         </div>
+
+        <div class="ae-btn-row">
+          <a href="#calibration-curve" class="ae-btn ae-btn-primary">Inspect 500-Seed Calibration Curve</a>
+          <a href="../all-rounder/" class="ae-btn ae-btn-secondary">← 03. All-Rounder &amp; World Cup</a>
+          <a href="../" class="ae-btn ae-btn-ghost">01. Home</a>
+        </div>
       </section>
 
-      <section id="contest-schedule" class="ae-section ae-section-violet">
+      <!-- 2. THE 500-SEED BACKEND CALIBRATION CURVE -->
+      <section id="calibration-curve" class="ae-section ae-section-cyan">
         <h2 class="ae-h2">
-          6-Contest Calibration Schedule
-          <a href="#contest-schedule" class="ae-h2-anchor" aria-label="Anchor to Schedule">#</a>
+          The 500-Seed Backend Calibration Curve
+          <a href="#calibration-curve" class="ae-h2-anchor" aria-label="Anchor to Calibration Curve">#</a>
         </h2>
+        <p class="ae-lead">
+          Track #17 separates public display initialization from backend mathematical expectation across a solver's opening 6 flagship championships.
+        </p>
+
         <div class="ae-grid-2x2">
-          ${CHAMPIONSHIP_CONTESTS.map(
-            (c) => `
-            <div class="ae-card">
+          <div class="ae-card">
+            <div class="ae-kicker">FRONTEND DISPLAY</div>
+            <div class="ae-stat-value text-cyan">Starts at 0</div>
+            <p class="ae-card-body">
+              Starts visibly at <span class="font-mono text-cyan">0</span> on a solver's public profile before their first championship round.
+            </p>
+          </div>
+          <div class="ae-card">
+            <div class="ae-kicker">BACKEND CALIBRATION ENGINE</div>
+            <div class="ae-stat-value text-violet">500 Invisible Seed</div>
+            <p class="ae-card-body">
+              Calibrates the solver across their first <span class="font-mono text-violet">6 championships</span> against an invisible <span class="font-mono text-violet">500 System Expectation Seed</span> to prevent artificial rating spikes while converging rapidly to true championship strength.
+            </p>
+          </div>
+        </div>
+
+        <div class="ae-card" style="border-color:rgba(0,240,255,0.28);">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+            <div>
+              <div class="ae-kicker">CANONICAL RAMP-UP CURVE VISUALIZATION</div>
+              <h3 class="ae-card-title">Consistent-Performer 6-Contest Calibration Window</h3>
+            </div>
+            <div class="ae-filter-bar" id="curve-step-buttons">
+              ${CHAMPIONSHIP_CALIBRATION_CURVE.map(
+                (pt) => `
+                <button type="button" class="ae-filter-tab ${pt.step === 6 ? 'active' : ''}" data-step="${pt.step}">
+                  ${pt.label}
+                </button>
+              `,
+              ).join('')}
+            </div>
+          </div>
+
+          <div id="curve-svg-host" style="width:100%; overflow:hidden;"></div>
+
+          <div class="ae-grid-2x2" style="padding-top:10px; border-top:1px solid rgba(148,163,184,0.16);">
+            <div>
+              <div class="ae-kicker" id="insp-label">CONTEST #6 · FULLY CALIBRATED</div>
+              <div class="ae-stat-value text-cyan" id="insp-elo">564</div>
+              <p class="ae-card-body" id="insp-note"></p>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:8px; justify-content:center;">
               <div class="ae-meta-line font-mono">
-                <span class="text-amber">${c.code}</span>
-                <span>·</span>
-                <span>Seed ${c.seedBase}</span>
-                <span>·</span>
-                <span>K=${c.kWeight}</span>
+                <span style="color:#94a3b8;">Backend Calibration Anchor:</span>
+                <strong class="text-violet">500 System Expectation Seed</strong>
               </div>
-              <h3 class="ae-card-title">${c.name}</h3>
-              <p class="ae-card-body">${c.description}</p>
-              <div class="font-mono" style="font-size:0.78rem; color:#94a3b8;">
-                Minimum Floor Threshold: ${c.floorThreshold} ELO
+              <div class="ae-meta-line font-mono">
+                <span style="color:#94a3b8;">Track #16 Cross-Feed (0.35 × ELO):</span>
+                <strong id="insp-feed" class="text-amber">+197.4 All-Rounder ELO</strong>
+              </div>
+              <div class="ae-meta-line font-mono">
+                <span style="color:#94a3b8;">Calibration Phase:</span>
+                <strong id="insp-phase" class="text-emerald">Fully Calibrated</strong>
               </div>
             </div>
-          `,
-          ).join('')}
+          </div>
+
+          <p class="ae-card-body font-mono" style="font-size:0.8rem; color:#94a3b8; border-top:1px solid rgba(148,163,184,0.12); padding-top:12px;">
+            Canonical consistent-performer benchmark curve: Pre-Round: 0 → Contest #1: 118 → Contest #2: 245 → Contest #3: 362 → Contest #4: 448 → Contest #6: 564 (with Contest #5: 510 as the interpolated transition step toward full 500-seed calibration).
+          </p>
+        </div>
+
+        <div class="ae-table-wrap">
+          <table class="ae-table">
+            <thead>
+              <tr>
+                <th>Stage</th>
+                <th class="ae-num">Frontend Display ELO</th>
+                <th class="ae-num">Backend Seed</th>
+                <th class="ae-num">0.35 × All-Rounder Feed</th>
+                <th>Calibration Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${CHAMPIONSHIP_CALIBRATION_CURVE.map(
+                (pt) => `
+                <tr>
+                  <td><strong style="color:#ffffff;">${pt.label}</strong></td>
+                  <td class="ae-num text-cyan">${pt.displayElo}</td>
+                  <td class="ae-num text-violet">${pt.backendSeed}</td>
+                  <td class="ae-num text-amber">+${(pt.displayElo * 0.35).toFixed(1)}</td>
+                  <td>${pt.phase}</td>
+                </tr>
+              `,
+              ).join('')}
+            </tbody>
+          </table>
         </div>
       </section>
     </div>
   `;
 
-  const preEl = document.getElementById('ch-pre');
-  const fieldEl = document.getElementById('ch-field');
-  const scoreEl = document.getElementById('ch-score');
+  let selectedStep = 6;
 
-  function updateChamp() {
-    const pre = Number(preEl?.value || 500);
-    const field = Number(fieldEl?.value || 580);
-    const score = Number(scoreEl?.value || 0.75);
-    const expected = computeExpectedScore(pre, field);
-    const delta = 32 * (score - expected);
-    const post = pre + delta;
-    document.getElementById('ch-pre-val').textContent = String(pre);
-    document.getElementById('ch-field-val').textContent = String(field);
-    document.getElementById('ch-score-val').textContent = score.toFixed(2);
-    document.getElementById('ch-post-out').textContent = post.toFixed(1);
-    document.getElementById('ch-delta-out').textContent =
-      `Δ ${delta >= 0 ? '+' : ''}${delta.toFixed(1)} ELO · All-Rounder (35%): +${(post * 0.35).toFixed(1)}`;
+  function renderCurveSvg() {
+    const host = document.getElementById('curve-svg-host');
+    if (!host) return;
+
+    const w = 780;
+    const h = 260;
+    const padL = 56;
+    const padR = 32;
+    const padT = 26;
+    const padB = 40;
+    const plotW = w - padL - padR;
+    const plotH = h - padT - padB;
+    const maxY = 640;
+
+    const xAt = (i) => padL + (i / (CHAMPIONSHIP_CALIBRATION_CURVE.length - 1)) * plotW;
+    const yAt = (val) => padT + plotH - (val / maxY) * plotH;
+
+    const linePath = CHAMPIONSHIP_CALIBRATION_CURVE.map(
+      (pt, i) => `${i === 0 ? 'M' : 'L'} ${xAt(i).toFixed(1)} ${yAt(pt.displayElo).toFixed(1)}`,
+    ).join(' ');
+
+    const areaPath = `${linePath} L ${xAt(CHAMPIONSHIP_CALIBRATION_CURVE.length - 1).toFixed(1)} ${yAt(0).toFixed(1)} L ${xAt(0).toFixed(1)} ${yAt(0).toFixed(1)} Z`;
+
+    const ySeed = yAt(500);
+    const yGrid = [0, 150, 300, 450, 600];
+
+    host.innerHTML = `
+      <svg viewBox="0 0 ${w} ${h}" style="width:100%; height:auto; display:block;" role="img" aria-label="Canonical 500-Seed Championship Calibration Ramp-Up Curve">
+        <defs>
+          <linearGradient id="champCurveFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="#00f0ff" stop-opacity="0.0" />
+          </linearGradient>
+        </defs>
+
+        ${yGrid
+          .map((tick) => {
+            const y = yAt(tick);
+            return `
+            <line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="rgba(148,163,184,0.14)" stroke-width="1" />
+            <text x="${padL - 10}" y="${y + 4}" text-anchor="end" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11">${tick}</text>
+          `;
+          })
+          .join('')}
+
+        <!-- Invisible 500 System Expectation Seed Reference -->
+        <line x1="${padL}" y1="${ySeed}" x2="${w - padR}" y2="${ySeed}" stroke="#8b5cf6" stroke-width="1.5" stroke-dasharray="6 4" />
+        <text x="${w - padR}" y="${ySeed - 7}" text-anchor="end" fill="#a78bfa" font-family="JetBrains Mono, monospace" font-size="11">
+          Invisible Backend Seed: 500
+        </text>
+
+        <path d="${areaPath}" fill="url(#champCurveFill)" />
+        <path d="${linePath}" fill="none" stroke="#00f0ff" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" />
+
+        ${CHAMPIONSHIP_CALIBRATION_CURVE.map((pt, i) => {
+          const cx = xAt(i);
+          const cy = yAt(pt.displayElo);
+          const active = pt.step === selectedStep;
+          return `
+            <g class="curve-pt" data-step="${pt.step}" style="cursor:pointer;">
+              <circle cx="${cx}" cy="${cy}" r="${active ? 6.5 : 4.5}" fill="${active ? '#f59e0b' : '#00f0ff'}" stroke="#050814" stroke-width="2" />
+              <text x="${cx}" y="${cy - 12}" text-anchor="middle" fill="${active ? '#fcd34d' : '#e2e8f0'}" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">
+                ${pt.displayElo}
+              </text>
+              <text x="${cx}" y="${h - 12}" text-anchor="middle" fill="${active ? '#00f0ff' : '#94a3b8'}" font-family="JetBrains Mono, monospace" font-size="10.5">
+                ${pt.label}
+              </text>
+            </g>
+          `;
+        }).join('')}
+      </svg>
+    `;
+
+    host.querySelectorAll('.curve-pt').forEach((node) => {
+      node.addEventListener('click', () => {
+        selectedStep = Number(node.getAttribute('data-step'));
+        syncInspection();
+      });
+      node.addEventListener('mouseenter', () => {
+        selectedStep = Number(node.getAttribute('data-step'));
+        syncInspection();
+      });
+    });
   }
 
-  preEl?.addEventListener('input', updateChamp);
-  fieldEl?.addEventListener('input', updateChamp);
-  scoreEl?.addEventListener('input', updateChamp);
-  updateChamp();
+  function syncInspection() {
+    const pt =
+      CHAMPIONSHIP_CALIBRATION_CURVE.find((p) => p.step === selectedStep) ||
+      CHAMPIONSHIP_CALIBRATION_CURVE[CHAMPIONSHIP_CALIBRATION_CURVE.length - 1];
+
+    document.querySelectorAll('#curve-step-buttons .ae-filter-tab').forEach((btn) => {
+      btn.classList.toggle('active', Number(btn.getAttribute('data-step')) === selectedStep);
+    });
+
+    document.getElementById('insp-label').textContent = `${pt.label.toUpperCase()} · ${pt.phase.toUpperCase()}`;
+    document.getElementById('insp-elo').textContent = String(pt.displayElo);
+    document.getElementById('insp-note').textContent = pt.note;
+    document.getElementById('insp-feed').textContent =
+      `+${(pt.displayElo * 0.35).toFixed(1)} All-Rounder ELO`;
+    document.getElementById('insp-phase').textContent = pt.phase;
+
+    renderCurveSvg();
+  }
+
+  document.querySelectorAll('#curve-step-buttons .ae-filter-tab').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      selectedStep = Number(btn.getAttribute('data-step'));
+      syncInspection();
+    });
+  });
+
+  syncInspection();
 }

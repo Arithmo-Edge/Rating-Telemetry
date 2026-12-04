@@ -128,8 +128,8 @@ export const TWENTY_ELO_TRACKS = [
   { id: 14, code: 'TRK-14', category: 'Arena Average', name: 'Combinatorics & Permutation Arena ELO', domain: '#04 Combinatorics & Permutation', startSeed: 100, formula: 'Arena ELO = (General ELO + Expert ELO) / 2 · Initial: (200 + 0) / 2 = 100', route: 'core-arenas/' },
   { id: 15, code: 'TRK-15', category: 'Arena Average', name: 'Mixed Mathematical Olympiad Arena ELO', domain: '#05 Mixed Mathematical Olympiad', startSeed: 100, formula: 'Arena ELO = (General ELO + Expert ELO) / 2 · Initial: (200 + 0) / 2 = 100', route: 'core-arenas/' },
 
-  { id: 16, code: 'TRK-16', category: 'Composite Macro', name: 'Overall All-Rounder ELO', domain: 'Global Standing', startSeed: 500, formula: 'Sum(5 Arenas) + 0.35 × Championship ELO + 0.50 × Member Academy ELO', route: 'all-rounder/' },
-  { id: 17, code: 'TRK-17', category: 'Championship', name: 'Championship ELO', domain: 'Contests #1–#6', startSeed: 500, formula: 'Calibrated vs 500 Seed across Contests #1–#6 (35% All-Rounder weight)', route: 'championship-elo/' },
+  { id: 16, code: 'TRK-16', category: 'Composite Macro', name: 'Overall All-Rounder ELO', domain: 'Global Standing', startSeed: 500, formula: 'Σ (i=1 to 5) [Arena ELO_i] + (0.35 × Championship ELO) + (0.50 × Member Academy ELO)', route: 'all-rounder/' },
+  { id: 17, code: 'TRK-17', category: 'Championship', name: 'Championship ELO', domain: 'Contests #1–#6', startSeed: 0, formula: 'Frontend starts at 0 · Calibrated across 6 championships vs invisible 500 seed (35% All-Rounder weight)', route: 'championship-elo/' },
   { id: 18, code: 'TRK-18', category: 'Ecosystem Merit', name: 'Contribution ELO', domain: 'Problem Authorship', startSeed: 0, formula: 'Wallet Milestones: +50 (Approved), +100 (Verified), +250 (Featured), +500 (Grand)', route: 'merit-elo/' },
   { id: 19, code: 'TRK-19', category: 'Ecosystem Merit', name: 'HQ (High Quality) ELO', domain: 'Editorial Rigor', startSeed: 100, formula: '5-Tier Merit Ladder starting at 100 based on editorial & proof polish', route: 'merit-elo/' },
   { id: 20, code: 'TRK-20', category: 'Academy Dual-Layer', name: 'Academy ELO (Group + Member)', domain: 'Cohort Telemetry', startSeed: 0, formula: 'Dual-Layer: Group Academy ELO + Member Academy ELO (50% All-Rounder weight)', route: 'academy-elo/' },
@@ -182,13 +182,14 @@ export const HQ_MERIT_LADDER = [
   { tier: 5, title: 'Tier 5 · Laureate Standard', range: '950+ HQ', multiplier: '1.75x', criteria: 'Canonical reference standard endorsed by Olympiad Edge.' },
 ];
 
-export const CHAMPIONSHIP_CONTESTS = [
-  { num: 1, code: 'CMP-01', name: 'Contest #1 · Opening Qualifier', seedBase: 500, kWeight: 36, floorThreshold: 420, description: 'Initial calibration against 500 Championship seed.' },
-  { num: 2, code: 'CMP-02', name: 'Contest #2 · Algebraic Sprint', seedBase: 500, kWeight: 32, floorThreshold: 460, description: 'First momentum adjustment with Last-6 Form blend.' },
-  { num: 3, code: 'CMP-03', name: 'Contest #3 · Mid-Season Cut', seedBase: 500, kWeight: 28, floorThreshold: 500, description: 'Separates 1500+ Forge contenders from provisional pool.' },
-  { num: 4, code: 'CMP-04', name: 'Contest #4 · Proof Endurance', seedBase: 500, kWeight: 26, floorThreshold: 540, description: 'Weighted SymPy + human rubric verification round.' },
-  { num: 5, code: 'CMP-05', name: 'Contest #5 · World Cup Seeding', seedBase: 500, kWeight: 24, floorThreshold: 580, description: 'Locks Top 128 World Cup bracket seed positions.' },
-  { num: 6, code: 'CMP-06', name: 'Contest #6 · Grand Championship', seedBase: 500, kWeight: 22, floorThreshold: 620, description: 'Season finale contributing 35% weight to Overall All-Rounder.' },
+export const CHAMPIONSHIP_CALIBRATION_CURVE = [
+  { step: 0, label: 'Pre-Round', displayElo: 0, backendSeed: 500, phase: 'Initial public state', note: 'Public profile displays 0 while backend holds invisible 500 System Expectation Seed.' },
+  { step: 1, label: 'Contest #1', displayElo: 118, backendSeed: 500, phase: 'Calibration Round 1 of 6', note: 'First flagship championship settled against invisible 500 seed.' },
+  { step: 2, label: 'Contest #2', displayElo: 245, backendSeed: 500, phase: 'Calibration Round 2 of 6', note: 'Consistent performance ramps visible Championship ELO without artificial spikes.' },
+  { step: 3, label: 'Contest #3', displayElo: 362, backendSeed: 500, phase: 'Calibration Round 3 of 6', note: 'Mid-window convergence toward the invisible 500 System Expectation Seed.' },
+  { step: 4, label: 'Contest #4', displayElo: 448, backendSeed: 500, phase: 'Calibration Round 4 of 6', note: 'Approaching full backend expectation parity.' },
+  { step: 5, label: 'Contest #5', displayElo: 510, backendSeed: 500, phase: 'Interpolated Transition Step', note: 'Interpolated transition step toward full 500-seed calibration.' },
+  { step: 6, label: 'Contest #6', displayElo: 564, backendSeed: 500, phase: 'Fully Calibrated', note: 'Fully Calibrated against the 500-seed after 6 championships.' },
 ];
 
 export function computeArenaAverage(generalElo, expertElo) {
@@ -199,18 +200,22 @@ export function computeAllRounderComposite({
   arenaAverages,
   championshipElo,
   memberAcademyElo,
+  cleanMatches = 6,
 }) {
   const arenaSum = arenaAverages.reduce((acc, v) => acc + Number(v), 0);
   const champContrib = 0.35 * Number(championshipElo);
   const academyContrib = 0.5 * Number(memberAcademyElo);
   const total = arenaSum + champContrib + academyContrib;
+  const eloMet = total >= 1500;
+  const cleanMet = Number(cleanMatches) >= 6;
   return {
     arenaSum: Number(arenaSum.toFixed(1)),
     champContrib: Number(champContrib.toFixed(1)),
     academyContrib: Number(academyContrib.toFixed(1)),
     overallAllRounder: Number(total.toFixed(1)),
-    forgeEligible: total >= 1500,
-    worldCupReady: total >= 2250,
+    forgeEloMet: eloMet,
+    forgeCleanMet: cleanMet,
+    forgeEligible: eloMet && cleanMet,
   };
 }
 

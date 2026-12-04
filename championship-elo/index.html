@@ -5,25 +5,36 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="root-path" content="../" />
     <meta name="active-route" content="championship-elo" />
-    <title>Championship &amp; 500-Seed | Arithmo-Edge 20-ELO Hub</title>
+    <title>04. Championship ELO &amp; 500-Seed Calibration (Track #17) | Arithmo-Edge</title>
     <meta
       name="description"
-      content="Track #17 Championship ELO calibrated against the 500-Seed baseline across Contests #1-#6, feeding 35% weight into Overall All-Rounder."
+      content="High-stakes flagship tournament telemetry (Track #17) for Saturday National/Seasonal Championships and Sunday Mega Contests, calibrating Frontend 0 against an invisible 500 System Expectation Seed over 6 championships."
     />
+    <meta
+      name="keywords"
+      content="Arithmo-Edge, Track 17, Championship ELO, 500-Seed Calibration, BdMO Warm-Up Championship, The Infinite Gauntlet, Olympiad Edge"
+    />
+    <meta name="author" content="Rayaan Tasnim (@rayaantasnim), Jalees Habib (@jaleeshabib)" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://rayaantasnim.github.io/Rating-Telemetry/championship-elo/" />
     <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg" />
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Arithmo-Edge: 20-ELO Rating Telemetry Hub" />
-    <meta property="og:title" content="Championship & 500-Seed | Arithmo-Edge" />
-    <meta property="og:description" content="500-Seed calibration schedule and interactive simulator across Contests #1-#6." />
+    <meta property="og:title" content="04. Championship ELO & 500-Seed Calibration (Track #17) | Arithmo-Edge" />
+    <meta
+      property="og:description"
+      content="Frontend display starts at 0 while backend calibrates across the first 6 championships against an invisible 500 System Expectation Seed. 35% feeds Track #16 Overall All-Rounder."
+    />
     <meta property="og:url" content="https://rayaantasnim.github.io/Rating-Telemetry/championship-elo/" />
     <meta property="og:image" content="https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg?auto=compress&cs=tinysrgb&w=1400" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Championship & 500-Seed | Arithmo-Edge" />
-    <meta name="twitter:description" content="Track #17 Championship ELO calibrated vs 500 seed across Contests #1-#6." />
+    <meta name="twitter:title" content="04. Championship ELO & 500-Seed Calibration (Track #17) | Arithmo-Edge" />
+    <meta
+      name="twitter:description"
+      content="Canonical 6-championship ramp-up curve: Pre-Round 0 -> #1: 118 -> #2: 245 -> #3: 362 -> #4: 448 -> #5: 510 -> #6: 564."
+    />
     <meta name="twitter:image" content="https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg?auto=compress&cs=tinysrgb&w=1400" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -33,16 +44,43 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="../assets/css/theme.css" />
+    <link rel="modulepreload" href="../assets/js/core/data.js" />
+    <link rel="modulepreload" href="../assets/js/core/layout.js" />
 
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@graph": [
           {
-            "@type": "WebPage",
-            "name": "Championship & 500-Seed | Arithmo-Edge",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "01. Home — Arithmo-Edge: 20-ELO Rating Telemetry Hub",
+                "item": "https://rayaantasnim.github.io/Rating-Telemetry/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "04. Championship & 500-Seed",
+                "item": "https://rayaantasnim.github.io/Rating-Telemetry/championship-elo/"
+              }
+            ]
+          },
+          {
+            "@type": "TechArticle",
+            "headline": "04. Championship ELO & 500-Seed Calibration (Track #17)",
             "url": "https://rayaantasnim.github.io/Rating-Telemetry/championship-elo/",
-            "description": "Track #17 Championship ELO calibrated vs 500 seed across Contests #1-#6."
+            "author": [
+              { "@type": "Person", "name": "Rayaan Tasnim", "alternateName": "@rayaantasnim" },
+              { "@type": "Person", "name": "Jalees Habib", "alternateName": "@jaleeshabib" }
+            ],
+            "publisher": {
+              "@type": "Organization",
+              "name": "Olympiad Edge"
+            },
+            "description": "Track #17 Championship ELO telemetry covering Saturday National/Seasonal Championships and Sunday Mega Contests, 500-Seed dual-state calibration curve (0 -> 118 -> 245 -> 362 -> 448 -> 510 -> 564), and 35% cross-feed into Track #16."
           }
         ]
       }
@@ -52,8 +90,10 @@
     <main id="app-root"></main>
     <noscript>
       <div style="max-width:960px; margin:40px auto; padding:24px; font-family:sans-serif; color:#f1f5f9;">
-        <h1>Championship &amp; 500-Seed — Arithmo-Edge</h1>
-        <p>Track #17 Championship ELO initializes at 500 across Contests #1-#6 and contributes 35% to Overall All-Rounder. <a href="../">Return Home</a>.</p>
+        <h1>04. Championship ELO &amp; 500-Seed Calibration (Track #17)</h1>
+        <p>High-stakes flagship tournament telemetry for Saturday National/Seasonal Championships (such as the 21-22 December BdMO Warm-Up Championship) and periodic Sunday Mega Contests (such as The Infinite Gauntlet). Exactly 35% (0.35 × Championship ELO) feeds directly into Track #16 (Overall All-Rounder ELO).</p>
+        <p>Dual-State 500-Seed Calibration: Frontend Display starts visibly at 0; Backend Calibration Engine calibrates across the first 6 championships against an invisible 500 System Expectation Seed. Canonical progression: Pre-Round 0, Contest #1: 118, Contest #2: 245, Contest #3: 362, Contest #4: 448, Contest #5: 510, Contest #6: 564 (Fully Calibrated).</p>
+        <p><a href="../">01. Home</a> | <a href="../all-rounder/">03. All-Rounder &amp; World Cup</a> | <a href="../academy-elo/">05. 20th Academy ELO</a></p>
       </div>
     </noscript>
     <script type="module" src="../assets/js/pages/championship-elo.js"></script>
