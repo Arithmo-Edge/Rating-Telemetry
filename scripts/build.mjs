@@ -21,6 +21,7 @@ const COPY_ITEMS = [
   'academy-elo',
   'merit-elo',
   'assets',
+  'favicon.ico',
   'robots.txt',
   'sitemap.xml',
 ];

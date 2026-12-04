@@ -27,6 +27,9 @@ const JS_FILES = [
 
 const REQUIRED_DOCS = [
   'README.md',
+  'favicon.ico',
+  'assets/img/favicon.ico',
+  'public/favicon.ico',
   'sitemap.xml',
   'robots.txt',
   'public/sitemap.xml',

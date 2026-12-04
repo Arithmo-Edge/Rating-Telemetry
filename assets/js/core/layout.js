@@ -89,7 +89,7 @@ export function initLayout() {
   navbar.className = 'ae-navbar';
   navbar.innerHTML = `
     <a href="${root}" class="ae-brand" aria-label="Arithmo-Edge Home">
-      <img src="${root}assets/img/favicon.svg" alt="Arithmo-Edge Echo Emblem" class="ae-brand-icon" width="36" height="36" />
+      <img src="${root}assets/img/favicon.ico" alt="Arithmo-Edge Echo Emblem" class="ae-brand-icon" width="36" height="36" />
       <span class="ae-brand-text">
         <span class="ae-brand-line1">ARITHMO-EDGE<span class="ae-brand-dot"> ·</span></span>
         <span class="ae-brand-line2">20-ELO RATING TELEMETRY</span>
