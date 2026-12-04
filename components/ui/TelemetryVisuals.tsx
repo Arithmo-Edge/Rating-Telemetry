@@ -76,13 +76,15 @@ export function SafeTelemetryImage({
   const [errored, setErrored] = useState(false);
   const meta = IMAGE_MAP[imageKey];
 
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
+
   if (errored) {
     return <GeometricSvgFallback variant={imageKey} />;
   }
 
   return (
     <img
-      src={meta.src}
+      src={`${basePath}${meta.src}`}
       alt={meta.alt}
       onError={() => setErrored(true)}
       className={`h-full w-full object-cover ${className}`}

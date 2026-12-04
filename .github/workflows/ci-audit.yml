@@ -18,8 +18,24 @@ jobs:
         with:
           node-version: 22
 
-      - name: Run JS syntax, SEO, JSON-LD, and route integrity audit
-        run: npm run lint
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
 
-      - name: Verify static distribution build
-        run: npm run build
+      - name: Run TypeScript typecheck and route integrity audit
+        run: |
+          npx next typegen
+          npm run lint
+
+      - name: Verify Next.js static export build
+        env:
+          GITHUB_PAGES: 'true'
+        run: |
+          npm run build
+          test -f out/index.html
+          test -f out/core-arenas/index.html
+          test -f out/all-rounder/index.html
+          test -f out/championship-elo/index.html
+          test -f out/academy-elo/index.html
+          test -f out/merit-elo/index.html
+          test -f out/sitemap.xml
+          test -f out/robots.txt

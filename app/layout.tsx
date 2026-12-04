@@ -57,10 +57,16 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: '/assets/img/favicon.svg', type: 'image/svg+xml' },
-      { url: '/assets/img/favicon.ico', type: 'image/x-icon' },
+      {
+        url: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/assets/img/favicon.svg`,
+        type: 'image/svg+xml',
+      },
+      {
+        url: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/assets/img/favicon.ico`,
+        type: 'image/x-icon',
+      },
     ],
-    shortcut: '/favicon.ico',
+    shortcut: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/favicon.ico`,
   },
   openGraph: {
     type: 'website',
