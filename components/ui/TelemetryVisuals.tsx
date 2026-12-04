@@ -206,7 +206,14 @@ export function SubpageHeroShowcase({
             </div>
             <div className="font-display text-base font-bold text-white">{title}</div>
           </div>
-          <div className="font-mono text-2xl font-bold text-cyan-300 tabular-nums whitespace-nowrap">
+          <div
+            data-gsap={/^\d/.test(metricValue) && !metricValue.includes('/') && !metricValue.includes('→') ? 'counter' : undefined}
+            data-target={parseFloat(metricValue) || undefined}
+            data-decimals={metricValue.includes('.') ? '1' : '0'}
+            data-suffix={metricValue.replace(/^[\d.]+/, '')}
+            data-final={metricValue}
+            className="font-mono text-2xl font-bold text-cyan-300 tabular-nums whitespace-nowrap"
+          >
             {metricValue}
           </div>
         </div>
@@ -230,8 +237,10 @@ export function TelemetrySectionBanner({
 }) {
   return (
     <div className="relative flex h-28 sm:h-32 w-full items-end overflow-hidden rounded-xl border border-slate-800/80 bg-[#0B1120] p-4 shadow-sm">
-      <div className="absolute inset-0">
-        <SafeTelemetryImage imageKey={imageKey} />
+      <div className="absolute inset-0 overflow-hidden">
+        <div data-gsap="parallax-banner" className="absolute -inset-y-3 inset-x-0">
+          <SafeTelemetryImage imageKey={imageKey} />
+        </div>
         <div className="absolute inset-0 bg-gradient-to-r from-[#0B1120]/92 via-[#0B1120]/70 to-sky-950/50" />
       </div>
       <div className="relative z-10 flex w-full flex-wrap items-center justify-between gap-2">

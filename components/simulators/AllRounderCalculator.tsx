@@ -134,7 +134,10 @@ export function AllRounderCalculator() {
 
           {/* Composite Weight Contribution Bar */}
           <div className="flex flex-col gap-2 rounded-lg border border-slate-200 bg-slate-50 p-3">
-            <div className="flex h-3 w-full overflow-hidden rounded-full bg-slate-200">
+            <div
+              data-gsap="progress-bar"
+              className="flex h-3 w-full overflow-hidden rounded-full bg-slate-200"
+            >
               <div
                 className="h-full bg-[#0284C7] transition-all duration-300"
                 style={{ width: `${arenaPct}%` }}

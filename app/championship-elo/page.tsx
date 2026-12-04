@@ -101,7 +101,15 @@ export default function ChampionshipEloPage() {
               </div>
               <CardSparkVisual variant="spark" accent="amber" />
             </div>
-            <div className="font-mono text-3xl font-bold text-amber-300">35% Weight</div>
+            <div
+              data-gsap="counter"
+              data-target="35"
+              data-suffix="% Weight"
+              data-final="35% Weight"
+              className="font-mono text-3xl font-bold text-amber-300 tabular-nums"
+            >
+              35% Weight
+            </div>
             <p className="text-sm leading-relaxed text-slate-300">
               Exactly <span className="font-mono text-amber-300">35% (0.35 × Championship ELO)</span>{' '}
               feeds directly into{' '}

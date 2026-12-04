@@ -378,6 +378,7 @@ export function MasterCompositeSimulator() {
           <div className="flex flex-col gap-1.5">
             <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-100 border border-slate-200">
               <div
+                data-gsap="progress-bar"
                 className={`h-full rounded-full transition-all duration-300 ${
                   result.forgeEligible
                     ? 'bg-gradient-to-r from-[#059669] to-[#0284C7]'

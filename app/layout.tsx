@@ -4,6 +4,7 @@ import './globals.css';
 import { ToastProvider } from '@/components/ui/ToastProvider';
 import { Navbar } from '@/components/ui/Navbar';
 import { Footer } from '@/components/ui/Footer';
+import { GsapMotionProvider } from '@/components/motion/GsapMotionProvider';
 import { SITE_META } from '@/data/telemetry-registry';
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -98,9 +99,11 @@ export default function RootLayout({
     >
       <body className="min-h-screen bg-[#F8FAFC] text-[#0F172A] antialiased selection:bg-sky-500/20 selection:text-sky-900">
         <ToastProvider>
-          <Navbar />
-          <main className="min-h-[calc(100vh-64px)]">{children}</main>
-          <Footer />
+          <GsapMotionProvider>
+            <Navbar />
+            <main className="min-h-[calc(100vh-64px)]">{children}</main>
+            <Footer />
+          </GsapMotionProvider>
         </ToastProvider>
       </body>
     </html>

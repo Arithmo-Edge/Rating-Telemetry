@@ -159,7 +159,13 @@ export default function CoreArenasPage() {
               </div>
               <CardSparkVisual variant="spark" accent="cyan" />
             </div>
-            <div className="font-mono text-2xl font-bold text-[#0284C7]">
+            <div
+              data-gsap="counter"
+              data-target="200"
+              data-prefix="General ELO · Starts at "
+              data-final="General ELO · Starts at 200"
+              className="font-mono text-2xl font-bold text-[#0284C7] tabular-nums"
+            >
               General ELO · Starts at 200
             </div>
             <p className="text-sm leading-relaxed text-[#475569]">

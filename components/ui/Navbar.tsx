@@ -607,6 +607,16 @@ export function Navbar() {
             </button>
           </div>
         </div>
+        {/* 2px Cyan Reading Progress Bar Scrubbed by GSAP ScrollTrigger */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] overflow-hidden bg-white/10"
+        >
+          <div
+            data-gsap="scroll-progress"
+            className="h-full w-full origin-left scale-x-0 bg-[#06B6D4] shadow-[0_0_8px_rgba(6,182,212,0.65)]"
+          />
+        </div>
       </header>
 
       {drawerPortal}

@@ -45,6 +45,7 @@ export function FormulaBox({
 
   return (
     <div
+      data-gsap="formula-box"
       className={`flex flex-wrap items-center justify-between gap-3 rounded-xl border px-4 py-3.5 font-mono text-sm leading-relaxed shadow-xs ${ACCENT_STYLES[accent]}`}
     >
       <div className="min-w-0 font-semibold break-words">{children ?? formula}</div>

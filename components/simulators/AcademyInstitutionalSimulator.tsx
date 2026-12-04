@@ -117,7 +117,10 @@ export function AcademyInstitutionalSimulator() {
 
           {/* 3-Zone Segmented Division Progress Meter */}
           <div className="flex flex-col gap-2 rounded-lg border border-slate-200 bg-slate-50 p-3">
-            <div className="relative flex h-3 w-full overflow-hidden rounded-full bg-slate-200">
+            <div
+              data-gsap="progress-bar"
+              className="relative flex h-3 w-full overflow-hidden rounded-full bg-slate-200"
+            >
               <div className="h-full w-[45.8%] bg-[#0284C7]/45 border-r border-white" />
               <div className="h-full w-[29.2%] bg-[#4F46E5]/45 border-r border-white" />
               <div className="h-full w-[25%] bg-[#D97706]/45" />

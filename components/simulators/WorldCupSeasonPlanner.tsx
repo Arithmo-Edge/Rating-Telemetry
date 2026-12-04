@@ -136,6 +136,7 @@ export function WorldCupSeasonPlanner() {
             </div>
             <div className="h-3 w-full overflow-hidden rounded-full bg-white/10">
               <div
+                data-gsap="progress-bar"
                 className={`h-full rounded-full transition-all duration-300 ${
                   metrics.gap === 0
                     ? 'bg-gradient-to-r from-emerald-400 to-cyan-400'

@@ -370,6 +370,7 @@ export function ChampionshipCalibrationChart() {
                           <div className="flex flex-1 items-center gap-2">
                             <div className="h-2 flex-1 overflow-hidden rounded-full bg-slate-200">
                               <div
+                                data-gsap="progress-bar"
                                 className={`h-full rounded-full ${
                                   pct >= 100 ? 'bg-[#059669]' : 'bg-[#0284C7]'
                                 }`}
@@ -400,6 +401,7 @@ export function ChampionshipCalibrationChart() {
                     <div className="flex items-center gap-2">
                       <div className="h-2 flex-1 overflow-hidden rounded-full bg-slate-200">
                         <div
+                          data-gsap="progress-bar"
                           className={`h-full rounded-full ${
                             pct >= 100 ? 'bg-[#059669]' : 'bg-[#0284C7]'
                           }`}

@@ -84,7 +84,14 @@ export default function AllRounderPage() {
               </div>
               <CardSparkVisual variant="orbit" accent="cyan" />
             </div>
-            <div className="font-mono text-3xl font-bold text-cyan-300 tabular-nums">500</div>
+            <div
+              data-gsap="counter"
+              data-target="500"
+              data-final="500"
+              className="font-mono text-3xl font-bold text-cyan-300 tabular-nums"
+            >
+              500
+            </div>
             <p className="text-sm leading-relaxed text-slate-300">
               Computed at initialization as{' '}
               <span className="font-mono text-cyan-300">5 × 100 + 0 + 0 = 500</span> across the 5
