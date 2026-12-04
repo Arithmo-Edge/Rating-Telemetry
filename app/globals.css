@@ -1,0 +1,129 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-obsidian: #090D16;
+  --bg-slate: #111827;
+  --accent-cyan: #06B6D4;
+  --accent-emerald: #10B981;
+  --accent-violet: #8B5CF6;
+  --accent-amber: #F59E0B;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+  background-color: #090D16;
+  color: #f1f5f9;
+  color-scheme: dark;
+}
+
+body {
+  min-height: 100vh;
+  background-color: #090D16;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 20% 0%, rgba(6, 182, 212, 0.06), transparent 60%),
+    radial-gradient(ellipse 70% 50% at 85% 15%, rgba(139, 92, 246, 0.05), transparent 60%),
+    radial-gradient(ellipse 60% 50% at 50% 90%, rgba(16, 185, 129, 0.04), transparent 65%);
+  color: #f1f5f9;
+  font-family: var(--font-sans), 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom Range Sliders */
+input[type="range"].telemetry-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.1);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].telemetry-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #06B6D4;
+  border: 2px solid #090D16;
+  box-shadow: 0 0 10px rgba(6, 182, 212, 0.55);
+  transition: transform 150ms ease, background-color 150ms ease;
+}
+
+input[type="range"].telemetry-range::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+  background: #22d3ee;
+}
+
+input[type="range"].telemetry-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #06B6D4;
+  border: 2px solid #090D16;
+  box-shadow: 0 0 10px rgba(6, 182, 212, 0.55);
+  cursor: pointer;
+}
+
+/* Data Table Scroll Indicator & Responsive Padding */
+.telemetry-table-scroll {
+  position: relative;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 1200px) {
+  .telemetry-table th,
+  .telemetry-table td {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+    padding-top: 0.875rem;
+    padding-bottom: 0.875rem;
+  }
+}
+
+@media (max-width: 992px) {
+  .collapse-at-992 {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .telemetry-table-scroll {
+    box-shadow: inset -14px 0 18px -14px rgba(6, 182, 212, 0.35);
+  }
+  .telemetry-filter-row {
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px;
+  }
+}
+
+@media (max-width: 480px) {
+  .telemetry-drawer-panel {
+    width: 100% !important;
+    max-width: 100vw !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

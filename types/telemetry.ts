@@ -1,0 +1,161 @@
+export type RouteId =
+  | 'home'
+  | 'core-arenas'
+  | 'all-rounder'
+  | 'championship-elo'
+  | 'academy-elo'
+  | 'merit-elo';
+
+export type TrackCategory =
+  | 'General Arena'
+  | 'Expert Arena'
+  | 'Arena Average'
+  | 'Composite Macro'
+  | 'Championship'
+  | 'Ecosystem Merit'
+  | 'Academy Dual-Layer';
+
+export interface FounderMeta {
+  name: string;
+  handle: string;
+  role: string;
+}
+
+export interface SisterPortalMeta {
+  name: string;
+  url: string;
+  role: string;
+}
+
+export interface SiteMeta {
+  brand: string;
+  hubTitle: string;
+  poweredBy: string;
+  canonicalBase: string;
+  sourceRepo: string;
+  founders: FounderMeta[];
+  sisterPortals: SisterPortalMeta[];
+}
+
+export interface TelemetryRoute {
+  id: RouteId;
+  label: string;
+  path: string;
+  href: string;
+  fullTitle: string;
+  description: string;
+  accent: 'cyan' | 'emerald' | 'amber' | 'violet';
+}
+
+export interface CoreDomain {
+  key: 'number-theory' | 'algebra' | 'geometry' | 'combinatorics' | 'mixed';
+  num: string;
+  name: string;
+  topics: string;
+  generalCode: string;
+  expertCode: string;
+  arenaCode: string;
+  generalTrackNum: string;
+  expertTrackNum: string;
+  arenaTrackNum: string;
+}
+
+export interface SegmentRatingCap {
+  name: 'Initiate' | 'Contender' | 'Advanced' | 'Finalist';
+  min: number;
+  max: number;
+  capLabel: string;
+  nextSegment: string | null;
+  nextThreshold: number | null;
+}
+
+export interface TelemetryTrack {
+  id: number;
+  code: string;
+  category: TrackCategory;
+  name: string;
+  domain: string;
+  startSeed: number;
+  formula: string;
+  route: string;
+  href: string;
+  tierAccent: 'cyan' | 'violet' | 'emerald' | 'amber';
+}
+
+export interface DynamicExpectationModel {
+  scope: string;
+  domains: string;
+  inputs: string;
+  formula: string;
+  rationale: string;
+}
+
+export interface ShadowBot {
+  id: number;
+  handle: string;
+  archetype: string;
+  targetElo: number;
+  domain: string;
+  purpose: string;
+}
+
+export interface ContributionMilestone {
+  tier: string;
+  delta: string;
+  label: string;
+  requirement: string;
+}
+
+export interface HqMeritTier {
+  tier: string;
+  threshold: string;
+  perk: string;
+  authority: string;
+}
+
+export interface ChampionshipCalibrationPoint {
+  step: number;
+  label: string;
+  displayElo: number;
+  backendSeed: number;
+  phase: string;
+  note: string;
+}
+
+export interface AcademyDivision {
+  num: string;
+  name: 'Rising Guild' | 'Premier League' | 'Sovereign Citadel';
+  min: number;
+  max: number;
+  capLabel: string;
+  rangeLabel: string;
+  nextDivision: string | null;
+  nextThreshold: number | null;
+}
+
+export interface AllRounderCompositeResult {
+  arenaSum: number;
+  champContrib: number;
+  academyContrib: number;
+  overallAllRounder: number;
+  forgeEloMet: boolean;
+  forgeCleanMet: boolean;
+  forgeEligible: boolean;
+}
+
+export interface GroupAcademyResult {
+  top50Avg: number;
+  groupClashElo: number;
+  top3Sum: number;
+  groupAcademyElo: number;
+  division: AcademyDivision;
+}
+
+export interface AntiFarmLockResult {
+  solverArenaElo: number;
+  botElo: number;
+  locked: boolean;
+  diff: number;
+  badge: string;
+  ruleText: string;
+}
