@@ -132,7 +132,7 @@ export const TWENTY_ELO_TRACKS = [
   { id: 17, code: 'TRK-17', category: 'Championship', name: 'Championship ELO', domain: 'Contests #1–#6', startSeed: 0, formula: 'Frontend starts at 0 · Calibrated across 6 championships vs invisible 500 seed (35% All-Rounder weight)', route: 'championship-elo/' },
   { id: 18, code: 'TRK-18', category: 'Ecosystem Merit', name: 'Contribution ELO', domain: 'Problem Authorship', startSeed: 0, formula: 'Wallet Milestones: +50 (Approved), +100 (Verified), +250 (Featured), +500 (Grand)', route: 'merit-elo/' },
   { id: 19, code: 'TRK-19', category: 'Ecosystem Merit', name: 'HQ (High Quality) ELO', domain: 'Editorial Rigor', startSeed: 100, formula: '5-Tier Merit Ladder starting at 100 based on editorial & proof polish', route: 'merit-elo/' },
-  { id: 20, code: 'TRK-20', category: 'Academy Dual-Layer', name: 'Academy ELO (Group + Member)', domain: 'Cohort Telemetry', startSeed: 0, formula: 'Dual-Layer: Group Academy ELO + Member Academy ELO (50% All-Rounder weight)', route: 'academy-elo/' },
+  { id: 20, code: 'TRK-20', category: 'Academy Dual-Layer', name: 'Academy ELO (Group + Member)', domain: 'Institutional & Member', startSeed: 0, formula: 'Dual-Layer: Group Academy ELO + Member Academy ELO (50% All-Rounder + 10% Contribution)', route: 'academy-elo/' },
 ];
 
 export const DYNAMIC_EXPECTATION_MODELS = [
@@ -221,6 +221,35 @@ export function computeAllRounderComposite({
 
 export function computeExpectedScore(effectiveElo, opponentElo) {
   return 1 / (1 + Math.pow(10, (Number(opponentElo) - Number(effectiveElo)) / 400));
+}
+
+export const ACADEMY_DIVISIONS = [
+  { num: 'Division I', name: 'Rising Guild', min: 0, max: 5499, capLabel: '<= 5,499', rangeLabel: '0 – 5,499', nextDivision: 'Division II · Premier League', nextThreshold: 5500 },
+  { num: 'Division II', name: 'Premier League', min: 5500, max: 8999, capLabel: '<= 8,999', rangeLabel: '5,500 – 8,999', nextDivision: 'Division III · Sovereign Citadel', nextThreshold: 9000 },
+  { num: 'Division III', name: 'Sovereign Citadel', min: 9000, max: Infinity, capLabel: 'Unlimited', rangeLabel: '9,000+ Unlimited', nextDivision: null, nextThreshold: null },
+];
+
+export function resolveAcademyDivision(groupElo) {
+  const val = Number(groupElo);
+  return ACADEMY_DIVISIONS.find((d) => val >= d.min && val <= d.max) || ACADEMY_DIVISIONS[0];
+}
+
+export function computeGroupAcademyElo({
+  top50Avg,
+  groupClashElo,
+  top1Elo,
+  top2Elo,
+  top3Elo,
+}) {
+  const top3Sum = Number(top1Elo) + Number(top2Elo) + Number(top3Elo);
+  const total = Number(top50Avg) + Number(groupClashElo) + top3Sum;
+  return {
+    top50Avg: Number(Number(top50Avg).toFixed(1)),
+    groupClashElo: Number(Number(groupClashElo).toFixed(1)),
+    top3Sum: Number(top3Sum.toFixed(1)),
+    groupAcademyElo: Number(total.toFixed(1)),
+    division: resolveAcademyDivision(total),
+  };
 }
 
 export function computeAntiFarmGuard({ hostElo, problemElo, rawDelta }) {
