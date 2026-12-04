@@ -61,8 +61,9 @@ if (app) {
           <button type="button" id="ar-reset-btn" class="ae-filter-tab">Reset Initial State (500)</button>
         </div>
 
-        <div class="font-mono" style="padding:16px 18px; border-radius:10px; background:rgba(5,8,20,0.9); border:1px solid rgba(0,240,255,0.28); color:#67e8f9; font-size:0.95rem; overflow-x:auto;">
-          Overall All-Rounder ELO = Σ (i=1 to 5) [Arena ELO<sub>i</sub>] + (0.35 × Championship ELO) + (0.50 × Member Academy ELO)
+        <div class="ae-math-box">
+          <span class="ae-math-code">Overall All-Rounder ELO = Σ (i=1 to 5) [Arena ELO<sub>i</sub>] + (0.35 × Championship ELO) + (0.50 × Member Academy ELO)</span>
+          <button type="button" class="ae-copy-btn" data-copy-text="Overall All-Rounder ELO = Sum(i=1 to 5)[Arena ELO_i] + (0.35 * Championship ELO) + (0.50 * Member Academy ELO)" data-copy-label="Copied All-Rounder formula">Copy Formula</button>
         </div>
 
         <div class="ae-grid-2x2">

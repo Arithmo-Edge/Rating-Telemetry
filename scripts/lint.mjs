@@ -25,6 +25,14 @@ const JS_FILES = [
   'assets/js/pages/merit-elo.js',
 ];
 
+const REQUIRED_DOCS = [
+  'README.md',
+  'sitemap.xml',
+  'robots.txt',
+  'public/sitemap.xml',
+  'public/robots.txt',
+];
+
 for (const jsFile of JS_FILES) {
   const full = path.join(ROOT, jsFile);
   if (!fs.existsSync(full)) {
@@ -32,6 +40,14 @@ for (const jsFile of JS_FILES) {
     process.exit(1);
   }
   execFileSync(process.execPath, ['--check', full], { stdio: 'inherit' });
+}
+
+for (const docFile of REQUIRED_DOCS) {
+  const full = path.join(ROOT, docFile);
+  if (!fs.existsSync(full)) {
+    console.error(`Missing required SEO/documentation file: ${docFile}`);
+    process.exit(1);
+  }
 }
 
 for (const { file, expectedRootPath } of HTML_ROUTES) {
@@ -49,9 +65,18 @@ for (const { file, expectedRootPath } of HTML_ROUTES) {
     console.error(`Missing canonical URL in ${file}`);
     process.exit(1);
   }
-  if (!html.includes('application/ld+json')) {
+  const ldMatches = [...html.matchAll(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/gi)];
+  if (ldMatches.length === 0) {
     console.error(`Missing Schema.org JSON-LD in ${file}`);
     process.exit(1);
+  }
+  for (const match of ldMatches) {
+    try {
+      JSON.parse(match[1]);
+    } catch (err) {
+      console.error(`Invalid JSON-LD in ${file}: ${err.message}`);
+      process.exit(1);
+    }
   }
   if (!html.includes('<noscript>')) {
     console.error(`Missing <noscript> fallback in ${file}`);
@@ -59,4 +84,6 @@ for (const { file, expectedRootPath } of HTML_ROUTES) {
   }
 }
 
-console.log(`Validated ${JS_FILES.length} JS modules and ${HTML_ROUTES.length} HTML routes.`);
+console.log(
+  `Validated ${JS_FILES.length} JS modules, ${HTML_ROUTES.length} HTML routes (including JSON-LD), and ${REQUIRED_DOCS.length} SEO/documentation files.`,
+);

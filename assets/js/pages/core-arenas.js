@@ -138,13 +138,16 @@ if (app) {
         <div class="ae-card" style="border-color:rgba(16, 185, 129, 0.3);">
           <div class="ae-kicker">LAYER C · TRACKS #11–#15 · DOMAIN ARENA ELO (STARTS AT 100)</div>
           <div style="display:flex; flex-direction:column; gap:12px;">
-            <div class="font-mono" style="padding:14px 16px; border-radius:10px; background:rgba(5,8,20,0.88); border:1px solid rgba(16,185,129,0.3); color:#6ee7b7; display:flex; flex-wrap:wrap; align-items:center; gap:14px;">
-              <span style="font-size:1rem; font-weight:700;">Arena ELO</span>
-              <span style="font-size:1rem;">=</span>
-              <span style="display:inline-flex; flex-direction:column; align-items:center; text-align:center; line-height:1.25;">
-                <span style="padding:0 8px 4px; border-bottom:1px solid rgba(110,231,183,0.55); font-size:0.9rem;">General ELO + Expert ELO</span>
-                <span style="padding-top:4px; font-size:0.9rem;">2</span>
-              </span>
+            <div class="ae-math-box" style="border-color:rgba(16,185,129,0.3); color:#6ee7b7;">
+              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:14px;">
+                <span style="font-size:1rem; font-weight:700;">Arena ELO</span>
+                <span style="font-size:1rem;">=</span>
+                <span style="display:inline-flex; flex-direction:column; align-items:center; text-align:center; line-height:1.25;">
+                  <span style="padding:0 8px 4px; border-bottom:1px solid rgba(110,231,183,0.55); font-size:0.9rem;">General ELO + Expert ELO</span>
+                  <span style="padding-top:4px; font-size:0.9rem;">2</span>
+                </span>
+              </div>
+              <button type="button" class="ae-copy-btn" data-copy-text="Arena ELO = (General ELO + Expert ELO) / 2" data-copy-label="Copied Arena ELO formula">Copy Formula</button>
             </div>
             <p class="ae-card-body">
               <strong style="color:#f8fafc;">Initial State:</strong> Since <span class="font-mono text-cyan">General ELO = 200</span> and <span class="font-mono text-violet">Expert ELO = 0</span> at initialization, every Domain Arena ELO starts at <span class="font-mono text-emerald">(200 + 0) / 2 = 100</span>.
@@ -287,8 +290,9 @@ if (app) {
           <div class="ae-card">
             <div class="ae-kicker">SINGLE-DOMAIN ARENAS (#01 NT, #02 ALGEBRA, #03 GEOMETRY, #04 COMBINATORICS)</div>
             <h3 class="ae-card-title">Single-Domain Expectation Function</h3>
-            <div class="font-mono" style="padding:12px 14px; border-radius:8px; background:rgba(5,8,20,0.88); border:1px solid rgba(0,240,255,0.28); font-size:0.84rem; color:#67e8f9;">
-              Expectation = f(Specific Arena ELO, Overall All-Rounder ELO, Last 6 Contests Form)
+            <div class="ae-math-box" style="font-size:0.84rem;">
+              <span class="ae-math-code">Expectation = f(Specific Arena ELO, Overall All-Rounder ELO, Last 6 Contests Form)</span>
+              <button type="button" class="ae-copy-btn" data-copy-text="Expectation = f(Specific Arena ELO, Overall All-Rounder ELO, Last 6 Contests Form)" data-copy-label="Copied Single-Domain formula">Copy Formula</button>
             </div>
             <p class="ae-card-body">
               Calculated before every single-domain rated contest, duel, or Shadow Bot match across #01 Number Theory, #02 Algebra, #03 Geometry, and #04 Combinatorics &amp; Permutation.
@@ -298,8 +302,9 @@ if (app) {
           <div class="ae-card">
             <div class="ae-kicker">MIXED ARENA (#05 MIXED MATHEMATICAL OLYMPIAD)</div>
             <h3 class="ae-card-title">Mixed Olympiad Expectation Function</h3>
-            <div class="font-mono" style="padding:12px 14px; border-radius:8px; background:rgba(5,8,20,0.88); border:1px solid rgba(245,158,11,0.3); font-size:0.84rem; color:#fcd34d;">
-              Expectation = f(Overall All-Rounder ELO, Championship ELO, Last 6 Contests Form)
+            <div class="ae-math-box" style="border-color:rgba(245,158,11,0.3); font-size:0.84rem; color:#fcd34d;">
+              <span class="ae-math-code">Expectation = f(Overall All-Rounder ELO, Championship ELO, Last 6 Contests Form)</span>
+              <button type="button" class="ae-copy-btn" data-copy-text="Expectation = f(Overall All-Rounder ELO, Championship ELO, Last 6 Contests Form)" data-copy-label="Copied Mixed Olympiad formula">Copy Formula</button>
             </div>
             <p class="ae-card-body">
               Calculated before every #05 Mixed Mathematical Olympiad simulation, incorporating Championship ELO alongside Overall All-Rounder ELO and Last 6 Contests Form.

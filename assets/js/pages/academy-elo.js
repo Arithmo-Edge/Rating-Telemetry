@@ -53,8 +53,9 @@ if (app) {
           Institutional standing combines upper-half roster depth, live Group Clash outcomes, and top-three anchor strength into a single Group Academy ELO governed by three upper-capped divisions.
         </p>
 
-        <div class="font-mono" style="padding:16px 18px; border-radius:10px; background:rgba(5,8,20,0.9); border:1px solid rgba(139,92,246,0.34); color:#ddd6fe; font-size:0.94rem; overflow-x:auto;">
-          Group Academy ELO = Avg(Top 50% Roster All-Rounder ELO) + Group Clash ELO + Σ (k=1 to 3) [Top 3 Members' All-Rounder ELO]
+        <div class="ae-math-box" style="border-color:rgba(139,92,246,0.34); color:#ddd6fe;">
+          <span class="ae-math-code">Group Academy ELO = Avg(Top 50% Roster All-Rounder ELO) + Group Clash ELO + Σ (k=1 to 3) [Top 3 Members' All-Rounder ELO]</span>
+          <button type="button" class="ae-copy-btn" data-copy-text="Group Academy ELO = Avg(Top 50% Roster All-Rounder ELO) + Group Clash ELO + Sum(k=1 to 3)[Top 3 Members' All-Rounder ELO]" data-copy-label="Copied Group Academy formula">Copy Formula</button>
         </div>
 
         <div class="ae-grid-2x2">

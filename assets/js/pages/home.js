@@ -48,6 +48,7 @@ function render() {
             <div class="ae-btn-row">
               <a href="#master-simulator" class="ae-btn ae-btn-primary">Launch 20-ELO Simulator</a>
               <a href="core-arenas/" class="ae-btn ae-btn-secondary">Explore Core 15 Arenas →</a>
+              <button type="button" class="ae-copy-btn" style="min-height:42px; padding:10px 16px;" data-copy-text="${SITE_META.canonicalBase}" data-copy-label="Copied canonical URL">Copy Canonical URL</button>
               <a href="${SITE_META.sourceRepo}" target="_blank" rel="noopener noreferrer" class="ae-btn ae-btn-ghost">GitHub Source ↗</a>
             </div>
           </div>
@@ -142,7 +143,10 @@ function render() {
           <div class="ae-card">
             <div class="ae-kicker">TRACK #16 COMPOSITE</div>
             <div class="ae-stat-value" id="out-allrounder">845.0</div>
-            <div class="ae-card-body">Overall All-Rounder = Sum(5 Arenas) + 0.35 × Champ + 0.50 × Member Academy</div>
+            <div class="ae-math-box">
+              <span class="ae-math-code">Overall All-Rounder = Σ(5 Arenas) + 0.35×Champ + 0.50×Academy</span>
+              <button type="button" class="ae-copy-btn" data-copy-text="Overall All-Rounder ELO = Sum(i=1 to 5)[Arena ELO_i] + (0.35 * Championship ELO) + (0.50 * Member Academy ELO)" data-copy-label="Copied All-Rounder formula">Copy Formula</button>
+            </div>
           </div>
           <div class="ae-card">
             <div class="ae-kicker">TRACKS #11–#15 SUM</div>
@@ -229,8 +233,9 @@ function render() {
               <div class="ae-kicker">${m.scope}</div>
               <h3 class="ae-card-title">${m.domains}</h3>
               <p class="ae-card-body">${m.inputs}</p>
-              <div class="font-mono" style="font-size:0.78rem; padding:10px 12px; border-radius:8px; background:rgba(5,8,20,0.85); border:1px solid rgba(245,158,11,0.28); color:#fcd34d;">
-                ${m.formula}
+              <div class="ae-math-box" style="border-color:rgba(245,158,11,0.28); color:#fcd34d;">
+                <span class="ae-math-code">${m.formula}</span>
+                <button type="button" class="ae-copy-btn" data-copy-text="${m.formula}" data-copy-label="Copied Expectation formula">Copy Formula</button>
               </div>
               <p class="ae-card-body" style="color:#94a3b8; font-size:0.84rem;">${m.rationale}</p>
             </div>
