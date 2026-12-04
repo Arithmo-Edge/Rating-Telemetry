@@ -1,0 +1,303 @@
+'use client';
+
+import React, { useState } from 'react';
+import Link from 'next/link';
+import { ArrowRight, GitBranch, Layers, ShieldCheck, Trophy } from 'lucide-react';
+
+interface FlowNode {
+  id: string;
+  tier: 'Layer 1 · Core & Institutional' | 'Layer 2 · Macro Aggregators' | 'Layer 3 · Pinnacle Gates & HQ';
+  code: string;
+  title: string;
+  weight: string;
+  settlement: string;
+  color: 'cyan' | 'amber' | 'violet' | 'emerald';
+  upstream: string[];
+  downstream: string[];
+  description: string;
+  href: string;
+}
+
+const FLOW_NODES: FlowNode[] = [
+  {
+    id: 'core-arenas',
+    tier: 'Layer 1 · Core & Institutional',
+    code: 'TRK-01 → TRK-15',
+    title: '5 Core Domain Arenas',
+    weight: '100% Mean (0.5 Gen + 0.5 Exp)',
+    settlement: 'General T+30m–3h · Expert T+12h',
+    color: 'cyan',
+    upstream: [],
+    downstream: ['all-rounder'],
+    description:
+      'Number Theory (#01), Algebra (#02), Geometry (#03), Combinatorics (#04), and Mixed Olympiad (#05) each pair General (200 seed) + Expert (0 seed) into Domain Arena ELO (100 seed).',
+    href: '/core-arenas',
+  },
+  {
+    id: 'championship',
+    tier: 'Layer 1 · Core & Institutional',
+    code: 'TRK-17',
+    title: 'Championship ELO (500-Seed)',
+    weight: '0.35× (35% Feed)',
+    settlement: '6-Contest Calibration · T+12h',
+    color: 'amber',
+    upstream: [],
+    downstream: ['all-rounder'],
+    description:
+      'Governs Saturday National/Seasonal Championships and Sunday Mega Contests. Frontend 0 calibrates against an invisible 500 backend seed over 6 events and feeds 35% into Track #16.',
+    href: '/championship-elo',
+  },
+  {
+    id: 'academy',
+    tier: 'Layer 1 · Core & Institutional',
+    code: 'TRK-20',
+    title: 'Member & Group Academy ELO',
+    weight: '0.50× (#16) & 0.10× (#18)',
+    settlement: 'Dual-Handle Isolated · Post-Clash',
+    color: 'violet',
+    upstream: [],
+    downstream: ['all-rounder', 'contribution'],
+    description:
+      'Dual-layer institutional architecture (@username-academyname vs @username). Member Academy ELO simultaneously feeds 50% into Overall All-Rounder (#16) and 10% into Contribution (#18).',
+    href: '/academy-elo',
+  },
+  {
+    id: 'all-rounder',
+    tier: 'Layer 2 · Macro Aggregators',
+    code: 'TRK-16',
+    title: 'Overall All-Rounder ELO',
+    weight: 'Σ Arenas + 0.35×Champ + 0.50×Acad',
+    settlement: 'Starts at 500 · Real-Time Composite',
+    color: 'cyan',
+    upstream: ['core-arenas', 'championship', 'academy'],
+    downstream: ['forge-gate', 'world-cup'],
+    description:
+      'Global unified solver index aggregating 100% of all 5 Domain Arena ELOs plus 35% Championship ELO and 50% Member Academy ELO.',
+    href: '/all-rounder',
+  },
+  {
+    id: 'contribution',
+    tier: 'Layer 2 · Macro Aggregators',
+    code: 'TRK-18',
+    title: 'Contribution ELO Wallet',
+    weight: '+5 Blog · +2 Guide · 10% Academy',
+    settlement: 'Wallet +50/+100/+250/+500',
+    color: 'emerald',
+    upstream: ['academy'],
+    downstream: ['hq-ladder'],
+    description:
+      'Non-HQ academic contribution track awarded for Blog-to-Lab (+5), KaTeX Guidebooks (+2), Forge authoring, and 10% Academy feed. Freezes permanently upon HQ induction.',
+    href: '/merit-elo#contribution-elo',
+  },
+  {
+    id: 'forge-gate',
+    tier: 'Layer 3 · Pinnacle Gates & HQ',
+    code: 'PORTAL #10',
+    title: 'Arithmo Forge Gate',
+    weight: '1500+ ELO + 6 Clean Matches',
+    settlement: 'Original Authoring Unlock',
+    color: 'emerald',
+    upstream: ['all-rounder'],
+    downstream: ['contribution'],
+    description:
+      'Unlocks original Olympiad problem authoring on Portal #10 once a solver holds 1500+ Track #16 All-Rounder ELO and 6 consecutive clean matches.',
+    href: '/all-rounder#world-cup-milestones',
+  },
+  {
+    id: 'world-cup',
+    tier: 'Layer 3 · Pinnacle Gates & HQ',
+    code: 'WORLD CUP',
+    title: 'Top 128 Annual World Cup',
+    weight: 'Top 128 Cut · Direct #16 Feed',
+    settlement: 'Year-End Championship Bracket',
+    color: 'amber',
+    upstream: ['all-rounder'],
+    downstream: [],
+    description:
+      'Top 128 solvers on the year-end Track #16 leaderboard qualify directly, and every World Cup round feeds back into Track #16.',
+    href: '/all-rounder',
+  },
+  {
+    id: 'hq-ladder',
+    tier: 'Layer 3 · Pinnacle Gates & HQ',
+    code: 'TRK-19',
+    title: 'HQ Merit Ladder (100+–1000+)',
+    weight: '+200 Contrib + 6 Clean + Sovereign',
+    settlement: 'Starts at 100 (No Backdated ELO)',
+    color: 'violet',
+    upstream: ['contribution'],
+    downstream: [],
+    description:
+      'Post-induction headquarters progression from Core Sentinel (100+) through Prime Sovereign (1000+, Top 3 Officers). Contribution ELO freezes permanently upon induction.',
+    href: '/merit-elo#hq-merit-ladder',
+  },
+];
+
+const COLOR_STYLES = {
+  cyan: {
+    ring: 'border-[#06B6D4] bg-sky-50/90 shadow-md',
+    text: 'text-[#0284C7]',
+    badge: 'bg-cyan-500/15 text-cyan-800 border-cyan-300',
+  },
+  amber: {
+    ring: 'border-[#D97706] bg-amber-50/90 shadow-md',
+    text: 'text-[#B45309]',
+    badge: 'bg-amber-500/15 text-amber-800 border-amber-300',
+  },
+  violet: {
+    ring: 'border-[#4F46E5] bg-indigo-50/90 shadow-md',
+    text: 'text-[#4F46E5]',
+    badge: 'bg-indigo-500/15 text-indigo-800 border-indigo-300',
+  },
+  emerald: {
+    ring: 'border-[#059669] bg-emerald-50/90 shadow-md',
+    text: 'text-[#059669]',
+    badge: 'bg-emerald-500/15 text-emerald-800 border-emerald-300',
+  },
+};
+
+export function TelemetryFlowMap() {
+  const [selectedId, setSelectedId] = useState<string>('all-rounder');
+  const activeNode = FLOW_NODES.find((n) => n.id === selectedId) || FLOW_NODES[3];
+
+  const tiers: FlowNode['tier'][] = [
+    'Layer 1 · Core & Institutional',
+    'Layer 2 · Macro Aggregators',
+    'Layer 3 · Pinnacle Gates & HQ',
+  ];
+
+  return (
+    <div className="flex flex-col gap-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
+        <div className="flex items-center gap-2 font-mono text-xs text-[#0F172A]">
+          <GitBranch className="h-4 w-4 text-[#0284C7]" aria-hidden="true" />
+          <span>Click any telemetry node to trace upstream inputs and downstream feeds</span>
+        </div>
+        <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] font-semibold">
+          <span className="text-[#0284C7]">● Selected Node</span>
+          <span className="text-[#D97706]">● Upstream Input</span>
+          <span className="text-[#4F46E5]">● Downstream Feed</span>
+        </div>
+      </div>
+
+      {/* 3-Tier Interactive Flow Grid */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        {tiers.map((tierName) => {
+          const tierNodes = FLOW_NODES.filter((n) => n.tier === tierName);
+          return (
+            <div
+              key={tierName}
+              className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-slate-50/60 p-4"
+            >
+              <div className="flex items-center justify-between border-b border-slate-200 pb-2">
+                <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#0F172A]">
+                  {tierName}
+                </span>
+                <Layers className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
+              </div>
+
+              <div className="flex flex-col gap-3">
+                {tierNodes.map((node) => {
+                  const isSelected = node.id === activeNode.id;
+                  const isUpstream = activeNode.upstream.includes(node.id);
+                  const isDownstream = activeNode.downstream.includes(node.id);
+                  const style = COLOR_STYLES[node.color];
+
+                  let containerState = 'border-slate-200 bg-white hover:border-sky-300';
+                  let relationLabel: string | null = null;
+                  let relationStyle = '';
+
+                  if (isSelected) {
+                    containerState = `${style.ring} ring-2 ring-cyan-500/30`;
+                    relationLabel = 'SELECTED';
+                    relationStyle = 'bg-[#0B1120] text-cyan-300';
+                  } else if (isUpstream) {
+                    containerState = 'border-amber-400 bg-amber-50/75 shadow-sm';
+                    relationLabel = 'UPSTREAM INPUT';
+                    relationStyle = 'bg-amber-100 text-amber-800';
+                  } else if (isDownstream) {
+                    containerState = 'border-indigo-400 bg-indigo-50/75 shadow-sm';
+                    relationLabel = 'DOWNSTREAM FEED';
+                    relationStyle = 'bg-indigo-100 text-indigo-800';
+                  }
+
+                  return (
+                    <button
+                      key={node.id}
+                      type="button"
+                      onClick={() => setSelectedId(node.id)}
+                      className={`flex flex-col gap-1.5 rounded-xl border p-3.5 text-left transition-all cursor-pointer ${containerState}`}
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-1.5">
+                        <span className={`font-mono text-[11px] font-bold ${style.text}`}>
+                          {node.code}
+                        </span>
+                        {relationLabel && (
+                          <span className={`rounded px-1.5 py-0.5 font-mono text-[10px] font-bold ${relationStyle}`}>
+                            {relationLabel}
+                          </span>
+                        )}
+                      </div>
+                      <div className="font-display text-sm font-bold text-[#0F172A]">
+                        {node.title}
+                      </div>
+                      <div className="font-mono text-[11px] text-slate-600">{node.weight}</div>
+                      <div className="font-mono text-[10px] text-slate-500">{node.settlement}</div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Selected Node Inspection Panel */}
+      <div className="flex flex-col gap-4 rounded-xl border border-slate-800 bg-[#0B1120] p-5 text-white shadow-md">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
+          <div>
+            <div className="font-mono text-xs font-semibold text-cyan-400">
+              {activeNode.code} · {activeNode.tier.toUpperCase()}
+            </div>
+            <h3 className="mt-0.5 font-display text-xl font-bold text-white">
+              {activeNode.title}
+            </h3>
+          </div>
+          <Link
+            href={activeNode.href}
+            className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#06B6D4] px-4 text-xs font-semibold text-[#0B1120] transition-colors hover:bg-cyan-300 whitespace-nowrap"
+          >
+            <span>Open Route Spec</span>
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
+        </div>
+
+        <p className="text-sm leading-relaxed text-slate-300">{activeNode.description}</p>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono text-xs">
+          <div className="rounded-lg border border-white/10 bg-white/5 p-3">
+            <div className="text-[10px] uppercase text-slate-400">Cross-Track Weight</div>
+            <div className="mt-1 font-bold text-cyan-300">{activeNode.weight}</div>
+          </div>
+          <div className="rounded-lg border border-white/10 bg-white/5 p-3">
+            <div className="text-[10px] uppercase text-slate-400">Settlement Timeline</div>
+            <div className="mt-1 font-bold text-amber-300">{activeNode.settlement}</div>
+          </div>
+          <div className="rounded-lg border border-white/10 bg-white/5 p-3">
+            <div className="text-[10px] uppercase text-slate-400">Upstream / Downstream Links</div>
+            <div className="mt-1 flex items-center gap-1.5 font-bold text-emerald-300">
+              {activeNode.id === 'world-cup' ? (
+                <Trophy className="h-3.5 w-3.5" aria-hidden="true" />
+              ) : (
+                <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+              )}
+              <span>
+                {activeNode.upstream.length} In · {activeNode.downstream.length} Out
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

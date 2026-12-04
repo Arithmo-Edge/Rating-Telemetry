@@ -7,12 +7,20 @@ import {
   ROUTES,
   SITE_META,
 } from '@/data/telemetry-registry';
-import { DynamicTelemetryCoreGlobe } from '@/components/three/ThreeViewportWrapper';
 import { TaxonomyMatrixTable } from '@/components/simulators/TaxonomyMatrixTable';
 import { MasterCompositeSimulator } from '@/components/simulators/MasterCompositeSimulator';
+import { HeadToHeadEloCalculator } from '@/components/simulators/HeadToHeadEloCalculator';
+import { TelemetryFlowMap } from '@/components/simulators/TelemetryFlowMap';
+import { SettlementTimelineExplorer } from '@/components/simulators/SettlementTimelineExplorer';
+import { GovernanceAndFaqSection } from '@/components/simulators/GovernanceAndFaqSection';
 import { FormulaBox } from '@/components/ui/FormulaBox';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { CopyButton } from '@/components/ui/CopyButton';
+import {
+  CardSparkVisual,
+  TelemetryHeroShowcase,
+  TelemetrySectionBanner,
+} from '@/components/ui/TelemetryVisuals';
 
 export const metadata: Metadata = {
   title: 'Arithmo-Edge: 20-ELO Rating Telemetry Hub | Olympiad Edge',
@@ -61,10 +69,10 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* Section 01: Hero + Interactive 3D 20-Node ELO Constellation Sphere */}
+      {/* Section 01: Deep Midnight Navy Hero Banner (30% Secondary Anchor) + Live Telemetry HUD Showcase */}
       <section
         id="overview"
-        className="rounded-2xl border border-cyan-500/20 bg-[#111827]/75 p-6 sm:p-8"
+        className="scroll-mt-24 rounded-2xl border border-slate-800 bg-[#0B1120] p-6 sm:p-8 text-white shadow-lg"
       >
         <div className="grid grid-cols-1 lg:grid-cols-[1.12fr_0.88fr] items-stretch gap-8">
           <div className="flex flex-col justify-center gap-5">
@@ -85,7 +93,7 @@ export default function HomePage() {
               <span aria-hidden="true">·</span>
               <span className="text-cyan-400">Anti-Farm Floor Shield</span>
               <span aria-hidden="true">·</span>
-              <span className="text-violet-400">
+              <span className="text-indigo-300">
                 Co-Founded by @rayaantasnim &amp; @jaleeshabib
               </span>
             </div>
@@ -94,45 +102,51 @@ export default function HomePage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
               <a
                 href="#master-simulator"
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-cyan-500 px-4 text-sm font-semibold text-[#090D16] transition-colors hover:bg-cyan-400 whitespace-nowrap"
+                className="inline-flex h-11 max-[480px]:w-full items-center justify-center gap-2 rounded-lg bg-[#06B6D4] px-4 text-sm font-semibold text-[#0B1120] transition-colors hover:bg-cyan-300 whitespace-nowrap"
               >
                 <Play className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>Launch 20-ELO Simulator</span>
               </a>
               <Link
                 href="/core-arenas"
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-violet-500/40 bg-violet-500/15 px-4 text-sm font-semibold text-slate-100 transition-colors hover:border-violet-400 hover:bg-violet-500/25 whitespace-nowrap"
+                className="inline-flex h-11 max-[480px]:w-full items-center justify-center gap-2 rounded-lg border border-indigo-400/50 bg-[#4F46E5]/25 px-4 text-sm font-semibold text-white transition-colors hover:border-indigo-300 hover:bg-[#4F46E5]/40 whitespace-nowrap"
               >
                 <span>Explore Core 15 Arenas →</span>
               </Link>
               <CopyButton
                 text={SITE_META.canonicalBase}
-                toastLabel="Copied canonical URL"
+                toastLabel="Copied to clipboard"
                 label="Copy Canonical URL"
+                className="max-[480px]:w-full border-cyan-500/40 bg-cyan-500/15 text-cyan-200 hover:bg-cyan-500/25"
               />
               <a
                 href={SITE_META.sourceRepo}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-white/15 bg-[#090D16]/80 px-4 text-sm font-medium text-slate-200 transition-colors hover:border-cyan-500/50 hover:text-white whitespace-nowrap"
+                className="inline-flex h-11 max-[480px]:w-full items-center justify-center gap-2 rounded-lg border border-white/15 bg-white/5 px-4 text-sm font-medium text-slate-100 transition-colors hover:border-cyan-400/60 hover:text-white whitespace-nowrap"
               >
                 <span>GitHub Source ↗</span>
-                <ExternalLink className="h-3.5 w-3.5 text-slate-400 shrink-0" aria-hidden="true" />
+                <ExternalLink className="h-3.5 w-3.5 text-slate-300 shrink-0" aria-hidden="true" />
               </a>
             </div>
           </div>
 
           <div className="flex items-center">
-            <DynamicTelemetryCoreGlobe />
+            <TelemetryHeroShowcase />
           </div>
         </div>
       </section>
 
-      {/* Section 02: Complete 20-Track Taxonomy Matrix */}
+      {/* Section 02: Complete 20-Track Taxonomy Matrix (Crisp 60% White Card) */}
       <section
         id="taxonomy-matrix"
-        className="flex flex-col gap-6 rounded-2xl border border-violet-500/20 bg-[#111827]/75 p-6 sm:p-8"
+        className="scroll-mt-24 flex flex-col gap-6 rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-8 shadow-sm"
       >
+        <TelemetrySectionBanner
+          imageKey="core-arenas"
+          eyebrow="SECTION 02 · COMPLETE 20-TRACK SPECIFICATION"
+          caption="Core 15 Arenas, Composite Macro, Championship, Merit & Dual-Layer Academy Matrix"
+        />
         <SectionHeading
           id="taxonomy-matrix"
           title="02. Complete 20-Track Taxonomy Matrix"
@@ -144,8 +158,13 @@ export default function HomePage() {
       {/* Section 03: Interactive Master 20-ELO Composite Simulator */}
       <section
         id="master-simulator"
-        className="flex flex-col gap-6 rounded-2xl border border-emerald-500/20 bg-[#111827]/75 p-6 sm:p-8"
+        className="scroll-mt-24 flex flex-col gap-6 rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-8 shadow-sm"
       >
+        <TelemetrySectionBanner
+          imageKey="academy"
+          eyebrow="SECTION 03 · REAL-TIME COMPOSITE TELEMETRY CONSOLE"
+          caption="Live 5-Arena Radar Chart, Forge Gate (1500+) & World Cup Readiness"
+        />
         <SectionHeading
           id="master-simulator"
           title="03. Interactive Master 20-ELO Composite Simulator"
@@ -157,8 +176,13 @@ export default function HomePage() {
       {/* Section 04: Dynamic System Expectation Engine */}
       <section
         id="expectation-engine"
-        className="flex flex-col gap-6 rounded-2xl border border-amber-500/20 bg-[#111827]/75 p-6 sm:p-8"
+        className="scroll-mt-24 flex flex-col gap-6 rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-8 shadow-sm"
       >
+        <TelemetrySectionBanner
+          imageKey="expectation"
+          eyebrow="SECTION 04 · PRE-MATCH EXPECTATION PROBABILITY"
+          caption="Dynamic System Expectation Engine: Single-Domain vs Mixed Olympiad"
+        />
         <SectionHeading
           id="expectation-engine"
           title="04. Dynamic System Expectation Engine"
@@ -166,20 +190,28 @@ export default function HomePage() {
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {DYNAMIC_EXPECTATION_MODELS.map((m) => (
+          {DYNAMIC_EXPECTATION_MODELS.map((m, idx) => (
             <div
               key={m.scope}
-              className="flex flex-col gap-3 rounded-xl border border-white/10 bg-[#090D16]/70 p-5 transition-colors hover:border-cyan-500/40"
+              className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-slate-50/80 p-5 transition-colors hover:border-sky-300"
             >
-              <div className="font-mono text-xs tracking-wider text-amber-400">{m.scope}</div>
-              <h3 className="font-display text-lg font-semibold text-white">{m.domains}</h3>
-              <p className="text-sm leading-relaxed text-slate-300">{m.inputs}</p>
+              <div className="flex items-center justify-between gap-2">
+                <div className="font-mono text-xs font-semibold tracking-wider text-[#D97706]">
+                  {m.scope}
+                </div>
+                <CardSparkVisual
+                  variant="orbit"
+                  accent={idx === 0 ? 'cyan' : 'amber'}
+                />
+              </div>
+              <h3 className="font-display text-lg font-bold text-[#0F172A]">{m.domains}</h3>
+              <p className="text-sm leading-relaxed text-[#475569]">{m.inputs}</p>
               <FormulaBox
                 formula={m.formula}
-                copyLabel="Copied Expectation formula"
+                copyLabel="Copied to clipboard"
                 accent="amber"
               />
-              <p className="text-xs leading-relaxed text-slate-400">{m.rationale}</p>
+              <p className="text-xs leading-relaxed text-slate-500">{m.rationale}</p>
             </div>
           ))}
         </div>
@@ -188,8 +220,13 @@ export default function HomePage() {
       {/* Section 05: 6-Portal Directory & Cross-Ecosystem Links */}
       <section
         id="portal-directory"
-        className="flex flex-col gap-6 rounded-2xl border border-cyan-500/20 bg-[#111827]/75 p-6 sm:p-8"
+        className="scroll-mt-24 flex flex-col gap-6 rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-8 shadow-sm"
       >
+        <TelemetrySectionBanner
+          imageKey="championship"
+          eyebrow="SECTION 05 · OLYMPIAD EDGE PORTAL NETWORK"
+          caption="6-Portal Directory & Federated Sister Systems"
+        />
         <SectionHeading
           id="portal-directory"
           title="05. 6-Portal Directory & Cross-Ecosystem Links"
@@ -201,30 +238,39 @@ export default function HomePage() {
             <Link
               key={r.id}
               href={r.href}
-              className="group flex flex-col gap-2.5 rounded-xl border border-white/10 bg-[#090D16]/70 p-5 transition-colors hover:border-cyan-500/40"
+              className="group flex flex-col gap-2.5 rounded-xl border border-slate-200 bg-slate-50/75 p-5 transition-all hover:border-[#0284C7] hover:bg-white hover:shadow-md"
             >
-              <div className="font-mono text-xs tracking-wider text-cyan-400">
-                SUBFOLDER ROUTE · /{r.path}
+              <div className="flex items-center justify-between gap-2">
+                <div className="font-mono text-xs font-semibold tracking-wider text-[#0284C7]">
+                  SUBFOLDER ROUTE · /{r.path}
+                </div>
+                <CardSparkVisual variant="spark" accent="cyan" />
               </div>
-              <h3 className="font-display text-lg font-semibold text-white group-hover:text-cyan-300 transition-colors">
+              <h3 className="font-display text-lg font-bold text-[#0F172A] group-hover:text-[#0284C7] transition-colors">
                 {r.label}
               </h3>
-              <p className="text-sm leading-relaxed text-slate-300">{r.fullTitle}</p>
-              <span className="mt-auto inline-flex items-center gap-1.5 font-mono text-xs text-cyan-400">
+              <p className="text-sm leading-relaxed text-[#475569]">{r.fullTitle}</p>
+              <span className="mt-auto inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#0284C7]">
                 <span>Open Module</span>
-                <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                <ArrowRight
+                  className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
               </span>
             </Link>
           ))}
 
-          <div className="flex flex-col gap-3 rounded-xl border border-white/10 bg-[#090D16]/70 p-5 transition-colors hover:border-cyan-500/40">
-            <div className="font-mono text-xs tracking-wider text-violet-400">
-              SISTER FEDERATED PORTALS
+          <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-slate-50/75 p-5 transition-colors hover:border-[#4F46E5]">
+            <div className="flex items-center justify-between gap-2">
+              <div className="font-mono text-xs font-semibold tracking-wider text-[#4F46E5]">
+                SISTER FEDERATED PORTALS
+              </div>
+              <CardSparkVisual variant="layers" accent="indigo" />
             </div>
-            <h3 className="font-display text-lg font-semibold text-white">
+            <h3 className="font-display text-lg font-bold text-[#0F172A]">
               Olympiad Edge Ecosystem
             </h3>
-            <p className="text-sm leading-relaxed text-slate-300">
+            <p className="text-sm leading-relaxed text-[#475569]">
               Synchronized across live contest matchmaking and SDK telemetry versioning.
             </p>
             <div className="mt-auto flex flex-wrap gap-3 pt-1">
@@ -234,7 +280,7 @@ export default function HomePage() {
                   href={p.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-white/15 bg-[#111827] px-3.5 text-xs font-medium text-slate-200 transition-colors hover:border-cyan-500/50 hover:text-white whitespace-nowrap"
+                  className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 text-xs font-semibold text-[#0F172A] shadow-xs transition-colors hover:border-[#0284C7] hover:text-[#0284C7] whitespace-nowrap"
                 >
                   <span>{p.name} ↗</span>
                 </a>
@@ -242,6 +288,78 @@ export default function HomePage() {
             </div>
           </div>
         </div>
+      </section>
+
+      {/* Section 06: Interactive Head-to-Head ELO Delta & K-Factor Match Calculator */}
+      <section
+        id="h2h-calculator"
+        className="scroll-mt-24 flex flex-col gap-6 rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-8 shadow-sm"
+      >
+        <TelemetrySectionBanner
+          imageKey="hero"
+          eyebrow="SECTION 06 · INTERACTIVE MATCH TELEMETRY"
+          caption="Head-to-Head ELO Delta, Win Probability Gauge & K-Factor Match Calculator"
+        />
+        <SectionHeading
+          id="h2h-calculator"
+          title="06. Head-to-Head ELO Delta & K-Factor Match Calculator"
+          lead="Test expected win probability, General vs Expert K-factor volatility, provisional 2× calibration boosts (first 5–6 contests), and exact rating delta updates before entering rated duels or weekly rounds."
+        />
+        <HeadToHeadEloCalculator />
+      </section>
+
+      {/* Section 07: Visual Telemetry Data Flow & Cross-Feed Architecture Map */}
+      <section
+        id="telemetry-flow-map"
+        className="scroll-mt-24 flex flex-col gap-6 rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-8 shadow-sm"
+      >
+        <TelemetrySectionBanner
+          imageKey="academy"
+          eyebrow="SECTION 07 · CROSS-TRACK PROPAGATION ARCHITECTURE"
+          caption="Visual Telemetry Data Flow & Cross-Feed Map (5 Arenas + 35% Champ + 50% Academy)"
+        />
+        <SectionHeading
+          id="telemetry-flow-map"
+          title="07. Visual Telemetry Data Flow & Cross-Feed Architecture Map"
+          lead="Inspect how Tracks #01–#15, Championship (#17), and Academy (#20) propagate through weighted links into Track #16 All-Rounder, Track #18 Contribution, Portal #10 Arithmo Forge, Top 128 World Cup, and Track #19 HQ."
+        />
+        <TelemetryFlowMap />
+      </section>
+
+      {/* Section 08: Contest Cadence & Settlement Window Explorer */}
+      <section
+        id="settlement-timeline"
+        className="scroll-mt-24 flex flex-col gap-6 rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-8 shadow-sm"
+      >
+        <TelemetrySectionBanner
+          imageKey="expectation"
+          eyebrow="SECTION 08 · SETTLEMENT & ARBITRATION CLOCKS"
+          caption="General Mode (T+30m–3h), Expert Mode (T+12h), Championships & Sunday Mega Audits"
+        />
+        <SectionHeading
+          id="settlement-timeline"
+          title="08. Contest Settlement Windows & Arbitration Explorer"
+          lead="Trace exact post-contest timelines across Weekly General Mode answer-key appeals, Expert Mode 6-hour Find-the-Flaw hacking + 6-hour arbitration, Saturday National Championships, and Sunday Mega audits."
+        />
+        <SettlementTimelineExplorer />
+      </section>
+
+      {/* Section 09: Anti-Farm Shield, Governance Protocol Matrix & Technical FAQ */}
+      <section
+        id="governance-faq"
+        className="scroll-mt-24 flex flex-col gap-6 rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-8 shadow-sm"
+      >
+        <TelemetrySectionBanner
+          imageKey="championship"
+          eyebrow="SECTION 09 · INTEGRITY & FAIRNESS ARCHITECTURE"
+          caption="Zero Pay-to-Win, No-Mixed Isolation, Dual-Handle Separation & Technical FAQ"
+        />
+        <SectionHeading
+          id="governance-faq"
+          title="09. Anti-Farm Shield, Governance Matrix & Technical FAQ"
+          lead="Simulate live integrity rules governing normal rated matches, blocked Shadow Bot farming attempts, and appeal resolution windows alongside canonical engineering answers."
+        />
+        <GovernanceAndFaqSection />
       </section>
     </div>
   );

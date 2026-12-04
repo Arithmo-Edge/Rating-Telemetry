@@ -2,9 +2,16 @@ import React from 'react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { ROUTES, SITE_META } from '@/data/telemetry-registry';
-import { DynamicSubpageMatrixField } from '@/components/three/ThreeViewportWrapper';
 import { AllRounderCalculator } from '@/components/simulators/AllRounderCalculator';
+import { TelemetryFlowMap } from '@/components/simulators/TelemetryFlowMap';
+import { WorldCupSeasonPlanner } from '@/components/simulators/WorldCupSeasonPlanner';
+import { GovernanceAndFaqSection } from '@/components/simulators/GovernanceAndFaqSection';
 import { SectionHeading } from '@/components/ui/SectionHeading';
+import {
+  CardSparkVisual,
+  SubpageHeroShowcase,
+  TelemetrySectionBanner,
+} from '@/components/ui/TelemetryVisuals';
 
 export const metadata: Metadata = {
   title: '03. Overall All-Rounder ELO & World Cup (Track #16)',
@@ -17,10 +24,10 @@ export const metadata: Metadata = {
 export default function AllRounderPage() {
   return (
     <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-10 px-4 sm:px-6 py-8 sm:py-12">
-      {/* 1. HERO & TELEMETRY OVERVIEW */}
+      {/* 1. HERO & TELEMETRY OVERVIEW (30% Midnight Navy Anchor) */}
       <section
         id="all-rounder-hero"
-        className="flex flex-col gap-7 rounded-2xl border border-cyan-500/20 bg-[#111827]/75 p-6 sm:p-8"
+        className="scroll-mt-24 flex flex-col gap-7 rounded-2xl border border-slate-800 bg-[#0B1120] p-6 sm:p-8 text-white shadow-lg"
       >
         <div className="grid grid-cols-1 lg:grid-cols-[1.12fr_0.88fr] items-stretch gap-8">
           <div className="flex flex-col justify-center gap-4">
@@ -38,19 +45,19 @@ export default function AllRounderPage() {
             <div className="flex flex-wrap sm:flex-nowrap items-center gap-3 pt-1">
               <a
                 href="#all-rounder-calculator"
-                className="inline-flex h-11 items-center justify-center rounded-lg bg-cyan-500 px-4 text-sm font-semibold text-[#090D16] transition-colors hover:bg-cyan-400 whitespace-nowrap"
+                className="inline-flex h-11 max-[480px]:w-full items-center justify-center rounded-lg bg-[#06B6D4] px-4 text-sm font-semibold text-[#0B1120] transition-colors hover:bg-cyan-300 whitespace-nowrap"
               >
                 Open All-Rounder Calculator
               </a>
               <Link
                 href="/"
-                className="inline-flex h-11 items-center justify-center rounded-lg border border-white/15 bg-[#090D16]/80 px-4 text-sm font-medium text-slate-200 transition-colors hover:border-cyan-500/50 hover:text-white whitespace-nowrap"
+                className="inline-flex h-11 max-[480px]:w-full items-center justify-center rounded-lg border border-white/15 bg-white/5 px-4 text-sm font-medium text-slate-100 transition-colors hover:border-cyan-400/60 hover:text-white whitespace-nowrap"
               >
                 ← 01. Home
               </Link>
               <Link
                 href="/championship-elo"
-                className="inline-flex h-11 items-center justify-center rounded-lg border border-violet-500/40 bg-violet-500/15 px-4 text-sm font-semibold text-slate-100 transition-colors hover:border-violet-400 hover:bg-violet-500/25 whitespace-nowrap"
+                className="inline-flex h-11 max-[480px]:w-full items-center justify-center rounded-lg border border-indigo-400/50 bg-[#4F46E5]/25 px-4 text-sm font-semibold text-white transition-colors hover:border-indigo-300 hover:bg-[#4F46E5]/40 whitespace-nowrap"
               >
                 04. Championship &amp; 500-Seed →
               </Link>
@@ -58,36 +65,46 @@ export default function AllRounderPage() {
           </div>
 
           <div className="flex items-center">
-            <DynamicSubpageMatrixField
-              accent="emerald"
-              caption="Track #16 Unified Index · Seed 500 · Top 128 World Cup"
+            <SubpageHeroShowcase
+              imageKey="hero"
+              badge="UNIFIED GLOBAL STANDING"
+              metricLabel="TRACK #16 INITIAL SEED"
+              title="Overall All-Rounder Composite"
+              metricValue="500.0"
+              caption="Top 128 Year-End World Cup Cut · Portal #10 Gate at 1500+"
             />
           </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div className="flex flex-col gap-2.5 rounded-xl border border-white/10 bg-[#090D16]/70 p-5 transition-colors hover:border-cyan-500/40">
-            <div className="font-mono text-xs tracking-wider text-cyan-400">
-              INITIALIZATION VALUE
+          <div className="flex flex-col gap-2.5 rounded-xl border border-white/12 bg-white/[0.05] p-5 transition-colors hover:border-cyan-400/50">
+            <div className="flex items-center justify-between gap-2">
+              <div className="font-mono text-xs font-semibold tracking-wider text-cyan-400">
+                INITIALIZATION VALUE
+              </div>
+              <CardSparkVisual variant="orbit" accent="cyan" />
             </div>
-            <div className="font-mono text-3xl font-bold text-cyan-400 tabular-nums">500</div>
+            <div className="font-mono text-3xl font-bold text-cyan-300 tabular-nums">500</div>
             <p className="text-sm leading-relaxed text-slate-300">
               Computed at initialization as{' '}
-              <span className="font-mono text-cyan-400">5 × 100 + 0 + 0 = 500</span> across the 5
+              <span className="font-mono text-cyan-300">5 × 100 + 0 + 0 = 500</span> across the 5
               starting Arena ELOs, initial Championship ELO (0), and Member Academy ELO (0).
             </p>
           </div>
-          <div className="flex flex-col gap-2.5 rounded-xl border border-white/10 bg-[#090D16]/70 p-5 transition-colors hover:border-cyan-500/40">
-            <div className="font-mono text-xs tracking-wider text-violet-400">
-              CROSS-TRACK WEIGHTS
+          <div className="flex flex-col gap-2.5 rounded-xl border border-white/12 bg-white/[0.05] p-5 transition-colors hover:border-indigo-400/50">
+            <div className="flex items-center justify-between gap-2">
+              <div className="font-mono text-xs font-semibold tracking-wider text-indigo-300">
+                CROSS-TRACK WEIGHTS
+              </div>
+              <CardSparkVisual variant="spark" accent="indigo" />
             </div>
-            <div className="font-mono text-3xl font-bold text-violet-400 tabular-nums">
+            <div className="font-mono text-3xl font-bold text-indigo-300 tabular-nums">
               0.35 · 0.50
             </div>
             <p className="text-sm leading-relaxed text-slate-300">
               Combines 100% of all 5 Domain Arena ELOs with{' '}
-              <span className="font-mono text-amber-400">0.35 × Championship ELO</span> (Track #17)
-              and <span className="font-mono text-emerald-400">0.50 × Member Academy ELO</span>{' '}
+              <span className="font-mono text-amber-300">0.35 × Championship ELO</span> (Track #17)
+              and <span className="font-mono text-emerald-300">0.50 × Member Academy ELO</span>{' '}
               (Track #20).
             </p>
           </div>
@@ -97,8 +114,13 @@ export default function AllRounderPage() {
       {/* 2. CANONICAL MASTER FORMULA & INTERACTIVE CALCULATOR */}
       <section
         id="all-rounder-calculator"
-        className="flex flex-col gap-6 rounded-2xl border border-violet-500/20 bg-[#111827]/75 p-6 sm:p-8"
+        className="scroll-mt-24 flex flex-col gap-6 rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-8 shadow-sm"
       >
+        <TelemetrySectionBanner
+          imageKey="expectation"
+          eyebrow="SECTION 02 · COMPOSITE TELEMETRY SIMULATOR"
+          caption="Overall All-Rounder Formula, Weight Contributions & Top 128 Cut-Off"
+        />
         <SectionHeading
           id="all-rounder-calculator"
           title="Canonical Master Formula & All-Rounder Telemetry Calculator"
@@ -110,43 +132,103 @@ export default function AllRounderPage() {
       {/* 3. SYSTEM MILESTONES & ANNUAL WORLD CUP QUALIFICATION */}
       <section
         id="world-cup-milestones"
-        className="flex flex-col gap-6 rounded-2xl border border-emerald-500/20 bg-[#111827]/75 p-6 sm:p-8"
+        className="scroll-mt-24 flex flex-col gap-6 rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-8 shadow-sm"
       >
         <SectionHeading
           id="world-cup-milestones"
           title="System Milestones & Annual World Cup Qualification"
         />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div className="flex flex-col gap-3 rounded-xl border border-white/10 bg-[#090D16]/70 p-5 transition-colors hover:border-cyan-500/40">
-            <div className="font-mono text-xs tracking-wider text-emerald-400">
-              PORTAL #10 (ARITHMO FORGE) AUTHORING GATE
+          <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-slate-50/75 p-5 transition-colors hover:border-emerald-300">
+            <div className="flex items-center justify-between gap-2">
+              <div className="font-mono text-xs font-semibold tracking-wider text-[#059669]">
+                PORTAL #10 (ARITHMO FORGE) AUTHORING GATE
+              </div>
+              <CardSparkVisual variant="shield" accent="emerald" />
             </div>
-            <div className="font-mono text-2xl font-bold text-emerald-400">
+            <div className="font-mono text-2xl font-bold text-[#059669]">
               1500+ ELO · 6 Clean
             </div>
-            <h3 className="font-display text-lg font-semibold text-white">
+            <h3 className="font-display text-lg font-bold text-[#0F172A]">
               Original Problem Authoring Unlock
             </h3>
-            <p className="text-sm leading-relaxed text-slate-300">
+            <p className="text-sm leading-relaxed text-[#475569]">
               Reaching 1500+ Overall All-Rounder ELO combined with 6 consecutive clean matches
               unlocks the ability to submit original problems to Arithmo Forge (Portal #10).
             </p>
           </div>
-          <div className="flex flex-col gap-3 rounded-xl border border-white/10 bg-[#090D16]/70 p-5 transition-colors hover:border-cyan-500/40">
-            <div className="font-mono text-xs tracking-wider text-cyan-400">
-              ANNUAL WORLD CUP QUALIFICATION
+          <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-slate-50/75 p-5 transition-colors hover:border-sky-300">
+            <div className="flex items-center justify-between gap-2">
+              <div className="font-mono text-xs font-semibold tracking-wider text-[#0284C7]">
+                ANNUAL WORLD CUP QUALIFICATION
+              </div>
+              <CardSparkVisual variant="orbit" accent="cyan" />
             </div>
-            <div className="font-mono text-2xl font-bold text-cyan-400">Top 128 Solvers</div>
-            <h3 className="font-display text-lg font-semibold text-white">
+            <div className="font-mono text-2xl font-bold text-[#0284C7]">Top 128 Solvers</div>
+            <h3 className="font-display text-lg font-bold text-[#0F172A]">
               Direct Leaderboard Qualification &amp; Track #16 Feed
             </h3>
-            <p className="text-sm leading-relaxed text-slate-300">
+            <p className="text-sm leading-relaxed text-[#475569]">
               At the end of the competitive year, the Top 128 solvers on the Overall All-Rounder ELO
               leaderboard qualify directly for the Annual World Cup. Every round played in the
               Annual World Cup feeds ELO directly into Track #16 (Overall All-Rounder ELO).
             </p>
           </div>
         </div>
+      </section>
+
+      {/* 4. VISUAL TELEMETRY DATA FLOW & CROSS-FEED ARCHITECTURE MAP */}
+      <section
+        id="all-rounder-flow-map"
+        className="scroll-mt-24 flex flex-col gap-6 rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-8 shadow-sm"
+      >
+        <TelemetrySectionBanner
+          imageKey="academy"
+          eyebrow="SECTION 04 · TRACK #16 CROSS-FEED ARCHITECTURE"
+          caption="Interactive Node Graph: 5 Arenas + 35% Champ + 50% Academy → World Cup"
+        />
+        <SectionHeading
+          id="all-rounder-flow-map"
+          title="Visual Telemetry Data Flow & Cross-Feed Architecture Map"
+          lead="Click any upstream or downstream node to inspect how Track #16 aggregates every Arena, Championship, and Member Academy stream into World Cup and Portal #10 gates."
+        />
+        <TelemetryFlowMap />
+      </section>
+
+      {/* 5. WORLD CUP QUALIFICATION GAP & PATHWAY PLANNER */}
+      <section
+        id="world-cup-planner"
+        className="scroll-mt-24 flex flex-col gap-6 rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-8 shadow-sm"
+      >
+        <TelemetrySectionBanner
+          imageKey="championship"
+          eyebrow="SECTION 05 · QUALIFICATION TARGETING"
+          caption="World Cup Cut-Off Gap & Cross-Track Improvement Planner"
+        />
+        <SectionHeading
+          id="world-cup-planner"
+          title="World Cup Qualification Gap & Track Contribution Planner"
+          lead="Select your target milestone—from 1500+ Portal #10 Forge access to Top 128 World Cup qualification—to see how much gain is needed across Core Arenas, Championship, or Member Academy."
+        />
+        <WorldCupSeasonPlanner />
+      </section>
+
+      {/* 6. GOVERNANCE & ANTI-FARM SAFEGUARDS */}
+      <section
+        id="all-rounder-governance"
+        className="scroll-mt-24 flex flex-col gap-6 rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-8 shadow-sm"
+      >
+        <TelemetrySectionBanner
+          imageKey="hero"
+          eyebrow="SECTION 06 · LEADERBOARD INTEGRITY & FAQ"
+          caption="Zero Pay-to-Win Enforcement, Anti-Farm Protection & Technical FAQ"
+        />
+        <SectionHeading
+          id="all-rounder-governance"
+          title="Integrity Governance Matrix & Technical FAQ"
+          lead="Verify how clean match streaks, Zero Pay-to-Win separation, and Anti-Farm bot locks safeguard the Top 128 World Cup standings."
+        />
+        <GovernanceAndFaqSection />
       </section>
     </div>
   );

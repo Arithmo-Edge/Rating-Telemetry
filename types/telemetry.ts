@@ -122,6 +122,14 @@ export interface ChampionshipCalibrationPoint {
   note: string;
 }
 
+export interface ChampionshipTrajectoryProfile {
+  id: 'consistent' | 'prodigy' | 'steady';
+  label: string;
+  badge: string;
+  summary: string;
+  points: ChampionshipCalibrationPoint[];
+}
+
 export interface AcademyDivision {
   num: string;
   name: 'Rising Guild' | 'Premier League' | 'Sovereign Citadel';

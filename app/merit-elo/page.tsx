@@ -7,9 +7,18 @@ import {
   ROUTES,
   SITE_META,
 } from '@/data/telemetry-registry';
-import { DynamicSubpageMatrixField } from '@/components/three/ThreeViewportWrapper';
 import { AntiFarmTester } from '@/components/simulators/AntiFarmTester';
+import { ContributionWalletEstimator } from '@/components/simulators/ContributionWalletEstimator';
+import { HqMeritLadderTracker } from '@/components/simulators/HqMeritLadderTracker';
+import { HqAuditPipelineSimulator } from '@/components/simulators/HqAuditPipelineSimulator';
+import { GovernanceAndFaqSection } from '@/components/simulators/GovernanceAndFaqSection';
+import { SettlementTimelineExplorer } from '@/components/simulators/SettlementTimelineExplorer';
 import { SectionHeading } from '@/components/ui/SectionHeading';
+import {
+  CardSparkVisual,
+  SubpageHeroShowcase,
+  TelemetrySectionBanner,
+} from '@/components/ui/TelemetryVisuals';
 
 export const metadata: Metadata = {
   title: '06. Contribution ELO, HQ Merit Ladder & Anti-Farm Shield',
@@ -22,10 +31,10 @@ export const metadata: Metadata = {
 export default function MeritEloPage() {
   return (
     <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-10 px-4 sm:px-6 py-8 sm:py-12">
-      {/* 1. HERO & TELEMETRY OVERVIEW */}
+      {/* 1. HERO & TELEMETRY OVERVIEW (30% Midnight Navy Anchor) */}
       <section
         id="merit-hero"
-        className="rounded-2xl border border-emerald-500/20 bg-[#111827]/75 p-6 sm:p-8"
+        className="scroll-mt-24 rounded-2xl border border-slate-800 bg-[#0B1120] p-6 sm:p-8 text-white shadow-lg"
       >
         <div className="grid grid-cols-1 lg:grid-cols-[1.12fr_0.88fr] items-stretch gap-8">
           <div className="flex flex-col justify-center gap-4">
@@ -43,19 +52,19 @@ export default function MeritEloPage() {
             <div className="flex flex-wrap sm:flex-nowrap items-center gap-3 pt-1">
               <a
                 href="#anti-farm-tester"
-                className="inline-flex h-11 items-center justify-center rounded-lg bg-cyan-500 px-4 text-sm font-semibold text-[#090D16] transition-colors hover:bg-cyan-400 whitespace-nowrap"
+                className="inline-flex h-11 max-[480px]:w-full items-center justify-center rounded-lg bg-[#06B6D4] px-4 text-sm font-semibold text-[#0B1120] transition-colors hover:bg-cyan-300 whitespace-nowrap"
               >
                 Open Anti-Farm Lock Tester
               </a>
               <Link
                 href="/academy-elo"
-                className="inline-flex h-11 items-center justify-center rounded-lg border border-white/15 bg-[#090D16]/80 px-4 text-sm font-medium text-slate-200 transition-colors hover:border-cyan-500/50 hover:text-white whitespace-nowrap"
+                className="inline-flex h-11 max-[480px]:w-full items-center justify-center rounded-lg border border-white/15 bg-white/5 px-4 text-sm font-medium text-slate-100 transition-colors hover:border-cyan-400/60 hover:text-white whitespace-nowrap"
               >
                 ← 05. 20th Academy ELO
               </Link>
               <Link
                 href="/"
-                className="inline-flex h-11 items-center justify-center rounded-lg border border-violet-500/40 bg-violet-500/15 px-4 text-sm font-semibold text-slate-100 transition-colors hover:border-violet-400 hover:bg-violet-500/25 whitespace-nowrap"
+                className="inline-flex h-11 max-[480px]:w-full items-center justify-center rounded-lg border border-indigo-400/50 bg-[#4F46E5]/25 px-4 text-sm font-semibold text-white transition-colors hover:border-indigo-300 hover:bg-[#4F46E5]/40 whitespace-nowrap"
               >
                 01. Home
               </Link>
@@ -63,9 +72,13 @@ export default function MeritEloPage() {
           </div>
 
           <div className="flex items-center">
-            <DynamicSubpageMatrixField
-              accent="emerald"
-              caption="Tracks #18 & #19 · 5-Tier HQ Ladder · Anti-Farm Shield"
+            <SubpageHeroShowcase
+              imageKey="academy"
+              badge="ZERO PAY-TO-WIN GOVERNANCE"
+              metricLabel="TRACKS #18 & #19"
+              title="Contribution Wallet & HQ Merit Ladder"
+              metricValue="100 → 1000+"
+              caption="Tracks #18 & #19 · 5-Tier HQ Ladder · Shadow Bot Shield (380–3140)"
             />
           </div>
         </div>
@@ -74,8 +87,13 @@ export default function MeritEloPage() {
       {/* 2. TRACK #18 · CONTRIBUTION ELO (STARTS AT 0) */}
       <section
         id="contribution-elo"
-        className="flex flex-col gap-6 rounded-2xl border border-cyan-500/20 bg-[#111827]/75 p-6 sm:p-8"
+        className="scroll-mt-24 flex flex-col gap-6 rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-8 shadow-sm"
       >
+        <TelemetrySectionBanner
+          imageKey="core-arenas"
+          eyebrow="SECTION 02 · TRACK #18 CONTRIBUTION ECONOMY"
+          caption="Blog-to-Lab, KaTeX Guidebooks, Arithmo Forge & Wallet Unlocks"
+        />
         <SectionHeading
           id="contribution-elo"
           title="Track #18 · Contribution ELO (Starts at 0)"
@@ -83,63 +101,83 @@ export default function MeritEloPage() {
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div className="flex flex-col gap-2.5 rounded-xl border border-white/10 bg-[#090D16]/70 p-5 transition-colors hover:border-cyan-500/40">
-            <div className="font-mono text-xs tracking-wider text-cyan-400">
-              ARITHMO SOCIALS (PORTAL #11) · BLOG-TO-LAB
+          <div className="flex flex-col gap-2.5 rounded-xl border border-slate-200 bg-slate-50/75 p-5 transition-colors hover:border-sky-300">
+            <div className="flex items-center justify-between gap-2">
+              <div className="font-mono text-xs font-semibold tracking-wider text-[#0284C7]">
+                ARITHMO SOCIALS (PORTAL #11) · BLOG-TO-LAB
+              </div>
+              <CardSparkVisual variant="spark" accent="cyan" />
             </div>
-            <div className="font-mono text-2xl font-bold text-cyan-400">+5 Contribution ELO</div>
-            <h3 className="font-display text-lg font-semibold text-white">
+            <div className="font-mono text-2xl font-bold text-[#0284C7]">+5 Contribution ELO</div>
+            <h3 className="font-display text-lg font-bold text-[#0F172A]">
               High-Quality Blog Publishing
             </h3>
-            <p className="text-sm leading-relaxed text-slate-300">
+            <p className="text-sm leading-relaxed text-[#475569]">
               Publishing a high-quality blog on Arithmo Socials (Portal #11) via Blog-to-Lab awards{' '}
-              <span className="font-mono text-cyan-400">+5 Contribution ELO</span>.
+              <span className="font-mono font-semibold text-[#0284C7]">+5 Contribution ELO</span>.
             </p>
           </div>
 
-          <div className="flex flex-col gap-2.5 rounded-xl border border-white/10 bg-[#090D16]/70 p-5 transition-colors hover:border-cyan-500/40">
-            <div className="font-mono text-xs tracking-wider text-violet-400">STUDY RESOURCES</div>
-            <div className="font-mono text-2xl font-bold text-violet-400">
+          <div className="flex flex-col gap-2.5 rounded-xl border border-slate-200 bg-slate-50/75 p-5 transition-colors hover:border-indigo-300">
+            <div className="flex items-center justify-between gap-2">
+              <div className="font-mono text-xs font-semibold tracking-wider text-[#4F46E5]">
+                STUDY RESOURCES
+              </div>
+              <CardSparkVisual variant="layers" accent="indigo" />
+            </div>
+            <div className="font-mono text-2xl font-bold text-[#4F46E5]">
               +2 Contribution ELO
             </div>
-            <h3 className="font-display text-lg font-semibold text-white">
+            <h3 className="font-display text-lg font-bold text-[#0F172A]">
               Official KaTeX Study Guidebook
             </h3>
-            <p className="text-sm leading-relaxed text-slate-300">
+            <p className="text-sm leading-relaxed text-[#475569]">
               Creating an official KaTeX Study Guidebook awards{' '}
-              <span className="font-mono text-violet-400">+2 Contribution ELO</span>.
+              <span className="font-mono font-semibold text-[#4F46E5]">+2 Contribution ELO</span>.
             </p>
           </div>
 
-          <div className="flex flex-col gap-2.5 rounded-xl border border-white/10 bg-[#090D16]/70 p-5 transition-colors hover:border-cyan-500/40">
-            <div className="font-mono text-xs tracking-wider text-emerald-400">
-              PORTAL #10 (ARITHMO FORGE)
+          <div className="flex flex-col gap-2.5 rounded-xl border border-slate-200 bg-slate-50/75 p-5 transition-colors hover:border-emerald-300">
+            <div className="flex items-center justify-between gap-2">
+              <div className="font-mono text-xs font-semibold tracking-wider text-[#059669]">
+                PORTAL #10 (ARITHMO FORGE)
+              </div>
+              <CardSparkVisual variant="orbit" accent="emerald" />
             </div>
-            <div className="font-mono text-2xl font-bold text-emerald-400">Dynamic ELO</div>
-            <h3 className="font-display text-lg font-semibold text-white">
+            <div className="font-mono text-2xl font-bold text-[#059669]">Dynamic ELO</div>
+            <h3 className="font-display text-lg font-bold text-[#0F172A]">
               Approved &amp; Audited Problems
             </h3>
-            <p className="text-sm leading-relaxed text-slate-300">
+            <p className="text-sm leading-relaxed text-[#475569]">
               Submitting approved &amp; audited problems to Portal #10 (Arithmo Forge) awards
               dynamic Contribution ELO scaled by problem difficulty. If Gemini invalidates a
               submitted problem during the Sunday Mega{' '}
-              <span className="font-mono text-amber-400">Total + 1</span> audit, a minor
-              Contribution ELO deduction is applied.
+              <span className="font-mono font-semibold text-[#D97706]">Total + 1</span> audit, a
+              minor Contribution ELO deduction is applied.
             </p>
           </div>
 
-          <div className="flex flex-col gap-2.5 rounded-xl border border-white/10 bg-[#090D16]/70 p-5 transition-colors hover:border-cyan-500/40">
-            <div className="font-mono text-xs tracking-wider text-amber-400">
-              INSTITUTIONAL CROSS-FEED
+          <div className="flex flex-col gap-2.5 rounded-xl border border-slate-200 bg-slate-50/75 p-5 transition-colors hover:border-amber-300">
+            <div className="flex items-center justify-between gap-2">
+              <div className="font-mono text-xs font-semibold tracking-wider text-[#D97706]">
+                INSTITUTIONAL CROSS-FEED
+              </div>
+              <CardSparkVisual variant="spark" accent="amber" />
             </div>
-            <div className="font-mono text-2xl font-bold text-amber-400">10% (0.10×)</div>
-            <h3 className="font-display text-lg font-semibold text-white">
+            <div className="font-mono text-2xl font-bold text-[#D97706]">10% (0.10×)</div>
+            <h3 className="font-display text-lg font-bold text-[#0F172A]">
               Member Academy ELO Feed
             </h3>
-            <p className="text-sm leading-relaxed text-slate-300">
-              Exactly <span className="font-mono text-amber-400">10% (0.10 × Member Academy ELO)</span>{' '}
+            <p className="text-sm leading-relaxed text-[#475569]">
+              Exactly{' '}
+              <span className="font-mono font-semibold text-[#D97706]">
+                10% (0.10 × Member Academy ELO)
+              </span>{' '}
               automatically feeds into Contribution ELO from{' '}
-              <Link href="/academy-elo" className="text-cyan-400 underline hover:text-cyan-300">
+              <Link
+                href="/academy-elo"
+                className="font-semibold text-[#0284C7] underline hover:text-sky-800"
+              >
                 Track #20
               </Link>
               .
@@ -148,61 +186,112 @@ export default function MeritEloPage() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div className="flex flex-col gap-2.5 rounded-xl border border-white/10 bg-[#090D16]/70 p-5 transition-colors hover:border-cyan-500/40">
-            <div className="font-mono text-xs tracking-wider text-emerald-400">
-              ARITHMO WALLET CREDIT UNLOCKS
+          <div className="flex flex-col gap-2.5 rounded-xl border border-slate-200 bg-slate-50/75 p-5 transition-colors hover:border-emerald-300">
+            <div className="flex items-center justify-between gap-2">
+              <div className="font-mono text-xs font-semibold tracking-wider text-[#059669]">
+                ARITHMO WALLET CREDIT UNLOCKS
+              </div>
+              <CardSparkVisual variant="shield" accent="emerald" />
             </div>
-            <div className="font-mono text-2xl font-bold text-emerald-400">
+            <div className="font-mono text-2xl font-bold text-[#059669]">
               +50 · +100 · +250 · +500
             </div>
-            <h3 className="font-display text-lg font-semibold text-white">
+            <h3 className="font-display text-lg font-bold text-[#0F172A]">
               Progressive Wallet Credit Milestones
             </h3>
-            <p className="text-sm leading-relaxed text-slate-300">
+            <p className="text-sm leading-relaxed text-[#475569]">
               Free Arithmo Wallet credits unlock progressively at{' '}
-              <span className="font-mono text-emerald-400">+50</span>,{' '}
-              <span className="font-mono text-emerald-400">+100</span>,{' '}
-              <span className="font-mono text-emerald-400">+250</span>, and{' '}
-              <span className="font-mono text-emerald-400">+500</span> Contribution ELO milestones.
+              <span className="font-mono font-semibold text-[#059669]">+50</span>,{' '}
+              <span className="font-mono font-semibold text-[#059669]">+100</span>,{' '}
+              <span className="font-mono font-semibold text-[#059669]">+250</span>, and{' '}
+              <span className="font-mono font-semibold text-[#059669]">+500</span> Contribution ELO
+              milestones.
             </p>
           </div>
 
-          <div className="flex flex-col gap-2.5 rounded-xl border border-white/10 bg-[#090D16]/70 p-5 transition-colors hover:border-cyan-500/40">
-            <div className="font-mono text-xs tracking-wider text-cyan-400">
-              HEADQUARTERS (HQ) ENTRY THRESHOLD
+          <div className="flex flex-col gap-2.5 rounded-xl border border-slate-200 bg-slate-50/75 p-5 transition-colors hover:border-sky-300">
+            <div className="flex items-center justify-between gap-2">
+              <div className="font-mono text-xs font-semibold tracking-wider text-[#0284C7]">
+                HEADQUARTERS (HQ) ENTRY THRESHOLD
+              </div>
+              <CardSparkVisual variant="shield" accent="cyan" />
             </div>
-            <div className="font-mono text-2xl font-bold text-cyan-400">+200 + 6 Clean</div>
-            <h3 className="font-display text-lg font-semibold text-white">HQ Induction Gate</h3>
-            <p className="text-sm leading-relaxed text-slate-300">
-              Reaching <span className="font-mono text-cyan-400">+200 Contribution ELO</span> combined
-              with <span className="font-mono text-cyan-400">6 consecutive clean matches</span> and{' '}
-              <span className="font-mono text-cyan-400">Prime Sovereign approval</span> unlocks
-              eligibility to enter Headquarters (HQ).
+            <div className="font-mono text-2xl font-bold text-[#0284C7]">+200 + 6 Clean</div>
+            <h3 className="font-display text-lg font-bold text-[#0F172A]">HQ Induction Gate</h3>
+            <p className="text-sm leading-relaxed text-[#475569]">
+              Reaching <span className="font-mono font-semibold text-[#0284C7]">+200 Contribution ELO</span>{' '}
+              combined with{' '}
+              <span className="font-mono font-semibold text-[#0284C7]">
+                6 consecutive clean matches
+              </span>{' '}
+              and{' '}
+              <span className="font-mono font-semibold text-[#0284C7]">
+                Prime Sovereign approval
+              </span>{' '}
+              unlocks eligibility to enter Headquarters (HQ).
             </p>
           </div>
         </div>
 
-        <div className="telemetry-table-scroll w-full rounded-xl border border-white/10 bg-[#090D16]/75">
-          <table className="telemetry-table w-full min-w-[680px] border-collapse text-left text-sm">
-            <thead className="sticky top-16 z-10 border-b border-white/10 bg-[#111827]/95 backdrop-blur-md">
-              <tr className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                <th className="px-4 py-3.5 whitespace-nowrap">Milestone</th>
-                <th className="px-4 py-3.5 text-right whitespace-nowrap">Contribution Threshold</th>
-                <th className="px-4 py-3.5 whitespace-nowrap">Reward / Gate</th>
-                <th className="px-4 py-3.5">Requirement</th>
+        {/* Interactive Contribution & Wallet Estimator */}
+        <ContributionWalletEstimator />
+
+        {/* Contribution Milestones Table (Responsive Vertical Cards <768px) */}
+        <div className="w-full md:overflow-x-auto lg:overflow-visible md:rounded-xl md:border md:border-slate-200 md:bg-white md:shadow-sm">
+          <table className="telemetry-table block md:table w-full md:min-w-[680px] lg:min-w-full border-separate border-spacing-0 text-left text-sm">
+            <thead className="hidden md:table-header-group lg:sticky lg:top-16 z-20 bg-slate-900 text-white">
+              <tr className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-100">
+                <th className="border-b border-slate-700 bg-slate-900 px-4 py-3.5 whitespace-nowrap rounded-tl-xl">
+                  Milestone
+                </th>
+                <th className="border-b border-slate-700 bg-slate-900 px-4 py-3.5 text-right whitespace-nowrap">
+                  Contribution Threshold
+                </th>
+                <th className="border-b border-slate-700 bg-slate-900 px-4 py-3.5 whitespace-nowrap">
+                  Reward / Gate
+                </th>
+                <th className="border-b border-slate-700 bg-slate-900 px-4 py-3.5 rounded-tr-xl">
+                  Requirement
+                </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/5">
+            <tbody className="block md:table-row-group">
               {CONTRIBUTION_MILESTONES.map((m) => (
-                <tr key={m.tier} className="transition-colors hover:bg-cyan-500/[0.04]">
-                  <td className="px-4 py-3.5 font-semibold text-white whitespace-nowrap">
+                <tr
+                  key={m.tier}
+                  className="block md:table-row rounded-xl border border-slate-200/90 bg-white p-4 mb-3.5 shadow-sm transition-colors hover:bg-sky-50/70 md:rounded-none md:border-0 md:p-0 md:mb-0 md:shadow-none"
+                >
+                  {/* Mobile Vertical Card (<768px) */}
+                  <td colSpan={4} className="block md:hidden border-0 p-0">
+                    <div className="flex flex-col gap-2">
+                      <div className="flex items-center justify-between gap-2">
+                        <strong className="font-display text-base font-bold text-[#0F172A]">
+                          {m.tier}
+                        </strong>
+                        <span className="inline-flex items-center rounded-md border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 font-mono text-xs font-bold text-[#059669] tabular-nums">
+                          {m.delta}
+                        </span>
+                      </div>
+                      <div className="text-sm font-medium text-[#0284C7]">{m.label}</div>
+                      <div className="rounded-lg border border-slate-200/80 bg-slate-50 p-3 text-xs text-[#475569]">
+                        {m.requirement}
+                      </div>
+                    </div>
+                  </td>
+
+                  {/* Desktop Cells (>=768px) */}
+                  <td className="hidden md:table-cell border-b border-slate-100 px-4 py-3.5 font-semibold text-[#0F172A] whitespace-nowrap">
                     {m.tier}
                   </td>
-                  <td className="px-4 py-3.5 text-right font-mono text-xs font-semibold text-emerald-400 tabular-nums whitespace-nowrap">
+                  <td className="hidden md:table-cell border-b border-slate-100 px-4 py-3.5 text-right font-mono text-xs font-bold text-[#059669] tabular-nums whitespace-nowrap">
                     {m.delta}
                   </td>
-                  <td className="px-4 py-3.5 text-slate-200">{m.label}</td>
-                  <td className="px-4 py-3.5 text-slate-300">{m.requirement}</td>
+                  <td className="hidden md:table-cell border-b border-slate-100 px-4 py-3.5 text-[#0F172A]">
+                    {m.label}
+                  </td>
+                  <td className="hidden md:table-cell border-b border-slate-100 px-4 py-3.5 text-[#475569]">
+                    {m.requirement}
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -213,8 +302,13 @@ export default function MeritEloPage() {
       {/* 3. TRACK #19 · HQ ELO & THE 5-TIER MERIT LADDER */}
       <section
         id="hq-merit-ladder"
-        className="flex flex-col gap-6 rounded-2xl border border-violet-500/20 bg-[#111827]/75 p-6 sm:p-8"
+        className="scroll-mt-24 flex flex-col gap-6 rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-8 shadow-sm"
       >
+        <TelemetrySectionBanner
+          imageKey="championship"
+          eyebrow="SECTION 03 · TRACK #19 HQ GOVERNANCE"
+          caption="Strict Freeze Protocol & 5-Tier Officer Merit Ladder (100+ to 1000+ Prime Sovereign)"
+        />
         <SectionHeading
           id="hq-merit-ladder"
           title="Track #19 · HQ ELO & The 5-Tier Merit Ladder (Starts at 100 Post-Induction)"
@@ -222,56 +316,100 @@ export default function MeritEloPage() {
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div className="flex flex-col gap-2.5 rounded-xl border border-white/10 bg-[#090D16]/70 p-5 transition-colors hover:border-cyan-500/40">
-            <div className="font-mono text-xs tracking-wider text-violet-400">
-              FREEZE &amp; ISOLATION PROTOCOL
+          <div className="flex flex-col gap-2.5 rounded-xl border border-slate-200 bg-slate-50/75 p-5 transition-colors hover:border-indigo-300">
+            <div className="flex items-center justify-between gap-2">
+              <div className="font-mono text-xs font-semibold tracking-wider text-[#4F46E5]">
+                FREEZE &amp; ISOLATION PROTOCOL
+              </div>
+              <CardSparkVisual variant="layers" accent="indigo" />
             </div>
-            <div className="font-mono text-3xl font-bold text-violet-400">Starts at 100</div>
-            <h3 className="font-display text-lg font-semibold text-white">
+            <div className="font-mono text-3xl font-bold text-[#4F46E5]">Starts at 100</div>
+            <h3 className="font-display text-lg font-bold text-[#0F172A]">
               Isolated Post-Induction Track
             </h3>
-            <p className="text-sm leading-relaxed text-slate-300">
+            <p className="text-sm leading-relaxed text-[#475569]">
               Upon HQ induction, Track #18 Contribution ELO freezes permanently and Track #19 HQ ELO
-              initializes at <span className="font-mono text-violet-400">100</span>.
+              initializes at <span className="font-mono font-semibold text-[#4F46E5]">100</span>.
             </p>
           </div>
 
-          <div className="flex flex-col gap-2.5 rounded-xl border border-white/10 bg-[#090D16]/70 p-5 transition-colors hover:border-cyan-500/40">
-            <div className="font-mono text-xs tracking-wider text-amber-400">
-              STRICT POSITIONAL CHRONOLOGY
+          <div className="flex flex-col gap-2.5 rounded-xl border border-slate-200 bg-slate-50/75 p-5 transition-colors hover:border-amber-300">
+            <div className="flex items-center justify-between gap-2">
+              <div className="font-mono text-xs font-semibold tracking-wider text-[#D97706]">
+                STRICT POSITIONAL CHRONOLOGY
+              </div>
+              <CardSparkVisual variant="shield" accent="amber" />
             </div>
-            <div className="font-mono text-3xl font-bold text-amber-400">Zero Backdated ELO</div>
-            <h3 className="font-display text-lg font-semibold text-white">No Backdated ELO Rule</h3>
-            <p className="text-sm leading-relaxed text-slate-300">
+            <div className="font-mono text-3xl font-bold text-[#D97706]">Zero Backdated ELO</div>
+            <h3 className="font-display text-lg font-bold text-[#0F172A]">No Backdated ELO Rule</h3>
+            <p className="text-sm leading-relaxed text-[#475569]">
               Zero backdated ELO is ever awarded for prior non-HQ contributions. All HQ progression
               begins strictly post-induction.
             </p>
           </div>
         </div>
 
-        <div className="telemetry-table-scroll w-full rounded-xl border border-white/10 bg-[#090D16]/75">
-          <table className="telemetry-table w-full min-w-[680px] border-collapse text-left text-sm">
-            <thead className="sticky top-16 z-10 border-b border-white/10 bg-[#111827]/95 backdrop-blur-md">
-              <tr className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                <th className="px-4 py-3.5 whitespace-nowrap">Tier &amp; Rank</th>
-                <th className="px-4 py-3.5 whitespace-nowrap">HQ ELO Threshold</th>
-                <th className="px-4 py-3.5 whitespace-nowrap">Unlocked Benefit</th>
-                <th className="px-4 py-3.5">Responsibilities &amp; Authority</th>
+        {/* Visual 5-Tier HQ Progression Tracker */}
+        <HqMeritLadderTracker />
+
+        {/* HQ Merit Ladder Table (Responsive Vertical Cards <768px) */}
+        <div className="w-full md:overflow-x-auto lg:overflow-visible md:rounded-xl md:border md:border-slate-200 md:bg-white md:shadow-sm">
+          <table className="telemetry-table block md:table w-full md:min-w-[680px] lg:min-w-full border-separate border-spacing-0 text-left text-sm">
+            <thead className="hidden md:table-header-group lg:sticky lg:top-16 z-20 bg-slate-900 text-white">
+              <tr className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-100">
+                <th className="border-b border-slate-700 bg-slate-900 px-4 py-3.5 whitespace-nowrap rounded-tl-xl">
+                  Tier &amp; Rank
+                </th>
+                <th className="border-b border-slate-700 bg-slate-900 px-4 py-3.5 whitespace-nowrap">
+                  HQ ELO Threshold
+                </th>
+                <th className="border-b border-slate-700 bg-slate-900 px-4 py-3.5 whitespace-nowrap">
+                  Unlocked Benefit
+                </th>
+                <th className="border-b border-slate-700 bg-slate-900 px-4 py-3.5 rounded-tr-xl">
+                  Responsibilities &amp; Authority
+                </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/5">
+            <tbody className="block md:table-row-group">
               {HQ_MERIT_LADDER.map((t) => (
-                <tr key={t.tier} className="transition-colors hover:bg-cyan-500/[0.04]">
-                  <td className="px-4 py-3.5 font-semibold text-white whitespace-nowrap">
+                <tr
+                  key={t.tier}
+                  className="block md:table-row rounded-xl border border-slate-200/90 bg-white p-4 mb-3.5 shadow-sm transition-colors hover:bg-sky-50/70 md:rounded-none md:border-0 md:p-0 md:mb-0 md:shadow-none"
+                >
+                  {/* Mobile Vertical Card (<768px) */}
+                  <td colSpan={4} className="block md:hidden border-0 p-0">
+                    <div className="flex flex-col gap-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <strong className="font-display text-base font-bold text-[#0F172A]">
+                          {t.tier}
+                        </strong>
+                        <span className="inline-flex items-center rounded-md border border-sky-200 bg-sky-50 px-2.5 py-0.5 font-mono text-xs font-bold text-[#0284C7]">
+                          {t.threshold}
+                        </span>
+                      </div>
+                      <div className="inline-flex w-fit items-center rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 font-mono text-xs font-bold text-[#059669]">
+                        {t.perk}
+                      </div>
+                      <div className="rounded-lg border border-slate-200/80 bg-slate-50 p-3 text-xs leading-relaxed text-[#475569]">
+                        {t.authority}
+                      </div>
+                    </div>
+                  </td>
+
+                  {/* Desktop Cells (>=768px) */}
+                  <td className="hidden md:table-cell border-b border-slate-100 px-4 py-3.5 font-semibold text-[#0F172A] whitespace-nowrap">
                     {t.tier}
                   </td>
-                  <td className="px-4 py-3.5 font-mono text-xs font-semibold text-cyan-400 whitespace-nowrap">
+                  <td className="hidden md:table-cell border-b border-slate-100 px-4 py-3.5 font-mono text-xs font-bold text-[#0284C7] whitespace-nowrap">
                     {t.threshold}
                   </td>
-                  <td className="px-4 py-3.5 font-mono text-xs font-semibold text-emerald-400 whitespace-nowrap">
+                  <td className="hidden md:table-cell border-b border-slate-100 px-4 py-3.5 font-mono text-xs font-bold text-[#059669] whitespace-nowrap">
                     {t.perk}
                   </td>
-                  <td className="px-4 py-3.5 text-slate-300">{t.authority}</td>
+                  <td className="hidden md:table-cell border-b border-slate-100 px-4 py-3.5 text-[#475569]">
+                    {t.authority}
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -282,14 +420,73 @@ export default function MeritEloPage() {
       {/* 4. ANTI-FARMING SHIELD & ZERO-IMPACT PROTECTION */}
       <section
         id="anti-farm-tester"
-        className="flex flex-col gap-6 rounded-2xl border border-amber-500/20 bg-[#111827]/75 p-6 sm:p-8"
+        className="scroll-mt-24 flex flex-col gap-6 rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-8 shadow-sm"
       >
+        <TelemetrySectionBanner
+          imageKey="expectation"
+          eyebrow="SECTION 04 · ANTI-FARMING PROTOCOL"
+          caption="12 Shadow Bots (380 Spark BOT → 3140 Apex BOT) & Hard Unrated Lock"
+        />
         <SectionHeading
           id="anti-farm-tester"
           title="Anti-Farming Shield & Zero-Impact Protection"
           lead="Covers the 12 AI Shadow Bots spanning from Spark BOT (380) up to Apex BOT (3140). If Bot ELO < Solver Arena ELO, the match is mandatorily locked as Unrated. The match becomes 100% Rated only when Bot ELO ≥ Solver Arena ELO."
         />
         <AntiFarmTester />
+      </section>
+
+      {/* 5. HQ INDUCTION READINESS & PRIME SOVEREIGN AUDIT SIMULATOR */}
+      <section
+        id="hq-audit-pipeline"
+        className="scroll-mt-24 flex flex-col gap-6 rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-8 shadow-sm"
+      >
+        <TelemetrySectionBanner
+          imageKey="academy"
+          eyebrow="SECTION 05 · TRACK #18 → TRACK #19 INDUCTION PIPELINE"
+          caption="Contribution ELO Permanent Freeze, 100 Seed Initialization & Officer Progression"
+        />
+        <SectionHeading
+          id="hq-audit-pipeline"
+          title="HQ Induction Readiness & Prime Sovereign Audit Simulator"
+          lead="Evaluate eligibility across the +200 Contribution ELO gate, 6 consecutive clean matches, and Prime Sovereign approval to preview Contribution freeze behavior and Track #19 HQ rank progression."
+        />
+        <HqAuditPipelineSimulator />
+      </section>
+
+      {/* 6. ANTI-FARM SHIELD, GOVERNANCE PROTOCOL MATRIX & TECHNICAL FAQ */}
+      <section
+        id="merit-governance-faq"
+        className="scroll-mt-24 flex flex-col gap-6 rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-8 shadow-sm"
+      >
+        <TelemetrySectionBanner
+          imageKey="hero"
+          eyebrow="SECTION 06 · GOVERNANCE SCENARIOS & TECHNICAL FAQ"
+          caption="Normal Rated Matches, Farming Locks, Appeal Windows & Policy Reference"
+        />
+        <SectionHeading
+          id="merit-governance-faq"
+          title="Anti-Farm Shield & Governance Protocol Matrix + FAQ"
+          lead="Switch between Normal Match, Blocked Farming Attempt, and Appeal Resolution scenarios to inspect real-time protocol enforcement."
+        />
+        <GovernanceAndFaqSection />
+      </section>
+
+      {/* 7. SUNDAY MEGA AUDIT & SETTLEMENT TIMELINE */}
+      <section
+        id="merit-settlement-timeline"
+        className="scroll-mt-24 flex flex-col gap-6 rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-8 shadow-sm"
+      >
+        <TelemetrySectionBanner
+          imageKey="championship"
+          eyebrow="SECTION 07 · AUDIT & ARBITRATION CLOCKS"
+          caption="Sunday Mega Total + 1 Audit & Appeal Resolution Timelines"
+        />
+        <SectionHeading
+          id="merit-settlement-timeline"
+          title="Sunday Mega Audit & Settlement Window Explorer"
+          lead="Inspect how Sunday Mega Total + 1 audits, Expert Mode 6h Find-the-Flaw phases, and answer-key appeal windows synchronize with Track #18 and Track #19."
+        />
+        <SettlementTimelineExplorer />
       </section>
     </div>
   );

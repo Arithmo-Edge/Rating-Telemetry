@@ -5,6 +5,8 @@ import {
   ACADEMY_PRESETS,
   computeGroupAcademyElo,
 } from '@/data/telemetry-registry';
+import { TelemetrySlider } from '@/components/ui/TelemetrySlider';
+import { CardSparkVisual } from '@/components/ui/TelemetryVisuals';
 
 export function AcademyInstitutionalSimulator() {
   const [top50Avg, setTop50Avg] = useState<number>(850);
@@ -30,10 +32,17 @@ export function AcademyInstitutionalSimulator() {
   const div = res.division;
   const divAccent =
     div.name === 'Rising Guild'
-      ? 'text-cyan-400'
+      ? 'text-[#0284C7]'
       : div.name === 'Premier League'
-        ? 'text-violet-400'
-        : 'text-amber-400';
+        ? 'text-[#4F46E5]'
+        : 'text-[#D97706]';
+
+  const markerPct = useMemo(() => {
+    const val = res.groupAcademyElo;
+    if (val <= 5500) return (val / 5500) * 45.8;
+    if (val <= 9000) return 45.8 + ((val - 5500) / 3500) * 29.2;
+    return Math.min(99, 75 + ((val - 9000) / 3000) * 25);
+  }, [res.groupAcademyElo]);
 
   const applyPreset = (p: (typeof ACADEMY_PRESETS)[number]) => {
     setActivePreset(p.id);
@@ -77,10 +86,10 @@ export function AcademyInstitutionalSimulator() {
               key={preset.id}
               type="button"
               onClick={() => applyPreset(preset)}
-              className={`min-h-[38px] rounded-lg border px-3.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
+              className={`min-h-[38px] max-[480px]:w-full rounded-lg border px-3.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                 isActive
-                  ? 'border-cyan-500 bg-cyan-500/15 text-white'
-                  : 'border-white/10 bg-[#111827]/75 text-slate-300 hover:border-cyan-500/40 hover:text-white'
+                  ? 'border-[#0284C7] bg-[#0284C7] text-white shadow-xs'
+                  : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-sky-400 hover:bg-sky-50 hover:text-sky-800'
               }`}
             >
               {preset.label}
@@ -91,24 +100,46 @@ export function AcademyInstitutionalSimulator() {
 
       {/* Group Output + Member Quick-Calculator */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-        <div className="flex flex-col gap-3 rounded-xl border border-white/10 bg-[#111827]/75 p-5 transition-colors hover:border-cyan-500/40">
-          <div className="font-mono text-xs tracking-wider text-cyan-400">
-            GROUP ACADEMY ELO OUTPUT
+        <div className="flex flex-col gap-3.5 rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-colors hover:border-sky-300">
+          <div className="flex items-center justify-between gap-2">
+            <div className="font-mono text-xs font-semibold tracking-wider text-[#0284C7]">
+              GROUP ACADEMY ELO OUTPUT
+            </div>
+            <CardSparkVisual variant="layers" accent="cyan" />
           </div>
-          <div className="font-mono text-4xl font-bold text-cyan-400 tabular-nums">
+          <div className="font-mono text-4xl font-bold text-[#0284C7] tabular-nums">
             {res.groupAcademyElo.toFixed(1)}
           </div>
-          <div className="rounded-lg border border-cyan-500/25 bg-[#090D16]/90 px-3.5 py-2.5 font-mono text-xs text-slate-200 tabular-nums">
+          <div className="rounded-lg border border-sky-200 bg-sky-50/70 px-3.5 py-2.5 font-mono text-xs font-semibold text-sky-950 tabular-nums">
             {res.top50Avg} + {res.groupClashElo} + ({top1Elo} + {top2Elo} + {top3Elo}) ={' '}
             {res.groupAcademyElo.toFixed(1)}
           </div>
+
+          {/* 3-Zone Segmented Division Progress Meter */}
+          <div className="flex flex-col gap-2 rounded-lg border border-slate-200 bg-slate-50 p-3">
+            <div className="relative flex h-3 w-full overflow-hidden rounded-full bg-slate-200">
+              <div className="h-full w-[45.8%] bg-[#0284C7]/45 border-r border-white" />
+              <div className="h-full w-[29.2%] bg-[#4F46E5]/45 border-r border-white" />
+              <div className="h-full w-[25%] bg-[#D97706]/45" />
+              <div
+                className="absolute top-0 bottom-0 w-2 -translate-x-1/2 rounded-full bg-[#0F172A] ring-2 ring-white shadow-md transition-all duration-300"
+                style={{ left: `${markerPct}%` }}
+              />
+            </div>
+            <div className="grid grid-cols-3 gap-1 font-mono text-[10px] font-semibold">
+              <span className="text-[#0284C7]">Div I (≤5,499)</span>
+              <span className="text-center text-[#4F46E5]">Div II (≤8,999)</span>
+              <span className="text-right text-[#D97706]">Div III (9,000+)</span>
+            </div>
+          </div>
+
           <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
-            <span className="text-slate-400">Classification:</span>
+            <span className="text-[#475569]">Classification:</span>
             <strong className={divAccent}>
               {div.num} · {div.name} ({div.capLabel})
             </strong>
           </div>
-          <p className="text-sm leading-relaxed text-slate-300">
+          <p className="text-sm leading-relaxed text-[#475569]">
             {div.nextDivision && div.nextThreshold !== null
               ? `${(div.nextThreshold - res.groupAcademyElo).toFixed(
                   1,
@@ -117,60 +148,43 @@ export function AcademyInstitutionalSimulator() {
           </p>
         </div>
 
-        <div className="flex flex-col gap-4 rounded-xl border border-white/10 bg-[#111827]/75 p-5 transition-colors hover:border-cyan-500/40">
-          <div className="font-mono text-xs tracking-wider text-cyan-400">
-            LAYER 2 · MEMBER ACADEMY ELO QUICK-CALCULATOR
+        <div className="flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-colors hover:border-sky-300">
+          <div className="flex items-center justify-between gap-2">
+            <div className="font-mono text-xs font-semibold tracking-wider text-[#0284C7]">
+              LAYER 2 · MEMBER ACADEMY ELO QUICK-CALCULATOR
+            </div>
+            <CardSparkVisual variant="spark" accent="emerald" />
           </div>
 
-          <div className="flex flex-col gap-2">
-            <div className="flex items-center justify-between gap-2 text-sm">
-              <label htmlFor="ac-member-num" className="font-semibold text-white">
-                Member Academy ELO
-              </label>
-              <span className="font-mono text-sm font-semibold text-emerald-400 tabular-nums">
-                {memberElo}
-              </span>
-            </div>
-            <div className="grid grid-cols-[1fr_104px] items-center gap-3">
-              <input
-                type="range"
-                min={0}
-                max={2000}
-                step={10}
-                value={Math.min(2000, memberElo)}
-                onChange={(e) => {
-                  setActivePreset('');
-                  setMemberElo(Number(e.target.value));
-                }}
-                aria-label="Member Academy ELO slider"
-                className="telemetry-range"
-              />
-              <input
-                id="ac-member-num"
-                type="number"
-                min={0}
-                max={5000}
-                step={1}
-                value={memberElo}
-                onChange={(e) => {
-                  setActivePreset('');
-                  setMemberElo(Math.max(0, Number(e.target.value || 0)));
-                }}
-                className="min-h-[40px] w-full rounded-lg border border-white/10 bg-[#090D16] px-3 py-1.5 font-mono text-sm text-white tabular-nums focus:border-cyan-400 focus:outline-none"
-              />
-            </div>
-          </div>
+          <TelemetrySlider
+            id="ac-member-num"
+            label="Member Academy ELO"
+            value={memberElo}
+            min={0}
+            max={2000}
+            maxInput={5000}
+            step={10}
+            valueAccentClass="text-[#059669]"
+            onChange={(val) => {
+              setActivePreset('');
+              setMemberElo(val);
+            }}
+          />
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-            <div className="rounded-lg border border-cyan-500/25 bg-[#090D16]/85 p-3">
-              <div className="font-mono text-[11px] text-slate-400">TRACK #16 (+50%)</div>
-              <div className="mt-1 font-mono text-xl font-bold text-cyan-400 tabular-nums">
+          <div className="mt-auto grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <div className="rounded-lg border border-sky-200 bg-sky-50/70 p-3">
+              <div className="font-mono text-[11px] font-semibold text-[#475569]">
+                TRACK #16 (+50%)
+              </div>
+              <div className="mt-1 font-mono text-xl font-bold text-[#0284C7] tabular-nums">
                 +{(memberElo * 0.5).toFixed(1)}
               </div>
             </div>
-            <div className="rounded-lg border border-emerald-500/25 bg-[#090D16]/85 p-3">
-              <div className="font-mono text-[11px] text-slate-400">TRACK #18 (+10%)</div>
-              <div className="mt-1 font-mono text-xl font-bold text-emerald-400 tabular-nums">
+            <div className="rounded-lg border border-emerald-200 bg-emerald-50/70 p-3">
+              <div className="font-mono text-[11px] font-semibold text-[#475569]">
+                TRACK #18 (+10%)
+              </div>
+              <div className="mt-1 font-mono text-xl font-bold text-[#059669] tabular-nums">
                 +{(memberElo * 0.1).toFixed(1)}
               </div>
             </div>
@@ -180,113 +194,62 @@ export function AcademyInstitutionalSimulator() {
 
       {/* 2-Column Top Row: Top 50% Roster + Group Clash ELO */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-        <div className="flex flex-col gap-2.5 rounded-xl border border-white/10 bg-[#111827]/75 p-5 transition-colors hover:border-cyan-500/40">
-          <label htmlFor="ac-top50-num" className="text-sm font-semibold text-white">
-            Avg of Top 50% Roster All-Rounder ELO
-          </label>
-          <div className="grid grid-cols-[1fr_104px] items-center gap-3">
-            <input
-              type="range"
-              min={0}
-              max={3500}
-              step={10}
-              value={Math.min(3500, top50Avg)}
-              onChange={(e) => {
-                setActivePreset('');
-                setTop50Avg(Number(e.target.value));
-              }}
-              aria-label="Avg of Top 50% Roster slider"
-              className="telemetry-range"
-            />
-            <input
-              id="ac-top50-num"
-              type="number"
-              min={0}
-              max={10000}
-              step={1}
-              value={top50Avg}
-              onChange={(e) => {
-                setActivePreset('');
-                setTop50Avg(Math.max(0, Number(e.target.value || 0)));
-              }}
-              className="min-h-[40px] w-full rounded-lg border border-white/10 bg-[#090D16] px-3 py-1.5 font-mono text-sm text-white tabular-nums focus:border-cyan-400 focus:outline-none"
-            />
-          </div>
+        <div className="flex flex-col gap-2.5 rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-colors hover:border-sky-300">
+          <TelemetrySlider
+            id="ac-top50-num"
+            label="Avg of Top 50% Roster All-Rounder ELO"
+            value={top50Avg}
+            min={0}
+            max={3500}
+            maxInput={10000}
+            step={10}
+            valueAccentClass="text-[#0284C7]"
+            onChange={(val) => {
+              setActivePreset('');
+              setTop50Avg(val);
+            }}
+          />
         </div>
 
-        <div className="flex flex-col gap-2.5 rounded-xl border border-white/10 bg-[#111827]/75 p-5 transition-colors hover:border-cyan-500/40">
-          <label htmlFor="ac-clash-num" className="text-sm font-semibold text-white">
-            Group Clash ELO
-          </label>
-          <div className="grid grid-cols-[1fr_104px] items-center gap-3">
-            <input
-              type="range"
-              min={0}
-              max={3500}
-              step={10}
-              value={Math.min(3500, groupClashElo)}
-              onChange={(e) => {
-                setActivePreset('');
-                setGroupClashElo(Number(e.target.value));
-              }}
-              aria-label="Group Clash ELO slider"
-              className="telemetry-range"
-            />
-            <input
-              id="ac-clash-num"
-              type="number"
-              min={0}
-              max={10000}
-              step={1}
-              value={groupClashElo}
-              onChange={(e) => {
-                setActivePreset('');
-                setGroupClashElo(Math.max(0, Number(e.target.value || 0)));
-              }}
-              className="min-h-[40px] w-full rounded-lg border border-white/10 bg-[#090D16] px-3 py-1.5 font-mono text-sm text-white tabular-nums focus:border-cyan-400 focus:outline-none"
-            />
-          </div>
+        <div className="flex flex-col gap-2.5 rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-colors hover:border-sky-300">
+          <TelemetrySlider
+            id="ac-clash-num"
+            label="Group Clash ELO"
+            value={groupClashElo}
+            min={0}
+            max={3500}
+            maxInput={10000}
+            step={10}
+            valueAccentClass="text-[#4F46E5]"
+            onChange={(val) => {
+              setActivePreset('');
+              setGroupClashElo(val);
+            }}
+          />
         </div>
       </div>
 
-      {/* Unified 3-Column Row for Top 1, Top 2, and Top 3 Members (Eliminates Orphan 5th Card) */}
+      {/* Unified 3-Column Row for Top 1, Top 2, and Top 3 Members */}
       <div className="collapse-at-992 grid grid-cols-1 lg:grid-cols-3 gap-5">
         {top3Members.map((m) => (
           <div
             key={m.id}
-            className="flex flex-col gap-2.5 rounded-xl border border-white/10 bg-[#111827]/75 p-5 transition-colors hover:border-cyan-500/40"
+            className="flex flex-col gap-2.5 rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-colors hover:border-sky-300"
           >
-            <label htmlFor={`${m.id}-num`} className="text-sm font-semibold text-white">
-              {m.label}
-            </label>
-            <div className="grid grid-cols-[1fr_96px] items-center gap-3">
-              <input
-                type="range"
-                min={0}
-                max={3500}
-                step={10}
-                value={Math.min(3500, m.val)}
-                onChange={(e) => {
-                  setActivePreset('');
-                  m.setter(Number(e.target.value));
-                }}
-                aria-label={`${m.label} slider`}
-                className="telemetry-range"
-              />
-              <input
-                id={`${m.id}-num`}
-                type="number"
-                min={0}
-                max={10000}
-                step={1}
-                value={m.val}
-                onChange={(e) => {
-                  setActivePreset('');
-                  m.setter(Math.max(0, Number(e.target.value || 0)));
-                }}
-                className="min-h-[40px] w-full rounded-lg border border-white/10 bg-[#090D16] px-3 py-1.5 font-mono text-sm text-white tabular-nums focus:border-cyan-400 focus:outline-none"
-              />
-            </div>
+            <TelemetrySlider
+              id={`${m.id}-num`}
+              label={m.label}
+              value={m.val}
+              min={0}
+              max={3500}
+              maxInput={10000}
+              step={10}
+              valueAccentClass="text-[#0284C7]"
+              onChange={(val) => {
+                setActivePreset('');
+                m.setter(val);
+              }}
+            />
           </div>
         ))}
       </div>

@@ -2,10 +2,18 @@ import React from 'react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { ACADEMY_DIVISIONS, ROUTES, SITE_META } from '@/data/telemetry-registry';
-import { DynamicSubpageMatrixField } from '@/components/three/ThreeViewportWrapper';
 import { AcademyInstitutionalSimulator } from '@/components/simulators/AcademyInstitutionalSimulator';
+import { DualHandlePreviewer } from '@/components/simulators/DualHandlePreviewer';
+import { TelemetryFlowMap } from '@/components/simulators/TelemetryFlowMap';
+import { AcademyClashSimulator } from '@/components/simulators/AcademyClashSimulator';
+import { GovernanceAndFaqSection } from '@/components/simulators/GovernanceAndFaqSection';
 import { FormulaBox } from '@/components/ui/FormulaBox';
 import { SectionHeading } from '@/components/ui/SectionHeading';
+import {
+  CardSparkVisual,
+  SubpageHeroShowcase,
+  TelemetrySectionBanner,
+} from '@/components/ui/TelemetryVisuals';
 
 export const metadata: Metadata = {
   title: '05. 20th Academy ELO: Dual-Layer Institutional Architecture (Track #20)',
@@ -18,14 +26,14 @@ export const metadata: Metadata = {
 export default function AcademyEloPage() {
   return (
     <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-10 px-4 sm:px-6 py-8 sm:py-12">
-      {/* 1. HERO & DUAL-HANDLE ISOLATION PROTOCOL */}
+      {/* 1. HERO & DUAL-HANDLE ISOLATION PROTOCOL (30% Midnight Navy Anchor) */}
       <section
         id="academy-hero"
-        className="flex flex-col gap-7 rounded-2xl border border-cyan-500/20 bg-[#111827]/75 p-6 sm:p-8"
+        className="scroll-mt-24 flex flex-col gap-7 rounded-2xl border border-slate-800 bg-[#0B1120] p-6 sm:p-8 text-white shadow-lg"
       >
         <div className="grid grid-cols-1 lg:grid-cols-[1.12fr_0.88fr] items-stretch gap-8">
           <div className="flex flex-col justify-center gap-4">
-            <div className="font-mono text-xs tracking-wider text-violet-400">
+            <div className="font-mono text-xs tracking-wider text-indigo-300">
               ROUTE 05 · TRACK #20 · DUAL-LAYER ACADEMY TELEMETRY
             </div>
             <h1 className="font-display text-3xl sm:text-4xl font-bold leading-tight tracking-tight text-white [text-wrap:balance]">
@@ -39,19 +47,19 @@ export default function AcademyEloPage() {
             <div className="flex flex-wrap sm:flex-nowrap items-center gap-3 pt-1">
               <a
                 href="#institutional-simulator"
-                className="inline-flex h-11 items-center justify-center rounded-lg bg-cyan-500 px-4 text-sm font-semibold text-[#090D16] transition-colors hover:bg-cyan-400 whitespace-nowrap"
+                className="inline-flex h-11 max-[480px]:w-full items-center justify-center rounded-lg bg-[#06B6D4] px-4 text-sm font-semibold text-[#0B1120] transition-colors hover:bg-cyan-300 whitespace-nowrap"
               >
                 Open Institutional Simulator
               </a>
               <Link
                 href="/championship-elo"
-                className="inline-flex h-11 items-center justify-center rounded-lg border border-white/15 bg-[#090D16]/80 px-4 text-sm font-medium text-slate-200 transition-colors hover:border-cyan-500/50 hover:text-white whitespace-nowrap"
+                className="inline-flex h-11 max-[480px]:w-full items-center justify-center rounded-lg border border-white/15 bg-white/5 px-4 text-sm font-medium text-slate-100 transition-colors hover:border-cyan-400/60 hover:text-white whitespace-nowrap"
               >
                 ← 04. Championship &amp; 500-Seed
               </Link>
               <Link
                 href="/merit-elo"
-                className="inline-flex h-11 items-center justify-center rounded-lg border border-violet-500/40 bg-violet-500/15 px-4 text-sm font-semibold text-slate-100 transition-colors hover:border-violet-400 hover:bg-violet-500/25 whitespace-nowrap"
+                className="inline-flex h-11 max-[480px]:w-full items-center justify-center rounded-lg border border-indigo-400/50 bg-[#4F46E5]/25 px-4 text-sm font-semibold text-white transition-colors hover:border-indigo-300 hover:bg-[#4F46E5]/40 whitespace-nowrap"
               >
                 06. Contribution, HQ &amp; Anti-Farm →
               </Link>
@@ -59,19 +67,29 @@ export default function AcademyEloPage() {
           </div>
 
           <div className="flex items-center">
-            <DynamicSubpageMatrixField
-              accent="violet"
+            <SubpageHeroShowcase
+              imageKey="academy"
+              badge="DUAL-HANDLE ISOLATION PROTOCOL"
+              metricLabel="TRACK #20 DUAL LAYER"
+              title="Group & Member Institutional ELO"
+              metricValue="50% / 10%"
               caption="Dual-Handle Isolation · @username-academyname vs @username"
             />
           </div>
         </div>
 
+        {/* Interactive Dual-Handle Identity Generator */}
+        <DualHandlePreviewer />
+
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div className="flex flex-col gap-2.5 rounded-xl border border-white/10 bg-[#090D16]/70 p-5 transition-colors hover:border-cyan-500/40">
-            <div className="font-mono text-xs tracking-wider text-cyan-400">
-              INSTITUTIONAL ACCOUNT HANDLE
+          <div className="flex flex-col gap-2.5 rounded-xl border border-white/12 bg-white/[0.05] p-5 transition-colors hover:border-cyan-400/50">
+            <div className="flex items-center justify-between gap-2">
+              <div className="font-mono text-xs font-semibold tracking-wider text-cyan-400">
+                INSTITUTIONAL ACCOUNT HANDLE
+              </div>
+              <CardSparkVisual variant="layers" accent="cyan" />
             </div>
-            <div className="font-mono text-xl sm:text-2xl font-bold text-cyan-400 break-all">
+            <div className="font-mono text-xl sm:text-2xl font-bold text-cyan-300 break-all">
               @username-academyname
             </div>
             <p className="text-sm leading-relaxed text-slate-300">
@@ -79,11 +97,14 @@ export default function AcademyEloPage() {
               rosters, and internal Academy Contests.
             </p>
           </div>
-          <div className="flex flex-col gap-2.5 rounded-xl border border-white/10 bg-[#090D16]/70 p-5 transition-colors hover:border-cyan-500/40">
-            <div className="font-mono text-xs tracking-wider text-violet-400">
-              PERSONAL INDIVIDUAL ACCOUNT HANDLE
+          <div className="flex flex-col gap-2.5 rounded-xl border border-white/12 bg-white/[0.05] p-5 transition-colors hover:border-indigo-400/50">
+            <div className="flex items-center justify-between gap-2">
+              <div className="font-mono text-xs font-semibold tracking-wider text-indigo-300">
+                PERSONAL INDIVIDUAL ACCOUNT HANDLE
+              </div>
+              <CardSparkVisual variant="shield" accent="indigo" />
             </div>
-            <div className="font-mono text-xl sm:text-2xl font-bold text-violet-400">
+            <div className="font-mono text-xl sm:text-2xl font-bold text-indigo-300">
               @username
             </div>
             <p className="text-sm leading-relaxed text-slate-300">
@@ -97,8 +118,13 @@ export default function AcademyEloPage() {
       {/* 2. LAYER 1 — GROUP ACADEMY ELO (INSTITUTIONAL RATING & 3 DIVISIONS) */}
       <section
         id="group-academy-layer"
-        className="flex flex-col gap-6 rounded-2xl border border-violet-500/20 bg-[#111827]/75 p-6 sm:p-8"
+        className="scroll-mt-24 flex flex-col gap-6 rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-8 shadow-sm"
       >
+        <TelemetrySectionBanner
+          imageKey="academy"
+          eyebrow="SECTION 02 · LAYER 1 INSTITUTIONAL RATING"
+          caption="Group Academy ELO Formula & 3 Upper-Capped Divisions"
+        />
         <SectionHeading
           id="group-academy-layer"
           title="Layer 1 — Group Academy ELO (Institutional Rating & 3 Divisions)"
@@ -108,7 +134,7 @@ export default function AcademyEloPage() {
         <FormulaBox
           formula="Group Academy ELO = Avg(Top 50% Roster All-Rounder ELO) + Group Clash ELO + Σ (k=1 to 3) [Top 3 Members' All-Rounder ELO]"
           copyText="Group Academy ELO = Avg(Top 50% Roster All-Rounder ELO) + Group Clash ELO + Sum(k=1 to 3)[Top 3 Members' All-Rounder ELO]"
-          copyLabel="Copied Group Academy formula"
+          copyLabel="Copied to clipboard"
           accent="violet"
         />
 
@@ -118,33 +144,39 @@ export default function AcademyEloPage() {
             const isRising = d.name === 'Rising Guild';
             const isPremier = d.name === 'Premier League';
             const borderClass = isRising
-              ? 'border-cyan-500/35 hover:border-cyan-400/60'
+              ? 'border-sky-200 hover:border-[#0284C7]'
               : isPremier
-                ? 'border-violet-500/35 hover:border-violet-400/60'
-                : 'border-amber-500/35 hover:border-amber-400/60';
+                ? 'border-indigo-200 hover:border-[#4F46E5]'
+                : 'border-amber-200 hover:border-[#D97706]';
             const accentClass = isRising
-              ? 'text-cyan-400'
+              ? 'text-[#0284C7]'
               : isPremier
-                ? 'text-violet-400'
-                : 'text-amber-400';
+                ? 'text-[#4F46E5]'
+                : 'text-[#D97706]';
 
             return (
               <div
                 key={d.num}
-                className={`flex flex-col gap-3 rounded-xl border bg-[#090D16]/75 p-5 transition-colors ${borderClass}`}
+                className={`flex flex-col gap-3 rounded-xl border bg-slate-50/75 p-5 transition-colors ${borderClass}`}
               >
-                <div className={`font-mono text-xs tracking-wider ${accentClass}`}>
-                  {d.num.toUpperCase()}
+                <div className="flex items-center justify-between gap-2">
+                  <div className={`font-mono text-xs font-semibold tracking-wider ${accentClass}`}>
+                    {d.num.toUpperCase()}
+                  </div>
+                  <CardSparkVisual
+                    variant="layers"
+                    accent={isRising ? 'cyan' : isPremier ? 'indigo' : 'amber'}
+                  />
                 </div>
                 <div className={`font-mono text-2xl sm:text-3xl font-bold tabular-nums ${accentClass}`}>
                   {d.capLabel}
                 </div>
-                <h3 className="font-display text-lg font-semibold text-white">
+                <h3 className="font-display text-lg font-bold text-[#0F172A]">
                   {d.num} · {d.name}
                 </h3>
-                <p className="text-sm text-slate-300">
+                <p className="text-sm text-[#475569]">
                   Group Academy ELO Band:{' '}
-                  <span className="font-mono font-semibold text-slate-100">{d.rangeLabel}</span>
+                  <span className="font-mono font-semibold text-[#0F172A]">{d.rangeLabel}</span>
                 </p>
               </div>
             );
@@ -155,7 +187,7 @@ export default function AcademyEloPage() {
       {/* 3. LAYER 2 — MEMBER ACADEMY ELO (INDIVIDUAL INSTITUTIONAL MERIT) */}
       <section
         id="member-academy-layer"
-        className="flex flex-col gap-6 rounded-2xl border border-emerald-500/20 bg-[#111827]/75 p-6 sm:p-8"
+        className="scroll-mt-24 flex flex-col gap-6 rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-8 shadow-sm"
       >
         <SectionHeading
           id="member-academy-layer"
@@ -164,36 +196,53 @@ export default function AcademyEloPage() {
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div className="flex flex-col gap-3 rounded-xl border border-white/10 bg-[#090D16]/70 p-5 transition-colors hover:border-cyan-500/40">
-            <div className="font-mono text-xs tracking-wider text-cyan-400">
-              CROSS-TRACK FEED 01 · TRACK #16
+          <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-slate-50/75 p-5 transition-colors hover:border-sky-300">
+            <div className="flex items-center justify-between gap-2">
+              <div className="font-mono text-xs font-semibold tracking-wider text-[#0284C7]">
+                CROSS-TRACK FEED 01 · TRACK #16
+              </div>
+              <CardSparkVisual variant="spark" accent="cyan" />
             </div>
-            <div className="font-mono text-3xl font-bold text-cyan-400">50% (0.50×)</div>
-            <h3 className="font-display text-lg font-semibold text-white">
+            <div className="font-mono text-3xl font-bold text-[#0284C7]">50% (0.50×)</div>
+            <h3 className="font-display text-lg font-bold text-[#0F172A]">
               Direct Feed to Overall All-Rounder ELO
             </h3>
-            <p className="text-sm leading-relaxed text-slate-300">
-              Exactly <span className="font-mono text-cyan-400">50% (0.50 × Member Academy ELO)</span>{' '}
+            <p className="text-sm leading-relaxed text-[#475569]">
+              Exactly{' '}
+              <span className="font-mono font-semibold text-[#0284C7]">
+                50% (0.50 × Member Academy ELO)
+              </span>{' '}
               feeds directly into{' '}
-              <Link href="/all-rounder" className="text-cyan-400 underline hover:text-cyan-300">
+              <Link
+                href="/all-rounder"
+                className="font-semibold text-[#0284C7] underline hover:text-sky-800"
+              >
                 Track #16 (Overall All-Rounder ELO)
               </Link>
               .
             </p>
           </div>
-          <div className="flex flex-col gap-3 rounded-xl border border-white/10 bg-[#090D16]/70 p-5 transition-colors hover:border-cyan-500/40">
-            <div className="font-mono text-xs tracking-wider text-emerald-400">
-              CROSS-TRACK FEED 02 · TRACK #18
+          <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-slate-50/75 p-5 transition-colors hover:border-emerald-300">
+            <div className="flex items-center justify-between gap-2">
+              <div className="font-mono text-xs font-semibold tracking-wider text-[#059669]">
+                CROSS-TRACK FEED 02 · TRACK #18
+              </div>
+              <CardSparkVisual variant="spark" accent="emerald" />
             </div>
-            <div className="font-mono text-3xl font-bold text-emerald-400">10% (0.10×)</div>
-            <h3 className="font-display text-lg font-semibold text-white">
+            <div className="font-mono text-3xl font-bold text-[#059669]">10% (0.10×)</div>
+            <h3 className="font-display text-lg font-bold text-[#0F172A]">
               Automated Feed to Contribution ELO
             </h3>
-            <p className="text-sm leading-relaxed text-slate-300">
+            <p className="text-sm leading-relaxed text-[#475569]">
               Exactly{' '}
-              <span className="font-mono text-emerald-400">10% (0.10 × Member Academy ELO)</span>{' '}
+              <span className="font-mono font-semibold text-[#059669]">
+                10% (0.10 × Member Academy ELO)
+              </span>{' '}
               feeds automatically into{' '}
-              <Link href="/merit-elo" className="text-emerald-400 underline hover:text-emerald-300">
+              <Link
+                href="/merit-elo"
+                className="font-semibold text-[#059669] underline hover:text-emerald-800"
+              >
                 Track #18 (Contribution ELO)
               </Link>
               .
@@ -205,7 +254,7 @@ export default function AcademyEloPage() {
       {/* 4. INTERACTIVE GROUP ACADEMY ELO & DIVISION SIMULATOR */}
       <section
         id="institutional-simulator"
-        className="flex flex-col gap-6 rounded-2xl border border-amber-500/20 bg-[#111827]/75 p-6 sm:p-8"
+        className="scroll-mt-24 flex flex-col gap-6 rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-8 shadow-sm"
       >
         <SectionHeading
           id="institutional-simulator"
@@ -213,6 +262,60 @@ export default function AcademyEloPage() {
           lead="Test a mock academy roster to compute exact Group Academy ELO and institutional division classification, plus simulate individual Member Academy ELO cross-track feeds."
         />
         <AcademyInstitutionalSimulator />
+      </section>
+
+      {/* 5. VISUAL TELEMETRY DATA FLOW & CROSS-FEED ARCHITECTURE MAP */}
+      <section
+        id="academy-flow-map"
+        className="scroll-mt-24 flex flex-col gap-6 rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-8 shadow-sm"
+      >
+        <TelemetrySectionBanner
+          imageKey="hero"
+          eyebrow="SECTION 05 · TRACK #20 DUAL-FEED ARCHITECTURE"
+          caption="Visual Telemetry Data Flow: 50% → All-Rounder (#16) & 10% → Contribution (#18)"
+        />
+        <SectionHeading
+          id="academy-flow-map"
+          title="Visual Telemetry Data Flow & Cross-Feed Architecture Map"
+          lead="Select the Academy ELO node or downstream targets to inspect how Member Academy ELO feeds 50% into Track #16 Overall All-Rounder and 10% into Track #18 Contribution Wallet."
+        />
+        <TelemetryFlowMap />
+      </section>
+
+      {/* 6. INTER-ACADEMY CLASH & ROSTER PROMOTION SIMULATOR */}
+      <section
+        id="academy-clash-simulator"
+        className="scroll-mt-24 flex flex-col gap-6 rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-8 shadow-sm"
+      >
+        <TelemetrySectionBanner
+          imageKey="championship"
+          eyebrow="SECTION 06 · INTER-ACADEMY CLASH TELEMETRY"
+          caption="Simulate Institutional Clashes, Division Promotions & Dual-Handle Isolation"
+        />
+        <SectionHeading
+          id="academy-clash-simulator"
+          title="Inter-Academy Clash & Division Promotion Simulator"
+          lead="Test how official Inter-Academy Clashes impact Group Clash ELO across Rising Guild (<=5,499), Premier League (<=8,999), and Sovereign Citadel (Unlimited) while updating Member Academy feeds."
+        />
+        <AcademyClashSimulator />
+      </section>
+
+      {/* 7. DUAL-HANDLE GOVERNANCE MATRIX & FAQ */}
+      <section
+        id="academy-governance"
+        className="scroll-mt-24 flex flex-col gap-6 rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-8 shadow-sm"
+      >
+        <TelemetrySectionBanner
+          imageKey="expectation"
+          eyebrow="SECTION 07 · DUAL-HANDLE ISOLATION PROTOCOL"
+          caption="Anti-Farm Shield, Dual-Handle Separation Matrix & Technical FAQ"
+        />
+        <SectionHeading
+          id="academy-governance"
+          title="Dual-Handle Isolation Governance & Technical FAQ"
+          lead="Explore how institutional @username-academyname rosters remain sealed from personal @username matchmaking alongside canonical telemetry specifications."
+        />
+        <GovernanceAndFaqSection />
       </section>
     </div>
   );

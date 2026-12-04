@@ -59,7 +59,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
       <div
         role="status"
         aria-live="polite"
-        className={`fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] flex items-center gap-2 rounded-full border border-emerald-500/40 bg-[#111827]/95 px-4 py-2 font-mono text-xs font-medium text-emerald-300 shadow-[0_12px_32px_rgba(0,0,0,0.65)] transition-all duration-200 pointer-events-none ${
+        className={`fixed bottom-6 left-1/2 -translate-x-1/2 z-[10000] flex items-center gap-2 rounded-full border border-emerald-500/40 bg-[#111827]/95 px-4 py-2 font-mono text-xs font-medium text-emerald-300 shadow-[0_12px_32px_rgba(0,0,0,0.65)] transition-all duration-200 pointer-events-none ${
           message ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
         }`}
       >

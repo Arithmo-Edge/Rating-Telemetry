@@ -3,6 +3,7 @@ import type {
   AllRounderCompositeResult,
   AntiFarmLockResult,
   ChampionshipCalibrationPoint,
+  ChampionshipTrajectoryProfile,
   ContributionMilestone,
   CoreDomain,
   DynamicExpectationModel,
@@ -511,6 +512,49 @@ export const CHAMPIONSHIP_CALIBRATION_CURVE: ChampionshipCalibrationPoint[] = [
   { step: 4, label: 'Contest #4', displayElo: 448, backendSeed: 500, phase: 'Calibration Round 4 of 6', note: 'Approaching full backend expectation parity.' },
   { step: 5, label: 'Contest #5', displayElo: 510, backendSeed: 500, phase: 'Interpolated Transition Step', note: 'Interpolated transition step toward full 500-seed calibration.' },
   { step: 6, label: 'Contest #6', displayElo: 564, backendSeed: 500, phase: 'Fully Calibrated', note: 'Fully Calibrated against the 500-seed after 6 championships.' },
+];
+
+export const CHAMPIONSHIP_TRAJECTORY_PROFILES: ChampionshipTrajectoryProfile[] = [
+  {
+    id: 'consistent',
+    label: 'Consistent-Performer',
+    badge: 'Canonical Benchmark',
+    summary:
+      'Canonical consistent-performer benchmark curve: Pre-Round: 0 → Contest #1: 118 → Contest #2: 245 → Contest #3: 362 → Contest #4: 448 → Contest #6: 564 (with Contest #5: 510 as the interpolated transition step toward full 500-seed calibration).',
+    points: CHAMPIONSHIP_CALIBRATION_CURVE,
+  },
+  {
+    id: 'prodigy',
+    label: 'Prodigy Surge',
+    badge: 'High-Gain Simulation',
+    summary:
+      'Simulated top-decile surge beating 500-seed backend expectation across every flagship contest, accelerating past 500 parity by Contest #4.',
+    points: [
+      { step: 0, label: 'Pre-Round', displayElo: 0, backendSeed: 500, phase: 'Initial public state', note: 'Public profile starts at 0 against the invisible 500 System Expectation Seed.' },
+      { step: 1, label: 'Contest #1', displayElo: 158, backendSeed: 500, phase: 'Calibration Round 1 of 6', note: 'Strong podium finish earns high early provisional step against 500 seed.' },
+      { step: 2, label: 'Contest #2', displayElo: 320, backendSeed: 500, phase: 'Calibration Round 2 of 6', note: 'Second top-decile finish closes two-thirds of the visible gap rapidly.' },
+      { step: 3, label: 'Contest #3', displayElo: 465, backendSeed: 500, phase: 'Calibration Round 3 of 6', note: 'Approaching 500-seed parity ahead of standard schedule.' },
+      { step: 4, label: 'Contest #4', displayElo: 572, backendSeed: 500, phase: 'Calibration Round 4 of 6', note: 'Surpasses the 500 invisible backend seed as consistent elite performance locks in.' },
+      { step: 5, label: 'Contest #5', displayElo: 650, backendSeed: 500, phase: 'Calibration Round 5 of 6', note: 'Sustained upper-bracket scoring boosts Track #16 cross-feed.' },
+      { step: 6, label: 'Contest #6', displayElo: 718, backendSeed: 500, phase: 'Fully Calibrated', note: 'Full 6-contest calibration concludes well above 500 expectation seed.' },
+    ],
+  },
+  {
+    id: 'steady',
+    label: 'Steady Climb',
+    badge: 'Median-Band Simulation',
+    summary:
+      'Simulated median-band progression converging smoothly up to the invisible 500 System Expectation Seed by Contest #6 without downward volatility.',
+    points: [
+      { step: 0, label: 'Pre-Round', displayElo: 0, backendSeed: 500, phase: 'Initial public state', note: 'Public profile starts at 0 while backend holds invisible 500 seed.' },
+      { step: 1, label: 'Contest #1', displayElo: 84, backendSeed: 500, phase: 'Calibration Round 1 of 6', note: 'Measured opening round anchors baseline championship tracking.' },
+      { step: 2, label: 'Contest #2', displayElo: 172, backendSeed: 500, phase: 'Calibration Round 2 of 6', note: 'Gradual upward climb across seasonal national rounds.' },
+      { step: 3, label: 'Contest #3', displayElo: 265, backendSeed: 500, phase: 'Calibration Round 3 of 6', note: 'Mid-window stability confirms true rating trajectory.' },
+      { step: 4, label: 'Contest #4', displayElo: 356, backendSeed: 500, phase: 'Calibration Round 4 of 6', note: 'Steady convergence toward backend expectation parity.' },
+      { step: 5, label: 'Contest #5', displayElo: 432, backendSeed: 500, phase: 'Calibration Round 5 of 6', note: 'Entering final calibration round near 500 expectation band.' },
+      { step: 6, label: 'Contest #6', displayElo: 502, backendSeed: 500, phase: 'Fully Calibrated', note: 'Completes 6-contest window aligned right at the 500-seed baseline.' },
+    ],
+  },
 ];
 
 export const ACADEMY_DIVISIONS: AcademyDivision[] = [

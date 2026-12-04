@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import {
   ArrowUp,
   Award,
+  Check,
   Code2,
   Compass,
   Copy,
@@ -49,6 +50,7 @@ export function Footer() {
   const pathname = usePathname();
   const { copyText } = useToast();
   const [showBackToTop, setShowBackToTop] = useState(false);
+  const [copiedUrl, setCopiedUrl] = useState(false);
 
   const normalizedPath = normalizePath(pathname || '/');
   const activeRoute =
@@ -67,9 +69,15 @@ export function Footer() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleCopyCanonical = async () => {
+    await copyText(`${SITE_META.canonicalBase}${activeRoute.path}`, 'Copied to clipboard');
+    setCopiedUrl(true);
+    setTimeout(() => setCopiedUrl(false), 2000);
+  };
+
   return (
     <>
-      <footer className="border-t border-white/10 bg-[#090D16] px-4 sm:px-6 py-12">
+      <footer className="border-t border-slate-800 bg-[#0B1120] px-4 sm:px-6 py-12">
         <div className="mx-auto flex max-w-[1240px] flex-col items-center gap-8 text-center">
           {/* Top Centered Branding */}
           <div className="flex flex-col items-center gap-3">
@@ -122,13 +130,19 @@ export function Footer() {
 
             <button
               type="button"
-              onClick={() =>
-                copyText(`${SITE_META.canonicalBase}${activeRoute.path}`, 'Copied!')
-              }
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-white/10 bg-[#111827] px-4 py-2 text-xs font-medium text-cyan-300 transition-colors hover:border-cyan-500/50 hover:bg-cyan-500/10 cursor-pointer whitespace-nowrap"
+              onClick={handleCopyCanonical}
+              className={`inline-flex items-center justify-center gap-2 rounded-full border px-4 py-2 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
+                copiedUrl
+                  ? 'border-emerald-500/50 bg-emerald-500/15 text-emerald-300'
+                  : 'border-white/10 bg-[#111827] text-cyan-300 hover:border-cyan-500/50 hover:bg-cyan-500/10'
+              }`}
             >
-              <Copy className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span>Copy Canonical URL</span>
+              {copiedUrl ? (
+                <Check className="h-3.5 w-3.5 text-emerald-400 shrink-0" aria-hidden="true" />
+              ) : (
+                <Copy className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              )}
+              <span>{copiedUrl ? 'Copied!' : 'Copy Canonical URL'}</span>
             </button>
 
             <a

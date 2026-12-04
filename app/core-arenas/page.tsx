@@ -4,13 +4,19 @@ import type { Metadata } from 'next';
 import {
   CORE_FIVE_DOMAINS,
   ROUTES,
-  SEGMENT_RATING_CAPS,
   SITE_META,
 } from '@/data/telemetry-registry';
-import { DynamicSubpageMatrixField } from '@/components/three/ThreeViewportWrapper';
-import { CoreArenaSimulator } from '@/components/simulators/CoreArenaSimulator';
+import { CoreArenasWorkspace } from '@/components/simulators/CoreArenasWorkspace';
+import { HeadToHeadEloCalculator } from '@/components/simulators/HeadToHeadEloCalculator';
+import { ArenaDomainDeepDive } from '@/components/simulators/ArenaDomainDeepDive';
+import { SettlementTimelineExplorer } from '@/components/simulators/SettlementTimelineExplorer';
 import { FormulaBox } from '@/components/ui/FormulaBox';
 import { SectionHeading } from '@/components/ui/SectionHeading';
+import {
+  CardSparkVisual,
+  SubpageHeroShowcase,
+  TelemetrySectionBanner,
+} from '@/components/ui/TelemetryVisuals';
 
 export const metadata: Metadata = {
   title: '02. Core 15 Arena ELOs (5 Arenas × 3 Tiers)',
@@ -23,10 +29,10 @@ export const metadata: Metadata = {
 export default function CoreArenasPage() {
   return (
     <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-10 px-4 sm:px-6 py-8 sm:py-12">
-      {/* 1. HERO & TELEMETRY OVERVIEW */}
+      {/* 1. HERO & TELEMETRY OVERVIEW (30% Deep Midnight Navy Anchor) */}
       <section
         id="core-hero"
-        className="flex flex-col gap-7 rounded-2xl border border-cyan-500/20 bg-[#111827]/75 p-6 sm:p-8"
+        className="scroll-mt-24 flex flex-col gap-7 rounded-2xl border border-slate-800 bg-[#0B1120] p-6 sm:p-8 text-white shadow-lg"
       >
         <div className="grid grid-cols-1 lg:grid-cols-[1.12fr_0.88fr] items-stretch gap-8">
           <div className="flex flex-col justify-center gap-4">
@@ -45,7 +51,7 @@ export default function CoreArenasPage() {
             <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-slate-300">
               <span className="text-cyan-400">General (#01–#05): 200</span>
               <span aria-hidden="true">·</span>
-              <span className="text-violet-400">Expert (#06–#10): 0</span>
+              <span className="text-indigo-300">Expert (#06–#10): 0</span>
               <span aria-hidden="true">·</span>
               <span className="text-emerald-400">Arena Mean (#11–#15): 100</span>
             </div>
@@ -53,19 +59,19 @@ export default function CoreArenasPage() {
             <div className="flex flex-wrap sm:flex-nowrap items-center gap-3 pt-1">
               <a
                 href="#arena-simulator"
-                className="inline-flex h-11 items-center justify-center rounded-lg bg-cyan-500 px-4 text-sm font-semibold text-[#090D16] transition-colors hover:bg-cyan-400 whitespace-nowrap"
+                className="inline-flex h-11 max-[480px]:w-full items-center justify-center rounded-lg bg-[#06B6D4] px-4 text-sm font-semibold text-[#0B1120] transition-colors hover:bg-cyan-300 whitespace-nowrap"
               >
                 Open Arena ELO Simulator
               </a>
               <Link
                 href="/"
-                className="inline-flex h-11 items-center justify-center rounded-lg border border-white/15 bg-[#090D16]/80 px-4 text-sm font-medium text-slate-200 transition-colors hover:border-cyan-500/50 hover:text-white whitespace-nowrap"
+                className="inline-flex h-11 max-[480px]:w-full items-center justify-center rounded-lg border border-white/15 bg-white/5 px-4 text-sm font-medium text-slate-100 transition-colors hover:border-cyan-400/60 hover:text-white whitespace-nowrap"
               >
                 ← 01. Home
               </Link>
               <Link
                 href="/all-rounder"
-                className="inline-flex h-11 items-center justify-center rounded-lg border border-violet-500/40 bg-violet-500/15 px-4 text-sm font-semibold text-slate-100 transition-colors hover:border-violet-400 hover:bg-violet-500/25 whitespace-nowrap"
+                className="inline-flex h-11 max-[480px]:w-full items-center justify-center rounded-lg border border-indigo-400/50 bg-[#4F46E5]/25 px-4 text-sm font-semibold text-white transition-colors hover:border-indigo-300 hover:bg-[#4F46E5]/40 whitespace-nowrap"
               >
                 03. All-Rounder &amp; World Cup →
               </Link>
@@ -73,14 +79,18 @@ export default function CoreArenasPage() {
           </div>
 
           <div className="flex items-center">
-            <DynamicSubpageMatrixField
-              accent="cyan"
-              caption="5 Canonical Arenas × 3 Isolated Tiers = Tracks #01–#15"
+            <SubpageHeroShowcase
+              imageKey="core-arenas"
+              badge="STRICT NO-MIXED ISOLATION"
+              metricLabel="TRACKS #01 TO #15"
+              title="5 Canonical Arenas × 3 Tiers"
+              metricValue="200 / 0 / 100"
+              caption="General (#01–#05) · Expert (#06–#10) · Arena Mean (#11–#15)"
             />
           </div>
         </div>
 
-        {/* 5 Canonical Arenas Grid — 5th card spans 2 columns on md+ to eliminate orphan black space */}
+        {/* 5 Canonical Arenas Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {CORE_FIVE_DOMAINS.map((d, idx) => {
             const isFifth = idx === CORE_FIVE_DOMAINS.length - 1;
@@ -89,13 +99,13 @@ export default function CoreArenasPage() {
                 key={d.key}
                 className={`flex flex-col gap-3 rounded-xl border p-5 transition-colors ${
                   isFifth
-                    ? 'md:col-span-2 border-cyan-500/35 bg-gradient-to-r from-[#090D16]/90 via-[#111827]/90 to-amber-500/[0.06] hover:border-amber-400/50'
-                    : 'border-white/10 bg-[#090D16]/70 hover:border-cyan-500/40'
+                    ? 'md:col-span-2 border-amber-400/45 bg-gradient-to-r from-white/[0.06] via-white/[0.04] to-amber-500/15 hover:border-amber-300/70'
+                    : 'border-white/12 bg-white/[0.05] hover:border-cyan-400/50'
                 }`}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-slate-400">
-                    <span className="text-cyan-400">ARENA #{d.num}</span>
+                  <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-slate-300">
+                    <span className="font-semibold text-cyan-400">ARENA #{d.num}</span>
                     <span aria-hidden="true">·</span>
                     <span>General {d.generalTrackNum}</span>
                     <span aria-hidden="true">·</span>
@@ -103,13 +113,19 @@ export default function CoreArenasPage() {
                     <span aria-hidden="true">·</span>
                     <span>Mean {d.arenaTrackNum}</span>
                   </div>
-                  {isFifth && (
-                    <span className="inline-flex items-center rounded-full border border-amber-500/40 bg-amber-500/10 px-3 py-1 font-mono text-[11px] font-semibold text-amber-300 whitespace-nowrap">
-                      Full IMO &amp; Putnam Championship Simulation
-                    </span>
-                  )}
+                  <div className="flex items-center gap-2">
+                    {isFifth && (
+                      <span className="inline-flex items-center rounded-full border border-amber-400/50 bg-amber-500/20 px-3 py-1 font-mono text-[11px] font-semibold text-amber-200 whitespace-nowrap">
+                        Full IMO &amp; Putnam Championship Simulation
+                      </span>
+                    )}
+                    <CardSparkVisual
+                      variant="orbit"
+                      accent={isFifth ? 'amber' : 'cyan'}
+                    />
+                  </div>
                 </div>
-                <h3 className="font-display text-lg font-semibold text-white">
+                <h3 className="font-display text-lg font-bold text-white">
                   #{d.num} {d.name}
                 </h3>
                 <p className="text-sm leading-relaxed text-slate-300">{d.topics}</p>
@@ -119,11 +135,16 @@ export default function CoreArenasPage() {
         </div>
       </section>
 
-      {/* 2. THE 3-TIER TRACK BREAKDOWN (TRACKS #01 TO #15) */}
+      {/* 2. THE 3-TIER TRACK BREAKDOWN (TRACKS #01 TO #15) — 60% Crisp White Surface */}
       <section
         id="three-tier-breakdown"
-        className="flex flex-col gap-6 rounded-2xl border border-violet-500/20 bg-[#111827]/75 p-6 sm:p-8"
+        className="scroll-mt-24 flex flex-col gap-6 rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-8 shadow-sm"
       >
+        <TelemetrySectionBanner
+          imageKey="expectation"
+          eyebrow="SECTION 02 · LAYER A, LAYER B & LAYER C"
+          caption="Three-Tier Domain Rating Separation & Settlement Windows"
+        />
         <SectionHeading
           id="three-tier-breakdown"
           title="The 3-Tier Track Breakdown (Tracks #01 to #15)"
@@ -131,187 +152,145 @@ export default function CoreArenasPage() {
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div className="flex flex-col gap-3 rounded-xl border border-white/10 bg-[#090D16]/70 p-5 transition-colors hover:border-cyan-500/40">
-            <div className="font-mono text-xs tracking-wider text-cyan-400">
-              LAYER A · TRACKS #01–#05
+          <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-slate-50/75 p-5 transition-colors hover:border-sky-300">
+            <div className="flex items-center justify-between gap-2">
+              <div className="font-mono text-xs font-semibold tracking-wider text-[#0284C7]">
+                LAYER A · TRACKS #01–#05
+              </div>
+              <CardSparkVisual variant="spark" accent="cyan" />
             </div>
-            <div className="font-mono text-2xl font-bold text-cyan-400">
+            <div className="font-mono text-2xl font-bold text-[#0284C7]">
               General ELO · Starts at 200
             </div>
-            <p className="text-sm leading-relaxed text-slate-300">
-              <strong className="text-white">Measures:</strong> High-speed calculation, estimation,
-              and time management.
+            <p className="text-sm leading-relaxed text-[#475569]">
+              <strong className="text-[#0F172A]">Measures:</strong> High-speed calculation,
+              estimation, and time management.
             </p>
-            <p className="text-sm leading-relaxed text-slate-300">
-              <strong className="text-white">Rated Triggers:</strong> Weekly General Mode contests,
-              Ranked Arena Duels (1–120 mins, 2–10 players), mutual URL Direct Rival Challenges,
-              and Shadow Bot Gauntlet matches against bots with ELO ≥ solver&apos;s live Arena ELO.
+            <p className="text-sm leading-relaxed text-[#475569]">
+              <strong className="text-[#0F172A]">Rated Triggers:</strong> Weekly General Mode
+              contests, Ranked Arena Duels (1–120 mins, 2–10 players), mutual URL Direct Rival
+              Challenges, and Shadow Bot Gauntlet matches against bots with ELO ≥ solver&apos;s live
+              Arena ELO.
             </p>
-            <p className="text-sm leading-relaxed text-slate-300">
-              <strong className="text-white">Settlement Timeline:</strong> Gradual settlement
-              between <span className="font-mono text-cyan-400">T+30m</span> and{' '}
-              <span className="font-mono text-cyan-400">T+3h</span> post-contest (allowing a 3-hour
-              Answer-Key appeal resolution window).
+            <p className="text-sm leading-relaxed text-[#475569]">
+              <strong className="text-[#0F172A]">Settlement Timeline:</strong> Gradual settlement
+              between <span className="font-mono font-semibold text-[#0284C7]">T+30m</span> and{' '}
+              <span className="font-mono font-semibold text-[#0284C7]">T+3h</span> post-contest
+              (allowing a 3-hour Answer-Key appeal resolution window).
             </p>
           </div>
 
-          <div className="flex flex-col gap-3 rounded-xl border border-white/10 bg-[#090D16]/70 p-5 transition-colors hover:border-cyan-500/40">
-            <div className="font-mono text-xs tracking-wider text-violet-400">
-              LAYER B · TRACKS #06–#10
+          <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-slate-50/75 p-5 transition-colors hover:border-indigo-300">
+            <div className="flex items-center justify-between gap-2">
+              <div className="font-mono text-xs font-semibold tracking-wider text-[#4F46E5]">
+                LAYER B · TRACKS #06–#10
+              </div>
+              <CardSparkVisual variant="layers" accent="indigo" />
             </div>
-            <div className="font-mono text-2xl font-bold text-violet-400">
+            <div className="font-mono text-2xl font-bold text-[#4F46E5]">
               Expert ELO · Starts at 0
             </div>
-            <p className="text-sm leading-relaxed text-slate-300">
-              <strong className="text-white">Measures:</strong> Pure Olympiad-grade deductive proof
-              writing, logical rigor, and peer flaw detection (&quot;Find the Flaw&quot;).
+            <p className="text-sm leading-relaxed text-[#475569]">
+              <strong className="text-[#0F172A]">Measures:</strong> Pure Olympiad-grade deductive
+              proof writing, logical rigor, and peer flaw detection (&quot;Find the Flaw&quot;).
             </p>
-            <p className="text-sm leading-relaxed text-slate-300">
-              <strong className="text-white">Rated Triggers:</strong> Weekly Expert Mode contests
+            <p className="text-sm leading-relaxed text-[#475569]">
+              <strong className="text-[#0F172A]">Rated Triggers:</strong> Weekly Expert Mode contests
               (0–7 rubric grading, 2–5 submission decay, and peer hacking bonuses/penalties).
             </p>
-            <p className="text-sm leading-relaxed text-slate-300">
-              <strong className="text-white">Settlement Timeline:</strong> Final settlement at{' '}
-              <span className="font-mono text-violet-400">T+12h</span> (following a 6-hour
-              room-based hacking phase + 6-hour server &amp; appeal arbitration).
+            <p className="text-sm leading-relaxed text-[#475569]">
+              <strong className="text-[#0F172A]">Settlement Timeline:</strong> Final settlement at{' '}
+              <span className="font-mono font-semibold text-[#4F46E5]">T+12h</span> (following a
+              6-hour room-based hacking phase + 6-hour server &amp; appeal arbitration).
             </p>
           </div>
         </div>
 
-        <div className="flex flex-col gap-4 rounded-xl border border-emerald-500/30 bg-[#090D16]/70 p-5">
-          <div className="font-mono text-xs tracking-wider text-emerald-400">
+        <div className="flex flex-col gap-4 rounded-xl border border-emerald-200 bg-emerald-50/40 p-5">
+          <div className="font-mono text-xs font-semibold tracking-wider text-[#059669]">
             LAYER C · TRACKS #11–#15 · DOMAIN ARENA ELO (STARTS AT 100)
           </div>
           <FormulaBox
             formula="Arena ELO = (General ELO + Expert ELO) / 2"
-            copyLabel="Copied Arena ELO formula"
+            copyLabel="Copied to clipboard"
             accent="emerald"
           >
             <div className="flex flex-wrap items-center gap-3.5">
               <span className="text-base font-bold">Arena ELO</span>
               <span className="text-base">=</span>
               <span className="inline-flex flex-col items-center text-center leading-tight">
-                <span className="border-b border-emerald-400/50 px-2 pb-1 text-sm">
+                <span className="border-b border-emerald-500/50 px-2 pb-1 text-sm">
                   General ELO + Expert ELO
                 </span>
                 <span className="pt-1 text-sm">2</span>
               </span>
             </div>
           </FormulaBox>
-          <p className="text-sm leading-relaxed text-slate-300">
-            <strong className="text-white">Initial State:</strong> Since{' '}
-            <span className="font-mono text-cyan-400">General ELO = 200</span> and{' '}
-            <span className="font-mono text-violet-400">Expert ELO = 0</span> at initialization,
-            every Domain Arena ELO starts at{' '}
-            <span className="font-mono text-emerald-400">(200 + 0) / 2 = 100</span>.
+          <p className="text-sm leading-relaxed text-[#475569]">
+            <strong className="text-[#0F172A]">Initial State:</strong> Since{' '}
+            <span className="font-mono font-semibold text-[#0284C7]">General ELO = 200</span> and{' '}
+            <span className="font-mono font-semibold text-[#4F46E5]">Expert ELO = 0</span> at
+            initialization, every Domain Arena ELO starts at{' '}
+            <span className="font-mono font-semibold text-[#059669]">(200 + 0) / 2 = 100</span>.
           </p>
         </div>
       </section>
 
-      {/* 3. INTERACTIVE 15-TRACK MATRIX & ARENA ELO SIMULATOR */}
+      {/* 3 & 4. UNIFIED WORKSPACE: SIMULATOR + 15-TRACK MATRIX + EXPECTATION + PROMOTION LADDER */}
+      <CoreArenasWorkspace />
+
+      {/* 5. INTERACTIVE HEAD-TO-HEAD ELO DELTA & K-FACTOR MATCH CALCULATOR */}
       <section
-        id="arena-simulator"
-        className="flex flex-col gap-6 rounded-2xl border border-emerald-500/20 bg-[#111827]/75 p-6 sm:p-8"
+        id="h2h-match-calculator"
+        className="scroll-mt-24 flex flex-col gap-6 rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-8 shadow-sm"
       >
-        <SectionHeading
-          id="arena-simulator"
-          title="Interactive 15-Track Matrix & Arena ELO Simulator"
-          lead="Select any of the 5 Arenas (#01 to #05), enter or slide hypothetical General ELO (default 200) and Expert ELO (default 0), and compute live Domain Arena ELO using (General + Expert) / 2 alongside independent Segment Rating Caps."
+        <TelemetrySectionBanner
+          imageKey="hero"
+          eyebrow="SECTION 05 · DUEL & CONTEST RATING SIMULATOR"
+          caption="Head-to-Head ELO Delta & K-Factor Match Calculator"
         />
-        <CoreArenaSimulator />
+        <SectionHeading
+          id="h2h-match-calculator"
+          title="Head-to-Head ELO Delta & K-Factor Match Calculator"
+          lead="Compute pre-match win probability, exact ELO delta, provisional 2× volatility boost, and segment boundary breakthroughs across General Mode and Expert Mode duels."
+        />
+        <HeadToHeadEloCalculator />
       </section>
 
-      {/* 4. DYNAMIC SYSTEM EXPECTATION & SEGMENT AUTO-PROMOTION */}
+      {/* 6. 5-TAB ARENA DOMAIN DEEP-DIVE & SAMPLE PROBLEM TELEMETRY */}
       <section
-        id="expectation-and-promotion"
-        className="flex flex-col gap-6 rounded-2xl border border-amber-500/20 bg-[#111827]/75 p-6 sm:p-8"
+        id="domain-deep-dive"
+        className="scroll-mt-24 flex flex-col gap-6 rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-8 shadow-sm"
       >
-        <SectionHeading
-          id="expectation-and-promotion"
-          title="Dynamic System Expectation & Segment Auto-Promotion"
-          lead="Before every rated match, Arithmo-Edge evaluates a distinct Expectation Function tailored to single-domain vs mixed contests, paired with provisional volatility and automatic segment promotion."
+        <TelemetrySectionBanner
+          imageKey="core-arenas"
+          eyebrow="SECTION 06 · 5-ARENA DOMAIN PROFILES & 5-MATCH STREAKS"
+          caption="Arena Domain Deep-Dive, Sample Olympiad Telemetry & 5-Match Streak Simulation"
         />
+        <SectionHeading
+          id="domain-deep-dive"
+          title="Arena Domain Deep-Dive & Sample Problem Telemetry Cards"
+          lead="Explore curated domain specs for #01 Number Theory, #02 Algebra, #03 Geometry, #04 Combinatorics & Permutation, and #05 Mixed Olympiad with segment progression caps and simulated 5-match streak curves."
+        />
+        <ArenaDomainDeepDive />
+      </section>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div className="flex flex-col gap-3 rounded-xl border border-white/10 bg-[#090D16]/70 p-5 transition-colors hover:border-cyan-500/40">
-            <div className="font-mono text-xs tracking-wider text-cyan-400">
-              SINGLE-DOMAIN ARENAS (#01 NT, #02 ALGEBRA, #03 GEOMETRY, #04 COMBINATORICS)
-            </div>
-            <h3 className="font-display text-lg font-semibold text-white">
-              Single-Domain Expectation Function
-            </h3>
-            <FormulaBox
-              formula="Expectation = f(Specific Arena ELO, Overall All-Rounder ELO, Last 6 Contests Form)"
-              copyLabel="Copied Single-Domain formula"
-              accent="cyan"
-            />
-            <p className="text-sm leading-relaxed text-slate-300">
-              Calculated before every single-domain rated contest, duel, or Shadow Bot match across
-              #01 Number Theory, #02 Algebra, #03 Geometry, and #04 Combinatorics &amp; Permutation.
-            </p>
-          </div>
-
-          <div className="flex flex-col gap-3 rounded-xl border border-white/10 bg-[#090D16]/70 p-5 transition-colors hover:border-cyan-500/40">
-            <div className="font-mono text-xs tracking-wider text-amber-400">
-              MIXED ARENA (#05 MIXED MATHEMATICAL OLYMPIAD)
-            </div>
-            <h3 className="font-display text-lg font-semibold text-white">
-              Mixed Olympiad Expectation Function
-            </h3>
-            <FormulaBox
-              formula="Expectation = f(Overall All-Rounder ELO, Championship ELO, Last 6 Contests Form)"
-              copyLabel="Copied Mixed Olympiad formula"
-              accent="amber"
-            />
-            <p className="text-sm leading-relaxed text-slate-300">
-              Calculated before every #05 Mixed Mathematical Olympiad simulation, incorporating
-              Championship ELO alongside Overall All-Rounder ELO and Last 6 Contests Form.
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div className="flex flex-col gap-3 rounded-xl border border-white/10 bg-[#090D16]/70 p-5 transition-colors hover:border-cyan-500/40">
-            <div className="font-mono text-xs tracking-wider text-amber-400">
-              PROVISIONAL CALIBRATION VOLATILITY
-            </div>
-            <div className="font-mono text-2xl font-bold text-amber-400">
-              First 5–6 Contests
-            </div>
-            <h3 className="font-display text-lg font-semibold text-white">
-              Rapid Convergence to True Skill
-            </h3>
-            <p className="text-sm leading-relaxed text-slate-300">
-              High provisional calibration volatility applies during a solver&apos;s first 5–6
-              rated contests to rapidly converge to true skill.
-            </p>
-          </div>
-
-          <div className="flex flex-col gap-3 rounded-xl border border-white/10 bg-[#090D16]/70 p-5 transition-colors hover:border-cyan-500/40">
-            <div className="font-mono text-xs tracking-wider text-cyan-400">
-              SEGMENT RATING CAPS (GENERAL MODE &amp; EXPERT MODE INDEPENDENTLY)
-            </div>
-            <h3 className="font-display text-lg font-semibold text-white">
-              Automatic Segment Promotion
-            </h3>
-            <div className="flex flex-col gap-2 text-sm">
-              {SEGMENT_RATING_CAPS.map((s) => (
-                <div
-                  key={s.name}
-                  className="flex items-center justify-between border-b border-white/10 pb-1.5"
-                >
-                  <strong className="text-slate-100">{s.name}</strong>
-                  <span className="font-mono text-cyan-400 tabular-nums">{s.capLabel}</span>
-                </div>
-              ))}
-            </div>
-            <p className="pt-1 text-sm leading-relaxed text-slate-300">
-              Applies independently to both General Mode and Expert Mode. Exceeding a segment&apos;s
-              cap automatically promotes the solver to the next higher segment starting from the
-              very next contest.
-            </p>
-          </div>
-        </div>
+      {/* 7. SETTLEMENT WINDOW & ARBITRATION TIMELINE EXPLORER */}
+      <section
+        id="arena-settlement-timeline"
+        className="scroll-mt-24 flex flex-col gap-6 rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-8 shadow-sm"
+      >
+        <TelemetrySectionBanner
+          imageKey="expectation"
+          eyebrow="SECTION 07 · POST-CONTEST SETTLEMENT CLOCKS"
+          caption="General T+30m–3h Answer-Key Appeals vs Expert T+12h Find-the-Flaw Phases"
+        />
+        <SectionHeading
+          id="arena-settlement-timeline"
+          title="Settlement Window & Appeal Arbitration Explorer"
+          lead="Inspect exact settlement checkpoints from contest close through answer-key appeal windows, 6-hour room hacking phases, and final rating ledger commits."
+        />
+        <SettlementTimelineExplorer />
       </section>
     </div>
   );

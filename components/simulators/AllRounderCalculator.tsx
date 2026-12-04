@@ -1,11 +1,33 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
+import { Trophy } from 'lucide-react';
 import {
   ALL_ROUNDER_ARENA_INPUTS,
   computeAllRounderComposite,
 } from '@/data/telemetry-registry';
 import { FormulaBox } from '@/components/ui/FormulaBox';
+import { TelemetrySlider } from '@/components/ui/TelemetrySlider';
+import { CardSparkVisual } from '@/components/ui/TelemetryVisuals';
+
+interface BenchmarkStanding {
+  id: string;
+  handle: string;
+  arenas: number;
+  champFeed: number;
+  academyFeed: number;
+  total: number;
+  isUser?: boolean;
+}
+
+const WORLD_CUP_CUTOFF_BENCHMARKS: BenchmarkStanding[] = [
+  { id: 'wc-1', handle: '@euler-vanguard', arenas: 2040, champFeed: 294.0, academyFeed: 245.0, total: 2579.0 },
+  { id: 'wc-2', handle: '@diophantine-edge', arenas: 1910, champFeed: 273.0, academyFeed: 210.0, total: 2393.0 },
+  { id: 'wc-3', handle: '@p-adic-sentinel', arenas: 1840, champFeed: 245.0, academyFeed: 190.0, total: 2275.0 },
+  { id: 'wc-4', handle: '@combinatorial-pulse', arenas: 1815, champFeed: 238.0, academyFeed: 197.0, total: 2250.0 },
+  { id: 'wc-5', handle: '@euclidean-spark', arenas: 1580, champFeed: 189.0, academyFeed: 165.0, total: 1934.0 },
+  { id: 'wc-6', handle: '@olympiad-contender', arenas: 1210, champFeed: 154.0, academyFeed: 136.0, total: 1500.0 },
+];
 
 export function AllRounderCalculator() {
   const [arenaValues, setArenaValues] = useState<number[]>(() =>
@@ -34,6 +56,38 @@ export function AllRounderCalculator() {
     missingParts.push(`${6 - cleanMatches} more consecutive clean matches needed`);
   }
 
+  const totalDenominator = Math.max(1, res.overallAllRounder);
+  const arenaPct = (res.arenaSum / totalDenominator) * 100;
+  const champPct = (res.champContrib / totalDenominator) * 100;
+  const academyPct = (res.academyContrib / totalDenominator) * 100;
+
+  const standings = useMemo(() => {
+    const userRow: BenchmarkStanding = {
+      id: 'wc-you',
+      handle: '@you (Simulated Profile)',
+      arenas: res.arenaSum,
+      champFeed: res.champContrib,
+      academyFeed: res.academyContrib,
+      total: res.overallAllRounder,
+      isUser: true,
+    };
+
+    const combined = [...WORLD_CUP_CUTOFF_BENCHMARKS, userRow].sort((a, b) => b.total - a.total);
+    const cutoffTotal = 2250.0;
+    const rankLabel =
+      res.overallAllRounder >= 2579
+        ? '#1–#18'
+        : res.overallAllRounder >= 2393
+          ? '#19–#64'
+          : res.overallAllRounder >= cutoffTotal
+            ? '#65–#128'
+            : res.overallAllRounder >= 1500
+              ? '#129–#420'
+              : '#421+';
+
+    return { rows: combined, qualified: res.overallAllRounder >= cutoffTotal, rankLabel };
+  }, [res]);
+
   const handleReset = () => {
     setArenaValues(ALL_ROUNDER_ARENA_INPUTS.map((a) => a.defaultVal));
     setChamp(0);
@@ -47,7 +101,7 @@ export function AllRounderCalculator() {
         <button
           type="button"
           onClick={handleReset}
-          className="min-h-[38px] rounded-lg border border-white/10 bg-[#111827]/75 px-4 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-cyan-500/40 hover:text-white cursor-pointer whitespace-nowrap"
+          className="min-h-[38px] max-[480px]:w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-sky-400 hover:bg-sky-50 hover:text-sky-800 cursor-pointer whitespace-nowrap"
         >
           Reset Initial State (500)
         </button>
@@ -56,7 +110,7 @@ export function AllRounderCalculator() {
       <FormulaBox
         formula="Overall All-Rounder ELO = Σ (i=1 to 5) [Arena ELO_i] + (0.35 × Championship ELO) + (0.50 × Member Academy ELO)"
         copyText="Overall All-Rounder ELO = Sum(i=1 to 5)[Arena ELO_i] + (0.35 * Championship ELO) + (0.50 * Member Academy ELO)"
-        copyLabel="Copied All-Rounder formula"
+        copyLabel="Copied to clipboard"
         accent="cyan"
       >
         <span>
@@ -65,42 +119,77 @@ export function AllRounderCalculator() {
         </span>
       </FormulaBox>
 
-      {/* Output Summary Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-        <div className="flex flex-col gap-3 rounded-xl border border-white/10 bg-[#111827]/75 p-5 transition-colors hover:border-cyan-500/40">
-          <div className="font-mono text-xs tracking-wider text-cyan-400">
-            LIVE OUTPUT · TRACK #16
+      {/* Output Summary Grid (sticky on tablet/mobile <=992px) */}
+      <div className="sticky-output-tablet grid grid-cols-1 md:grid-cols-2 gap-5 rounded-2xl bg-[#F8FAFC]/95 md:bg-transparent p-1.5 md:p-0">
+        <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-colors hover:border-sky-300">
+          <div className="flex items-center justify-between gap-2">
+            <div className="font-mono text-xs font-semibold tracking-wider text-[#0284C7]">
+              LIVE OUTPUT · TRACK #16
+            </div>
+            <CardSparkVisual variant="orbit" accent="cyan" />
           </div>
-          <div className="font-mono text-4xl font-bold text-cyan-400 tabular-nums">
+          <div className="font-mono text-4xl font-bold text-[#0284C7] tabular-nums">
             {res.overallAllRounder.toFixed(1)}
           </div>
-          <div className="rounded-lg border border-violet-500/30 bg-[#090D16]/90 px-3.5 py-2.5 font-mono text-xs text-slate-200 tabular-nums">
+
+          {/* Composite Weight Contribution Bar */}
+          <div className="flex flex-col gap-2 rounded-lg border border-slate-200 bg-slate-50 p-3">
+            <div className="flex h-3 w-full overflow-hidden rounded-full bg-slate-200">
+              <div
+                className="h-full bg-[#0284C7] transition-all duration-300"
+                style={{ width: `${arenaPct}%` }}
+                title={`5 Arenas Sum: ${res.arenaSum.toFixed(1)}`}
+              />
+              <div
+                className="h-full bg-[#D97706] transition-all duration-300"
+                style={{ width: `${champPct}%` }}
+                title={`0.35 × Champ: ${res.champContrib.toFixed(1)}`}
+              />
+              <div
+                className="h-full bg-[#4F46E5] transition-all duration-300"
+                style={{ width: `${academyPct}%` }}
+                title={`0.50 × Academy: ${res.academyContrib.toFixed(1)}`}
+              />
+            </div>
+            <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] font-semibold tabular-nums">
+              <span className="text-[#0284C7]">
+                Arenas: {res.arenaSum.toFixed(1)} ({arenaPct.toFixed(0)}%)
+              </span>
+              <span className="text-[#D97706]">
+                0.35×Champ: +{res.champContrib.toFixed(1)} ({champPct.toFixed(0)}%)
+              </span>
+              <span className="text-[#4F46E5]">
+                0.50×Acad: +{res.academyContrib.toFixed(1)} ({academyPct.toFixed(0)}%)
+              </span>
+            </div>
+          </div>
+
+          <div className="rounded-lg border border-indigo-200 bg-indigo-50/70 px-3.5 py-2.5 font-mono text-xs font-semibold text-indigo-950 tabular-nums">
             {res.arenaSum.toFixed(1)} + (0.35 × {champ} = {res.champContrib.toFixed(1)}) + (0.50 ×{' '}
             {academy} = {res.academyContrib.toFixed(1)}) = {res.overallAllRounder.toFixed(1)}
           </div>
-          <div className="font-mono text-xs text-slate-400 tabular-nums">
-            5 Arenas Sum: {res.arenaSum.toFixed(1)} · 0.35 × Champ: +{res.champContrib.toFixed(1)} ·
-            0.50 × Academy: +{res.academyContrib.toFixed(1)}
-          </div>
         </div>
 
-        <div className="flex flex-col gap-3 rounded-xl border border-white/10 bg-[#111827]/75 p-5 transition-colors hover:border-cyan-500/40">
-          <div className="font-mono text-xs tracking-wider text-cyan-400">
-            PORTAL #10 (ARITHMO FORGE) &amp; WORLD CUP STATUS
+        <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-colors hover:border-sky-300">
+          <div className="flex items-center justify-between gap-2">
+            <div className="font-mono text-xs font-semibold tracking-wider text-[#0284C7]">
+              PORTAL #10 (ARITHMO FORGE) &amp; WORLD CUP STATUS
+            </div>
+            <CardSparkVisual variant="shield" accent={res.forgeEligible ? 'emerald' : 'amber'} />
           </div>
           <div
             className={`font-mono text-3xl font-bold tabular-nums ${
-              res.forgeEligible ? 'text-emerald-400' : 'text-amber-400'
+              res.forgeEligible ? 'text-[#059669]' : 'text-[#D97706]'
             }`}
           >
             {res.forgeEligible ? 'Portal #10 Unlocked' : 'Locked'}
           </div>
-          <p className="text-sm leading-relaxed text-slate-300">
+          <p className="text-sm leading-relaxed text-[#475569]">
             {res.forgeEligible
               ? 'Both gates satisfied: 1500+ Overall All-Rounder ELO and 6+ consecutive clean matches.'
               : `Requires: ${missingParts.join(' · ')}.`}
           </p>
-          <div className="border-t border-white/10 pt-3 font-mono text-xs text-slate-400">
+          <div className="mt-auto border-t border-slate-200 pt-3 font-mono text-xs text-[#475569]">
             {res.overallAllRounder >= 1500
               ? 'World Cup Status: Active contender — Top 128 on the year-end Overall All-Rounder ELO leaderboard qualify directly.'
               : 'World Cup Status: Accumulating Track #16 rating — Top 128 on the year-end Overall All-Rounder ELO leaderboard qualify directly.'}
@@ -113,145 +202,234 @@ export function AllRounderCalculator() {
         {ALL_ROUNDER_ARENA_INPUTS.map((item, idx) => (
           <div
             key={item.id}
-            className="flex flex-col gap-2.5 rounded-xl border border-white/10 bg-[#111827]/75 p-5 transition-colors hover:border-cyan-500/40"
+            className="flex flex-col gap-2.5 rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-colors hover:border-sky-300"
           >
-            <div className="flex items-center justify-between gap-2 text-sm">
-              <label htmlFor={`${item.id}-num`} className="font-semibold text-white">
-                {item.label}
-              </label>
-              <span className="font-mono text-xs text-cyan-400">{item.track}</span>
-            </div>
-            <div className="grid grid-cols-[1fr_104px] items-center gap-3">
-              <input
-                type="range"
-                min={0}
-                max={2500}
-                step={10}
-                value={Math.min(2500, arenaValues[idx])}
-                onChange={(e) => {
-                  const val = Number(e.target.value);
-                  setArenaValues((prev) => prev.map((v, i) => (i === idx ? val : v)));
-                }}
-                aria-label={`${item.label} slider`}
-                className="telemetry-range"
-              />
-              <input
-                id={`${item.id}-num`}
-                type="number"
-                min={0}
-                max={5000}
-                step={1}
-                value={arenaValues[idx]}
-                onChange={(e) => {
-                  const val = Math.max(0, Number(e.target.value || 0));
-                  setArenaValues((prev) => prev.map((v, i) => (i === idx ? val : v)));
-                }}
-                className="min-h-[40px] w-full rounded-lg border border-white/10 bg-[#090D16] px-3 py-1.5 font-mono text-sm text-white tabular-nums focus:border-cyan-400 focus:outline-none"
-              />
-            </div>
+            <TelemetrySlider
+              id={`${item.id}-num`}
+              label={item.label}
+              value={arenaValues[idx]}
+              min={0}
+              max={2500}
+              maxInput={5000}
+              step={10}
+              badgeText={item.track}
+              valueAccentClass="text-[#0284C7]"
+              onChange={(val) =>
+                setArenaValues((prev) => prev.map((v, i) => (i === idx ? val : v)))
+              }
+            />
           </div>
         ))}
 
         {/* Championship ELO */}
-        <div className="flex flex-col gap-2.5 rounded-xl border border-white/10 bg-[#111827]/75 p-5 transition-colors hover:border-cyan-500/40">
-          <div className="flex items-center justify-between gap-2 text-sm">
-            <label htmlFor="ar-champ-num" className="font-semibold text-white">
-              Championship ELO (Track #17 · × 0.35)
-            </label>
-            <span className="font-mono text-xs font-semibold text-amber-400 tabular-nums">
-              +{res.champContrib.toFixed(1)}
-            </span>
-          </div>
-          <div className="grid grid-cols-[1fr_104px] items-center gap-3">
-            <input
-              type="range"
-              min={0}
-              max={2000}
-              step={10}
-              value={Math.min(2000, champ)}
-              onChange={(e) => setChamp(Number(e.target.value))}
-              aria-label="Championship ELO slider"
-              className="telemetry-range"
-            />
-            <input
-              id="ar-champ-num"
-              type="number"
-              min={0}
-              max={5000}
-              step={1}
-              value={champ}
-              onChange={(e) => setChamp(Math.max(0, Number(e.target.value || 0)))}
-              className="min-h-[40px] w-full rounded-lg border border-white/10 bg-[#090D16] px-3 py-1.5 font-mono text-sm text-white tabular-nums focus:border-cyan-400 focus:outline-none"
-            />
-          </div>
+        <div className="flex flex-col gap-2.5 rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-colors hover:border-sky-300">
+          <TelemetrySlider
+            id="ar-champ-num"
+            label="Championship ELO (Track #17 · × 0.35)"
+            value={champ}
+            min={0}
+            max={2000}
+            maxInput={5000}
+            step={10}
+            badgeText={`+${res.champContrib.toFixed(1)}`}
+            valueAccentClass="text-[#D97706]"
+            onChange={setChamp}
+          />
         </div>
 
         {/* Member Academy ELO */}
-        <div className="flex flex-col gap-2.5 rounded-xl border border-white/10 bg-[#111827]/75 p-5 transition-colors hover:border-cyan-500/40">
-          <div className="flex items-center justify-between gap-2 text-sm">
-            <label htmlFor="ar-acad-num" className="font-semibold text-white">
-              Member Academy ELO (Track #20 · × 0.50)
-            </label>
-            <span className="font-mono text-xs font-semibold text-emerald-400 tabular-nums">
-              +{res.academyContrib.toFixed(1)}
-            </span>
-          </div>
-          <div className="grid grid-cols-[1fr_104px] items-center gap-3">
-            <input
-              type="range"
-              min={0}
-              max={2000}
-              step={10}
-              value={Math.min(2000, academy)}
-              onChange={(e) => setAcademy(Number(e.target.value))}
-              aria-label="Member Academy ELO slider"
-              className="telemetry-range"
-            />
-            <input
-              id="ar-acad-num"
-              type="number"
-              min={0}
-              max={5000}
-              step={1}
-              value={academy}
-              onChange={(e) => setAcademy(Math.max(0, Number(e.target.value || 0)))}
-              className="min-h-[40px] w-full rounded-lg border border-white/10 bg-[#090D16] px-3 py-1.5 font-mono text-sm text-white tabular-nums focus:border-cyan-400 focus:outline-none"
-            />
-          </div>
+        <div className="flex flex-col gap-2.5 rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-colors hover:border-sky-300">
+          <TelemetrySlider
+            id="ar-acad-num"
+            label="Member Academy ELO (Track #20 · × 0.50)"
+            value={academy}
+            min={0}
+            max={2000}
+            maxInput={5000}
+            step={10}
+            badgeText={`+${res.academyContrib.toFixed(1)}`}
+            valueAccentClass="text-[#4F46E5]"
+            onChange={setAcademy}
+          />
         </div>
 
         {/* Consecutive Clean Matches */}
-        <div className="flex flex-col gap-2.5 rounded-xl border border-white/10 bg-[#111827]/75 p-5 transition-colors hover:border-cyan-500/40">
-          <div className="flex items-center justify-between gap-2 text-sm">
-            <label htmlFor="ar-clean-num" className="font-semibold text-white">
-              Consecutive Clean Matches (Forge Gate: 6)
-            </label>
-            <span className="font-mono text-xs font-semibold text-amber-400 tabular-nums">
-              {cleanMatches} / 6
+        <div className="flex flex-col gap-2.5 rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-colors hover:border-sky-300">
+          <TelemetrySlider
+            id="ar-clean-num"
+            label="Consecutive Clean Matches (Forge Gate: 6)"
+            value={cleanMatches}
+            min={0}
+            max={12}
+            maxInput={100}
+            step={1}
+            badgeText={`${cleanMatches} / 6`}
+            valueAccentClass={cleanMatches >= 6 ? 'text-[#059669]' : 'text-[#D97706]'}
+            onChange={setCleanMatches}
+          />
+        </div>
+      </div>
+
+      {/* Simulated Annual World Cup Cut-Off Standing */}
+      <div className="flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
+            <Trophy className="h-5 w-5 text-[#D97706] shrink-0" aria-hidden="true" />
+            <div>
+              <div className="font-mono text-xs font-semibold tracking-wider text-[#0284C7]">
+                SIMULATED ANNUAL WORLD CUP STANDING (TOP 128 CUT-OFF)
+              </div>
+              <p className="text-xs text-[#475569]">
+                Live Track #16 profile sorted against deterministic Top 128 leaderboard benchmarks
+              </p>
+            </div>
+          </div>
+          <div className="flex items-center gap-2">
+            <span className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-xs text-[#0F172A] tabular-nums">
+              Projected Band: <strong className="text-[#0284C7]">{standings.rankLabel}</strong>
+            </span>
+            <span
+              className={`inline-flex items-center rounded-full border px-3 py-1 font-mono text-xs font-semibold ${
+                standings.qualified
+                  ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
+                  : 'border-amber-200 bg-amber-50 text-amber-800'
+              }`}
+            >
+              {standings.qualified ? 'Qualified — Top 128' : 'Accumulating ELO'}
             </span>
           </div>
-          <div className="grid grid-cols-[1fr_104px] items-center gap-3">
-            <input
-              type="range"
-              min={0}
-              max={12}
-              step={1}
-              value={Math.min(12, cleanMatches)}
-              onChange={(e) => setCleanMatches(Number(e.target.value))}
-              aria-label="Consecutive clean matches slider"
-              className="telemetry-range"
-            />
-            <input
-              id="ar-clean-num"
-              type="number"
-              min={0}
-              max={100}
-              step={1}
-              value={cleanMatches}
-              onChange={(e) => setCleanMatches(Math.max(0, Number(e.target.value || 0)))}
-              className="min-h-[40px] w-full rounded-lg border border-white/10 bg-[#090D16] px-3 py-1.5 font-mono text-sm text-white tabular-nums focus:border-cyan-400 focus:outline-none"
-            />
-          </div>
+        </div>
+
+        <div className="w-full md:overflow-x-auto lg:overflow-visible md:rounded-xl md:border md:border-slate-200 md:bg-white">
+          <table className="telemetry-table block md:table w-full md:min-w-[640px] lg:min-w-full border-separate border-spacing-0 text-left text-xs">
+            <thead className="hidden md:table-header-group bg-slate-900 text-white">
+              <tr className="font-mono text-[11px] uppercase tracking-wider text-slate-100">
+                <th className="border-b border-slate-700 bg-slate-900 px-4 py-3 whitespace-nowrap rounded-tl-xl">
+                  Competitor Handle
+                </th>
+                <th className="border-b border-slate-700 bg-slate-900 px-4 py-3 text-right whitespace-nowrap">
+                  5 Arenas Sum
+                </th>
+                <th className="border-b border-slate-700 bg-slate-900 px-4 py-3 text-right whitespace-nowrap">
+                  0.35×Champ
+                </th>
+                <th className="border-b border-slate-700 bg-slate-900 px-4 py-3 text-right whitespace-nowrap">
+                  0.50×Academy
+                </th>
+                <th className="border-b border-slate-700 bg-slate-900 px-4 py-3 text-right whitespace-nowrap">
+                  Track #16 Total
+                </th>
+                <th className="border-b border-slate-700 bg-slate-900 px-4 py-3 text-right whitespace-nowrap rounded-tr-xl">
+                  Cut-Off Status
+                </th>
+              </tr>
+            </thead>
+            <tbody className="block md:table-row-group">
+              {standings.rows.map((row) => {
+                const isCutLine = row.total === 2250.0 && !row.isUser;
+                const statusBadgeClass =
+                  row.total >= 2250
+                    ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
+                    : row.total >= 1500
+                      ? 'border-sky-200 bg-sky-50 text-sky-700'
+                      : 'border-amber-200 bg-amber-50 text-amber-800';
+                const statusText =
+                  row.total >= 2250
+                    ? 'Top 128 Qualified'
+                    : row.total >= 1500
+                      ? 'Forge Eligible'
+                      : 'Building ELO';
+
+                return (
+                  <tr
+                    key={row.id}
+                    className={`block md:table-row rounded-xl border p-4 mb-3.5 shadow-sm md:rounded-none md:border-0 md:p-0 md:mb-0 md:shadow-none ${
+                      row.isUser
+                        ? 'border-sky-300 bg-sky-50 font-semibold text-[#0F172A]'
+                        : isCutLine
+                          ? 'border-amber-300 bg-amber-50/70'
+                          : 'border-slate-200/90 bg-white hover:bg-slate-50'
+                    }`}
+                  >
+                    {/* Mobile Vertical Card (<768px) */}
+                    <td colSpan={6} className="block md:hidden border-0 p-0">
+                      <div className="flex flex-col gap-3">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div className="flex flex-wrap items-center gap-2 font-mono text-sm font-bold text-[#0F172A]">
+                            <span className={row.isUser ? 'text-[#0284C7]' : 'text-[#0F172A]'}>
+                              {row.handle}
+                            </span>
+                            {isCutLine && (
+                              <span className="rounded border border-amber-300 bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-800">
+                                #128 Line
+                              </span>
+                            )}
+                          </div>
+                          <span
+                            className={`inline-flex rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-semibold ${statusBadgeClass}`}
+                          >
+                            {statusText}
+                          </span>
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-2 rounded-lg border border-slate-200/80 bg-white/80 p-3 font-mono text-xs tabular-nums">
+                          <div className="flex flex-col">
+                            <span className="text-[10px] uppercase text-slate-500">5 Arenas Sum</span>
+                            <strong className="text-[#475569]">{row.arenas.toFixed(1)}</strong>
+                          </div>
+                          <div className="flex flex-col text-right">
+                            <span className="text-[10px] uppercase text-slate-500">Track #16 Total</span>
+                            <strong className="text-[#0284C7]">{row.total.toFixed(1)}</strong>
+                          </div>
+                          <div className="flex flex-col">
+                            <span className="text-[10px] uppercase text-slate-500">0.35×Champ</span>
+                            <strong className="text-[#D97706]">+{row.champFeed.toFixed(1)}</strong>
+                          </div>
+                          <div className="flex flex-col text-right">
+                            <span className="text-[10px] uppercase text-slate-500">0.50×Academy</span>
+                            <strong className="text-[#4F46E5]">+{row.academyFeed.toFixed(1)}</strong>
+                          </div>
+                        </div>
+                      </div>
+                    </td>
+
+                    {/* Desktop Cells (>=768px) */}
+                    <td
+                      className={`hidden md:table-cell border-b border-slate-100 px-4 py-3 font-mono whitespace-nowrap ${
+                        row.isUser ? 'text-[#0284C7]' : 'text-[#0F172A]'
+                      }`}
+                    >
+                      {row.handle}
+                      {isCutLine && (
+                        <span className="ml-2 rounded border border-amber-300 bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-800">
+                          #128 Line
+                        </span>
+                      )}
+                    </td>
+                    <td className="hidden md:table-cell border-b border-slate-100 px-4 py-3 text-right font-mono tabular-nums text-[#475569]">
+                      {row.arenas.toFixed(1)}
+                    </td>
+                    <td className="hidden md:table-cell border-b border-slate-100 px-4 py-3 text-right font-mono tabular-nums text-[#D97706]">
+                      +{row.champFeed.toFixed(1)}
+                    </td>
+                    <td className="hidden md:table-cell border-b border-slate-100 px-4 py-3 text-right font-mono tabular-nums text-[#4F46E5]">
+                      +{row.academyFeed.toFixed(1)}
+                    </td>
+                    <td className="hidden md:table-cell border-b border-slate-100 px-4 py-3 text-right font-mono font-bold tabular-nums text-[#0284C7]">
+                      {row.total.toFixed(1)}
+                    </td>
+                    <td className="hidden md:table-cell border-b border-slate-100 px-4 py-3 text-right whitespace-nowrap">
+                      <span
+                        className={`inline-flex rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-semibold ${statusBadgeClass}`}
+                      >
+                        {statusText}
+                      </span>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
         </div>
       </div>
     </div>

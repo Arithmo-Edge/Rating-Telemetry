@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
+import { CheckCircle2, Clock } from 'lucide-react';
 import {
   HOME_SIMULATOR_ARENAS,
   HOME_SIMULATOR_PRESETS,
@@ -8,6 +9,8 @@ import {
   computeArenaAverage,
 } from '@/data/telemetry-registry';
 import { FormulaBox } from '@/components/ui/FormulaBox';
+import { TelemetrySlider } from '@/components/ui/TelemetrySlider';
+import { CardSparkVisual } from '@/components/ui/TelemetryVisuals';
 
 interface ArenaSliderState {
   key: string;
@@ -16,6 +19,142 @@ interface ArenaSliderState {
   expTrack: string;
   gen: number;
   exp: number;
+}
+
+function ArenaRadarPentagon({
+  axes,
+}: {
+  axes: Array<{ track: string; shortLabel: string; value: number }>;
+}) {
+  const w = 320;
+  const h = 264;
+  const cx = w / 2;
+  const cy = 134;
+  const maxR = 82;
+  const scaleMax = 1500;
+  const levels = [0.25, 0.5, 0.75, 1];
+
+  const pointAt = (idx: number, ratio: number) => {
+    const angle = -Math.PI / 2 + (idx * 2 * Math.PI) / axes.length;
+    return {
+      x: cx + Math.cos(angle) * maxR * ratio,
+      y: cy + Math.sin(angle) * maxR * ratio,
+    };
+  };
+
+  const dataPoints = axes.map((a, idx) => {
+    const clampedRatio = Math.min(1, Math.max(0.03, a.value / scaleMax));
+    return pointAt(idx, clampedRatio);
+  });
+
+  const polygonPoints = dataPoints
+    .map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`)
+    .join(' ');
+
+  return (
+    <div className="flex flex-col items-center justify-center rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+      <div className="mb-1 flex w-full items-center justify-between font-mono text-[10px] uppercase tracking-wider text-slate-500">
+        <span>5-Arena Radar · #11–#15</span>
+        <span className="font-semibold text-[#0284C7] tabular-nums">Scale 0–1500</span>
+      </div>
+      <svg
+        viewBox={`0 0 ${w} ${h}`}
+        className="h-auto w-full max-w-[310px]"
+        role="img"
+        aria-label="Live 5-Arena Radar Chart for Tracks #11 to #15"
+      >
+        <defs>
+          <radialGradient id="radarPolyGradLight" cx="50%" cy="50%" r="55%">
+            <stop offset="0%" stopColor="#0284C7" stopOpacity="0.32" />
+            <stop offset="100%" stopColor="#4F46E5" stopOpacity="0.16" />
+          </radialGradient>
+        </defs>
+
+        {levels.map((lvl) => {
+          const ringPts = axes
+            .map((_, idx) => {
+              const pt = pointAt(idx, lvl);
+              return `${pt.x.toFixed(1)},${pt.y.toFixed(1)}`;
+            })
+            .join(' ');
+          return (
+            <polygon
+              key={lvl}
+              points={ringPts}
+              fill="none"
+              stroke="#CBD5E1"
+              strokeWidth="1"
+            />
+          );
+        })}
+
+        {axes.map((axis, idx) => {
+          const outer = pointAt(idx, 1);
+          const labelPt = pointAt(idx, 1.24);
+          const anchor =
+            Math.abs(labelPt.x - cx) < 10
+              ? 'middle'
+              : labelPt.x > cx
+                ? 'start'
+                : 'end';
+          return (
+            <g key={axis.track}>
+              <line
+                x1={cx}
+                y1={cy}
+                x2={outer.x}
+                y2={outer.y}
+                stroke="#CBD5E1"
+                strokeWidth="1"
+              />
+              <text
+                x={labelPt.x}
+                y={labelPt.y - 3}
+                textAnchor={anchor}
+                fill="#334155"
+                fontFamily="var(--font-mono), JetBrains Mono, monospace"
+                fontSize="9.5"
+                fontWeight="600"
+              >
+                {axis.track} {axis.shortLabel}
+              </text>
+              <text
+                x={labelPt.x}
+                y={labelPt.y + 9}
+                textAnchor={anchor}
+                fill="#0284C7"
+                fontFamily="var(--font-mono), JetBrains Mono, monospace"
+                fontSize="9.5"
+                fontWeight="700"
+              >
+                {axis.value.toFixed(0)}
+              </text>
+            </g>
+          );
+        })}
+
+        <polygon
+          points={polygonPoints}
+          fill="url(#radarPolyGradLight)"
+          stroke="#0284C7"
+          strokeWidth="2.2"
+          strokeLinejoin="round"
+        />
+
+        {dataPoints.map((pt, idx) => (
+          <circle
+            key={axes[idx].track}
+            cx={pt.x}
+            cy={pt.y}
+            r="4.2"
+            fill="#4F46E5"
+            stroke="#FFFFFF"
+            strokeWidth="1.8"
+          />
+        ))}
+      </svg>
+    </div>
+  );
 }
 
 export function MasterCompositeSimulator() {
@@ -47,6 +186,27 @@ export function MasterCompositeSimulator() {
       }),
     [averages, champ, academy],
   );
+
+  const avgByKey = useMemo(() => {
+    const map: Record<string, number> = {};
+    arenas.forEach((a, i) => {
+      map[a.key] = averages[i];
+    });
+    return map;
+  }, [arenas, averages]);
+
+  const radarAxes = useMemo(
+    () => [
+      { track: '#11', shortLabel: 'NT', value: avgByKey.nt ?? 100 },
+      { track: '#12', shortLabel: 'Alg', value: avgByKey.alg ?? 100 },
+      { track: '#13', shortLabel: 'Geo', value: avgByKey.geo ?? 100 },
+      { track: '#14', shortLabel: 'Comb', value: avgByKey.cmb ?? 100 },
+      { track: '#15', shortLabel: 'Mixed', value: avgByKey.mix ?? 100 },
+    ],
+    [avgByKey],
+  );
+
+  const forgePct = Math.min(100, Math.max(0, (result.overallAllRounder / 1500) * 100));
 
   const updateArenaValue = (index: number, field: 'gen' | 'exp', value: number) => {
     setActivePreset('');
@@ -81,10 +241,10 @@ export function MasterCompositeSimulator() {
                   preset.academy,
                 )
               }
-              className={`min-h-[38px] rounded-lg border px-3.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
+              className={`min-h-[38px] max-[480px]:w-full rounded-lg border px-3.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                 isActive
-                  ? 'border-cyan-500 bg-cyan-500/15 text-white'
-                  : 'border-white/10 bg-[#111827]/75 text-slate-300 hover:border-cyan-500/40 hover:text-white'
+                  ? 'border-[#0284C7] bg-[#0284C7] text-white shadow-xs'
+                  : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-sky-400 hover:bg-sky-50 hover:text-sky-800'
               }`}
             >
               {preset.label}
@@ -93,67 +253,143 @@ export function MasterCompositeSimulator() {
         })}
       </div>
 
-      {/* 2x2 Output Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-        <div className="flex flex-col gap-3 rounded-xl border border-white/10 bg-[#111827]/75 p-5 transition-colors hover:border-cyan-500/40">
-          <div className="font-mono text-xs tracking-wider text-cyan-400">
-            TRACK #16 COMPOSITE
+      {/* Live Output Dashboard (sticky below 992px) */}
+      <div className="sticky-output-tablet grid grid-cols-1 md:grid-cols-2 gap-5 rounded-2xl bg-[#F8FAFC]/95 md:bg-transparent p-1 md:p-0">
+        {/* Track #16 Composite + Live 5-Arena Radar Chart */}
+        <div className="md:col-span-2 grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-5 rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-colors hover:border-sky-300">
+          <div className="flex flex-col justify-between gap-4">
+            <div className="flex flex-col gap-2">
+              <div className="flex items-center justify-between gap-2">
+                <div className="font-mono text-xs font-semibold tracking-wider text-[#0284C7]">
+                  TRACK #16 COMPOSITE
+                </div>
+                <CardSparkVisual variant="orbit" accent="cyan" />
+              </div>
+              <div className="flex flex-wrap items-baseline gap-3">
+                <div className="font-mono text-4xl font-bold text-[#0284C7] tabular-nums">
+                  {result.overallAllRounder.toFixed(1)}
+                </div>
+                <span className="font-mono text-xs text-[#475569] tabular-nums">
+                  = {result.arenaSum.toFixed(1)} + {result.champContrib.toFixed(1)} +{' '}
+                  {result.academyContrib.toFixed(1)}
+                </span>
+              </div>
+            </div>
+
+            <FormulaBox
+              formula="Overall All-Rounder = Σ(5 Arenas) + 0.35×Champ + 0.50×Academy"
+              copyText="Overall All-Rounder ELO = Sum(i=1 to 5)[Arena ELO_i] + (0.35 * Championship ELO) + (0.50 * Member Academy ELO)"
+              copyLabel="Copied to clipboard"
+              accent="cyan"
+            />
           </div>
-          <div className="font-mono text-3xl font-bold text-cyan-400 tabular-nums">
-            {result.overallAllRounder.toFixed(1)}
-          </div>
-          <FormulaBox
-            formula="Overall All-Rounder = Σ(5 Arenas) + 0.35×Champ + 0.50×Academy"
-            copyText="Overall All-Rounder ELO = Sum(i=1 to 5)[Arena ELO_i] + (0.35 * Championship ELO) + (0.50 * Member Academy ELO)"
-            copyLabel="Copied All-Rounder formula"
-            accent="cyan"
-          />
+
+          <ArenaRadarPentagon axes={radarAxes} />
         </div>
 
-        <div className="flex flex-col gap-3 rounded-xl border border-white/10 bg-[#111827]/75 p-5 transition-colors hover:border-cyan-500/40">
-          <div className="font-mono text-xs tracking-wider text-cyan-400">
-            TRACKS #11–#15 SUM
+        {/* Tracks #11-#15 Sum */}
+        <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-colors hover:border-sky-300">
+          <div className="flex items-center justify-between gap-2">
+            <div className="font-mono text-xs font-semibold tracking-wider text-[#4F46E5]">
+              TRACKS #11–#15 SUM
+            </div>
+            <CardSparkVisual variant="spark" accent="indigo" />
           </div>
-          <div className="font-mono text-3xl font-bold text-violet-400 tabular-nums">
+          <div className="font-mono text-3xl font-bold text-[#4F46E5] tabular-nums">
             {result.arenaSum.toFixed(1)}
           </div>
-          <p className="text-sm leading-relaxed text-slate-300">
+          <p className="text-sm leading-relaxed text-[#475569]">
             Combined sum of Algebra, Combinatorics, Geometry, Number Theory &amp; Mixed averages
           </p>
         </div>
 
-        <div className="flex flex-col gap-3 rounded-xl border border-white/10 bg-[#111827]/75 p-5 transition-colors hover:border-cyan-500/40">
-          <div className="font-mono text-xs tracking-wider text-cyan-400">
-            FORGE GATE (1500+)
+        {/* Animated Forge Gate (1500+) Progress Bar Card */}
+        <div
+          className={`flex flex-col gap-3 rounded-xl border bg-white p-5 shadow-sm transition-all duration-300 ${
+            result.forgeEligible
+              ? 'border-emerald-400 shadow-[0_6px_24px_rgba(5,150,105,0.12)]'
+              : 'border-amber-300'
+          }`}
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="font-mono text-xs font-semibold tracking-wider text-[#0284C7]">
+              FORGE GATE (1500+)
+            </div>
+            <span
+              className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-semibold ${
+                result.forgeEligible
+                  ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
+                  : 'border-amber-200 bg-amber-50 text-amber-800'
+              }`}
+            >
+              {result.forgeEligible ? (
+                <>
+                  <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
+                  <span>Unlocked · Eligible</span>
+                </>
+              ) : (
+                <>
+                  <Clock className="h-3 w-3" aria-hidden="true" />
+                  <span>Pending · {forgePct.toFixed(0)}%</span>
+                </>
+              )}
+            </span>
           </div>
+
           <div
             className={`font-mono text-3xl font-bold tabular-nums ${
-              result.forgeEligible ? 'text-emerald-400' : 'text-amber-400'
+              result.forgeEligible ? 'text-[#059669]' : 'text-[#D97706]'
             }`}
           >
             {result.forgeEligible ? 'Eligible (1500+)' : 'Pending'}
           </div>
-          <p className="text-sm leading-relaxed text-slate-300">
+
+          {/* Horizontal Animated Progress Bar */}
+          <div className="flex flex-col gap-1.5">
+            <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-100 border border-slate-200">
+              <div
+                className={`h-full rounded-full transition-all duration-300 ${
+                  result.forgeEligible
+                    ? 'bg-gradient-to-r from-[#059669] to-[#0284C7]'
+                    : 'bg-gradient-to-r from-[#D97706] to-[#0284C7]'
+                }`}
+                style={{ width: `${forgePct}%` }}
+              />
+            </div>
+            <div className="flex items-center justify-between font-mono text-[11px] text-[#475569] tabular-nums">
+              <span>0 ELO</span>
+              <span>{forgePct.toFixed(1)}% toward 1500.0 Gate</span>
+              <span>1500+</span>
+            </div>
+          </div>
+
+          <p className="text-sm leading-relaxed text-[#475569]">
             {result.forgeEligible
               ? `Cleared 1500+ Forge gate by +${(result.overallAllRounder - 1500).toFixed(1)} ELO`
               : `${(1500 - result.overallAllRounder).toFixed(1)} ELO remaining to unlock 1500+ Forge`}
           </p>
         </div>
 
-        <div className="flex flex-col gap-3 rounded-xl border border-white/10 bg-[#111827]/75 p-5 transition-colors hover:border-cyan-500/40">
-          <div className="font-mono text-xs tracking-wider text-cyan-400">
-            WORLD CUP READINESS
+        {/* World Cup Readiness (Spans full row on md+ so 0-orphan balance) */}
+        <div className="md:col-span-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-colors hover:border-sky-300">
+          <div className="flex items-center gap-3">
+            <CardSparkVisual variant="shield" accent={result.forgeEligible ? 'cyan' : 'amber'} />
+            <div className="flex flex-col gap-0.5">
+              <div className="font-mono text-xs font-semibold tracking-wider text-[#0284C7]">
+                WORLD CUP READINESS
+              </div>
+              <p className="text-sm leading-relaxed text-[#475569]">
+                Top 128 on the Overall All-Rounder ELO leaderboard qualify annually
+              </p>
+            </div>
           </div>
           <div
-            className={`font-mono text-3xl font-bold tabular-nums ${
-              result.forgeEligible ? 'text-cyan-400' : 'text-amber-400'
+            className={`font-mono text-2xl sm:text-3xl font-bold tabular-nums whitespace-nowrap ${
+              result.forgeEligible ? 'text-[#0284C7]' : 'text-[#D97706]'
             }`}
           >
             {result.forgeEligible ? 'Contending' : 'Top 128 Cut'}
           </div>
-          <p className="text-sm leading-relaxed text-slate-300">
-            Top 128 on the Overall All-Rounder ELO leaderboard qualify annually
-          </p>
         </div>
       </div>
 
@@ -167,61 +403,46 @@ export function MasterCompositeSimulator() {
           return (
             <div
               key={arena.key}
-              className={`flex flex-col gap-4 rounded-xl border border-white/10 bg-[#111827]/75 p-5 transition-colors hover:border-cyan-500/40 ${
+              className={`flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-colors hover:border-sky-300 ${
                 isFifth ? 'md:col-span-2' : ''
               }`}
             >
               <div className="flex items-center justify-between gap-2">
-                <h3 className="font-display text-base font-semibold text-white">
-                  {displayTitle}
-                </h3>
-                <span className="font-mono text-sm font-semibold text-cyan-400 tabular-nums">
+                <div className="flex items-center gap-2.5">
+                  <CardSparkVisual variant="layers" accent={isFifth ? 'amber' : 'cyan'} />
+                  <h3 className="font-display text-base font-bold text-[#0F172A]">
+                    {displayTitle}
+                  </h3>
+                </div>
+                <span className="rounded-full border border-sky-200 bg-sky-50 px-2.5 py-0.5 font-mono text-xs font-bold text-[#0284C7] tabular-nums">
                   Avg: {avg.toFixed(1)}
                 </span>
               </div>
 
               <div className={`grid gap-4 ${isFifth ? 'grid-cols-1 md:grid-cols-2' : 'grid-cols-1'}`}>
-                <div className="flex flex-col gap-2">
-                  <div className="flex items-center justify-between gap-2 text-xs text-slate-300">
-                    <label htmlFor={`home-gen-${arena.key}`}>
-                      Track {arena.genTrack} General (Seed 200)
-                    </label>
-                    <span className="font-mono font-semibold text-slate-100 tabular-nums">
-                      {arena.gen}
-                    </span>
-                  </div>
-                  <input
-                    id={`home-gen-${arena.key}`}
-                    type="range"
-                    min={0}
-                    max={1500}
-                    step={10}
-                    value={arena.gen}
-                    onChange={(e) => updateArenaValue(idx, 'gen', Number(e.target.value))}
-                    className="telemetry-range"
-                  />
-                </div>
+                <TelemetrySlider
+                  id={`home-gen-${arena.key}`}
+                  label={`Track ${arena.genTrack} General (Seed 200)`}
+                  value={arena.gen}
+                  min={0}
+                  max={1500}
+                  maxInput={3500}
+                  step={10}
+                  valueAccentClass="text-[#0284C7]"
+                  onChange={(val) => updateArenaValue(idx, 'gen', val)}
+                />
 
-                <div className="flex flex-col gap-2">
-                  <div className="flex items-center justify-between gap-2 text-xs text-slate-300">
-                    <label htmlFor={`home-exp-${arena.key}`}>
-                      Track {arena.expTrack} Expert (Seed 0)
-                    </label>
-                    <span className="font-mono font-semibold text-slate-100 tabular-nums">
-                      {arena.exp}
-                    </span>
-                  </div>
-                  <input
-                    id={`home-exp-${arena.key}`}
-                    type="range"
-                    min={0}
-                    max={1500}
-                    step={10}
-                    value={arena.exp}
-                    onChange={(e) => updateArenaValue(idx, 'exp', Number(e.target.value))}
-                    className="telemetry-range"
-                  />
-                </div>
+                <TelemetrySlider
+                  id={`home-exp-${arena.key}`}
+                  label={`Track ${arena.expTrack} Expert (Seed 0)`}
+                  value={arena.exp}
+                  min={0}
+                  max={1500}
+                  maxInput={3500}
+                  step={10}
+                  valueAccentClass="text-[#4F46E5]"
+                  onChange={(val) => updateArenaValue(idx, 'exp', val)}
+                />
               </div>
             </div>
           );
@@ -230,68 +451,56 @@ export function MasterCompositeSimulator() {
 
       {/* Track #17 & Track #20 Macro Sliders */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-        <div className="flex flex-col gap-3 rounded-xl border border-white/10 bg-[#111827]/75 p-5 transition-colors hover:border-cyan-500/40">
-          <div className="flex items-center justify-between gap-2 text-sm">
-            <label htmlFor="home-sim-champ" className="font-semibold text-white">
-              Track #17 · Championship ELO (35% weight)
-            </label>
-            <span className="font-mono font-semibold text-amber-400 tabular-nums">
-              {champ}
-            </span>
-          </div>
-          <input
+        <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-colors hover:border-sky-300">
+          <TelemetrySlider
             id="home-sim-champ"
-            type="range"
+            label="Track #17 · Championship ELO (35% weight)"
+            value={champ}
             min={0}
             max={1500}
+            maxInput={3500}
             step={10}
-            value={champ}
-            onChange={(e) => {
+            valueAccentClass="text-[#D97706]"
+            badgeText={`+${result.champContrib.toFixed(1)}`}
+            onChange={(val) => {
               setActivePreset('');
-              setChamp(Number(e.target.value));
+              setChamp(val);
             }}
-            className="telemetry-range"
           />
-          <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-slate-400">
+          <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-[#475569]">
             <span>500-Seed Contests #1–#6</span>
             <span aria-hidden="true">·</span>
             <span>
               Contribution:{' '}
-              <strong className="text-amber-400 tabular-nums">
+              <strong className="text-[#D97706] tabular-nums">
                 +{result.champContrib.toFixed(1)}
               </strong>
             </span>
           </div>
         </div>
 
-        <div className="flex flex-col gap-3 rounded-xl border border-white/10 bg-[#111827]/75 p-5 transition-colors hover:border-cyan-500/40">
-          <div className="flex items-center justify-between gap-2 text-sm">
-            <label htmlFor="home-sim-academy" className="font-semibold text-white">
-              Track #20 · Member Academy ELO (50% weight)
-            </label>
-            <span className="font-mono font-semibold text-cyan-400 tabular-nums">
-              {academy}
-            </span>
-          </div>
-          <input
+        <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-colors hover:border-sky-300">
+          <TelemetrySlider
             id="home-sim-academy"
-            type="range"
+            label="Track #20 · Member Academy ELO (50% weight)"
+            value={academy}
             min={0}
             max={1500}
+            maxInput={3500}
             step={10}
-            value={academy}
-            onChange={(e) => {
+            valueAccentClass="text-[#059669]"
+            badgeText={`+${result.academyContrib.toFixed(1)}`}
+            onChange={(val) => {
               setActivePreset('');
-              setAcademy(Number(e.target.value));
+              setAcademy(val);
             }}
-            className="telemetry-range"
           />
-          <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-slate-400">
+          <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-[#475569]">
             <span>Dual-Layer Cohort Telemetry</span>
             <span aria-hidden="true">·</span>
             <span>
               Contribution:{' '}
-              <strong className="text-cyan-400 tabular-nums">
+              <strong className="text-[#059669] tabular-nums">
                 +{result.academyContrib.toFixed(1)}
               </strong>
             </span>

@@ -21,7 +21,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: '#090D16',
+  themeColor: '#0B1120',
   width: 'device-width',
   initialScale: 1,
 };
@@ -88,12 +88,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
+      className={`${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-screen bg-[#090D16] text-slate-100 antialiased selection:bg-cyan-500/30 selection:text-cyan-100">
+      <body className="min-h-screen bg-[#F8FAFC] text-[#0F172A] antialiased selection:bg-sky-500/20 selection:text-sky-900">
         <ToastProvider>
           <Navbar />
-          <main className="min-h-[calc(100vh-68px)]">{children}</main>
+          <main className="min-h-[calc(100vh-64px)]">{children}</main>
           <Footer />
         </ToastProvider>
       </body>
