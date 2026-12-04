@@ -31,24 +31,102 @@ export const ROUTES = [
   { id: 'merit-elo', label: '06. Contribution, HQ & Anti-Farm', path: 'merit-elo/', fullTitle: '06. Contribution Wallet, HQ Ladder & Anti-Farm Shield' },
 ];
 
+export const CORE_FIVE_DOMAINS = [
+  {
+    key: 'number-theory',
+    num: '01',
+    name: 'Number Theory',
+    topics: 'Primes, Modular Arithmetic, p-adic Valuations, Diophantine Equations',
+    generalCode: 'TRK-01',
+    expertCode: 'TRK-06',
+    arenaCode: 'TRK-11',
+    generalTrackNum: '#01',
+    expertTrackNum: '#06',
+    arenaTrackNum: '#11',
+  },
+  {
+    key: 'algebra',
+    num: '02',
+    name: 'Algebra',
+    topics: 'Inequalities, Polynomials, Functional Equations',
+    generalCode: 'TRK-02',
+    expertCode: 'TRK-07',
+    arenaCode: 'TRK-12',
+    generalTrackNum: '#02',
+    expertTrackNum: '#07',
+    arenaTrackNum: '#12',
+  },
+  {
+    key: 'geometry',
+    num: '03',
+    name: 'Geometry',
+    topics: 'Synthetic, Projective, and Inversive Euclidean Geometry',
+    generalCode: 'TRK-03',
+    expertCode: 'TRK-08',
+    arenaCode: 'TRK-13',
+    generalTrackNum: '#03',
+    expertTrackNum: '#08',
+    arenaTrackNum: '#13',
+  },
+  {
+    key: 'combinatorics',
+    num: '04',
+    name: 'Combinatorics & Permutation',
+    topics: 'Graph Theory, Invariants, Monovariants, Game Theory',
+    generalCode: 'TRK-04',
+    expertCode: 'TRK-09',
+    arenaCode: 'TRK-14',
+    generalTrackNum: '#04',
+    expertTrackNum: '#09',
+    arenaTrackNum: '#14',
+  },
+  {
+    key: 'mixed',
+    num: '05',
+    name: 'Mixed Mathematical Olympiad',
+    topics: 'Full IMO & Putnam championship simulation',
+    generalCode: 'TRK-05',
+    expertCode: 'TRK-10',
+    arenaCode: 'TRK-15',
+    generalTrackNum: '#05',
+    expertTrackNum: '#10',
+    arenaTrackNum: '#15',
+  },
+];
+
+export const SEGMENT_RATING_CAPS = [
+  { name: 'Initiate', min: 0, max: 1199, capLabel: 'Up to 1199', nextSegment: 'Contender', nextThreshold: 1200 },
+  { name: 'Contender', min: 1200, max: 1799, capLabel: 'Up to 1799', nextSegment: 'Advanced', nextThreshold: 1800 },
+  { name: 'Advanced', min: 1800, max: 2399, capLabel: 'Up to 2399', nextSegment: 'Finalist', nextThreshold: 2400 },
+  { name: 'Finalist', min: 2400, max: Infinity, capLabel: '2400+ Unlimited', nextSegment: null, nextThreshold: null },
+];
+
+export const GENERAL_DIVISIONS = SEGMENT_RATING_CAPS;
+export const EXPERT_DIVISIONS = SEGMENT_RATING_CAPS;
+
+export function resolveDivision(elo, divisions = SEGMENT_RATING_CAPS) {
+  const val = Number(elo);
+  return divisions.find((d) => val >= d.min && val <= d.max) || divisions[0];
+}
+
 export const TWENTY_ELO_TRACKS = [
-  { id: 1, code: 'TRK-01', category: 'General Arena', name: 'Algebra General ELO', domain: 'Algebra', startSeed: 200, formula: 'Standard ELO Δ vs Dynamic Expectation (General Tier)', route: 'core-arenas/' },
-  { id: 2, code: 'TRK-02', category: 'General Arena', name: 'Combinatorics General ELO', domain: 'Combinatorics', startSeed: 200, formula: 'Standard ELO Δ vs Dynamic Expectation (General Tier)', route: 'core-arenas/' },
-  { id: 3, code: 'TRK-03', category: 'General Arena', name: 'Geometry General ELO', domain: 'Geometry', startSeed: 200, formula: 'Standard ELO Δ vs Dynamic Expectation (General Tier)', route: 'core-arenas/' },
-  { id: 4, code: 'TRK-04', category: 'General Arena', name: 'Number Theory General ELO', domain: 'Number Theory', startSeed: 200, formula: 'Standard ELO Δ vs Dynamic Expectation (General Tier)', route: 'core-arenas/' },
-  { id: 5, code: 'TRK-05', category: 'General Arena', name: 'Mixed General ELO', domain: 'Mixed Arena', startSeed: 200, formula: 'Standard ELO Δ vs Mixed Expectation (All-Rounder + Champ + L6)', route: 'core-arenas/' },
+  { id: 1, code: 'TRK-01', category: 'General Arena', name: 'Number Theory General ELO', domain: '#01 Number Theory', startSeed: 200, formula: 'Weekly General, Ranked Duels (1–120m, 2–10p), Direct Rival & Shadow Bot · T+30m–3h', route: 'core-arenas/' },
+  { id: 2, code: 'TRK-02', category: 'General Arena', name: 'Algebra General ELO', domain: '#02 Algebra', startSeed: 200, formula: 'Weekly General, Ranked Duels (1–120m, 2–10p), Direct Rival & Shadow Bot · T+30m–3h', route: 'core-arenas/' },
+  { id: 3, code: 'TRK-03', category: 'General Arena', name: 'Geometry General ELO', domain: '#03 Geometry', startSeed: 200, formula: 'Weekly General, Ranked Duels (1–120m, 2–10p), Direct Rival & Shadow Bot · T+30m–3h', route: 'core-arenas/' },
+  { id: 4, code: 'TRK-04', category: 'General Arena', name: 'Combinatorics & Permutation General ELO', domain: '#04 Combinatorics & Permutation', startSeed: 200, formula: 'Weekly General, Ranked Duels (1–120m, 2–10p), Direct Rival & Shadow Bot · T+30m–3h', route: 'core-arenas/' },
+  { id: 5, code: 'TRK-05', category: 'General Arena', name: 'Mixed Mathematical Olympiad General ELO', domain: '#05 Mixed Mathematical Olympiad', startSeed: 200, formula: 'Weekly General, Ranked Duels (1–120m, 2–10p), Mixed Expectation · T+30m–3h', route: 'core-arenas/' },
 
-  { id: 6, code: 'TRK-06', category: 'Expert Arena', name: 'Algebra Expert ELO', domain: 'Algebra', startSeed: 0, formula: 'Zero-Base High-Difficulty Proof Delta (Expert Pool)', route: 'core-arenas/' },
-  { id: 7, code: 'TRK-07', category: 'Expert Arena', name: 'Combinatorics Expert ELO', domain: 'Combinatorics', startSeed: 0, formula: 'Zero-Base High-Difficulty Proof Delta (Expert Pool)', route: 'core-arenas/' },
-  { id: 8, code: 'TRK-08', category: 'Expert Arena', name: 'Geometry Expert ELO', domain: 'Geometry', startSeed: 0, formula: 'Zero-Base High-Difficulty Proof Delta (Expert Pool)', route: 'core-arenas/' },
-  { id: 9, code: 'TRK-09', category: 'Expert Arena', name: 'Number Theory Expert ELO', domain: 'Number Theory', startSeed: 0, formula: 'Zero-Base High-Difficulty Proof Delta (Expert Pool)', route: 'core-arenas/' },
-  { id: 10, code: 'TRK-10', category: 'Expert Arena', name: 'Mixed Expert ELO', domain: 'Mixed Arena', startSeed: 0, formula: 'Zero-Base Mixed Olympiad Proof Delta (Expert Pool)', route: 'core-arenas/' },
+  { id: 6, code: 'TRK-06', category: 'Expert Arena', name: 'Number Theory Expert ELO', domain: '#01 Number Theory', startSeed: 0, formula: 'Weekly Expert (0–7 rubric, 2–5 decay, Find the Flaw) · T+12h settlement', route: 'core-arenas/' },
+  { id: 7, code: 'TRK-07', category: 'Expert Arena', name: 'Algebra Expert ELO', domain: '#02 Algebra', startSeed: 0, formula: 'Weekly Expert (0–7 rubric, 2–5 decay, Find the Flaw) · T+12h settlement', route: 'core-arenas/' },
+  { id: 8, code: 'TRK-08', category: 'Expert Arena', name: 'Geometry Expert ELO', domain: '#03 Geometry', startSeed: 0, formula: 'Weekly Expert (0–7 rubric, 2–5 decay, Find the Flaw) · T+12h settlement', route: 'core-arenas/' },
+  { id: 9, code: 'TRK-09', category: 'Expert Arena', name: 'Combinatorics & Permutation Expert ELO', domain: '#04 Combinatorics & Permutation', startSeed: 0, formula: 'Weekly Expert (0–7 rubric, 2–5 decay, Find the Flaw) · T+12h settlement', route: 'core-arenas/' },
+  { id: 10, code: 'TRK-10', category: 'Expert Arena', name: 'Mixed Mathematical Olympiad Expert ELO', domain: '#05 Mixed Mathematical Olympiad', startSeed: 0, formula: 'Weekly Expert (0–7 rubric, 2–5 decay, Mixed Expectation) · T+12h', route: 'core-arenas/' },
 
-  { id: 11, code: 'TRK-11', category: 'Arena Average', name: 'Algebra Arena ELO', domain: 'Algebra', startSeed: 100, formula: '0.5 × General Algebra + 0.5 × Expert Algebra', route: 'core-arenas/' },
-  { id: 12, code: 'TRK-12', category: 'Arena Average', name: 'Combinatorics Arena ELO', domain: 'Combinatorics', startSeed: 100, formula: '0.5 × General Combinatorics + 0.5 × Expert Combinatorics', route: 'core-arenas/' },
-  { id: 13, code: 'TRK-13', category: 'Arena Average', name: 'Geometry Arena ELO', domain: 'Geometry', startSeed: 100, formula: '0.5 × General Geometry + 0.5 × Expert Geometry', route: 'core-arenas/' },
-  { id: 14, code: 'TRK-14', category: 'Arena Average', name: 'Number Theory Arena ELO', domain: 'Number Theory', startSeed: 100, formula: '0.5 × General Number Theory + 0.5 × Expert Number Theory', route: 'core-arenas/' },
-  { id: 15, code: 'TRK-15', category: 'Arena Average', name: 'Mixed Arena ELO', domain: 'Mixed Arena', startSeed: 100, formula: '0.5 × General Mixed + 0.5 × Expert Mixed', route: 'core-arenas/' },
+  { id: 11, code: 'TRK-11', category: 'Arena Average', name: 'Number Theory Arena ELO', domain: '#01 Number Theory', startSeed: 100, formula: 'Arena ELO = (General ELO + Expert ELO) / 2 · Initial: (200 + 0) / 2 = 100', route: 'core-arenas/' },
+  { id: 12, code: 'TRK-12', category: 'Arena Average', name: 'Algebra Arena ELO', domain: '#02 Algebra', startSeed: 100, formula: 'Arena ELO = (General ELO + Expert ELO) / 2 · Initial: (200 + 0) / 2 = 100', route: 'core-arenas/' },
+  { id: 13, code: 'TRK-13', category: 'Arena Average', name: 'Geometry Arena ELO', domain: '#03 Geometry', startSeed: 100, formula: 'Arena ELO = (General ELO + Expert ELO) / 2 · Initial: (200 + 0) / 2 = 100', route: 'core-arenas/' },
+  { id: 14, code: 'TRK-14', category: 'Arena Average', name: 'Combinatorics & Permutation Arena ELO', domain: '#04 Combinatorics & Permutation', startSeed: 100, formula: 'Arena ELO = (General ELO + Expert ELO) / 2 · Initial: (200 + 0) / 2 = 100', route: 'core-arenas/' },
+  { id: 15, code: 'TRK-15', category: 'Arena Average', name: 'Mixed Mathematical Olympiad Arena ELO', domain: '#05 Mixed Mathematical Olympiad', startSeed: 100, formula: 'Arena ELO = (General ELO + Expert ELO) / 2 · Initial: (200 + 0) / 2 = 100', route: 'core-arenas/' },
 
   { id: 16, code: 'TRK-16', category: 'Composite Macro', name: 'Overall All-Rounder ELO', domain: 'Global Standing', startSeed: 500, formula: 'Sum(5 Arenas) + 0.35 × Championship ELO + 0.50 × Member Academy ELO', route: 'all-rounder/' },
   { id: 17, code: 'TRK-17', category: 'Championship', name: 'Championship ELO', domain: 'Contests #1–#6', startSeed: 500, formula: 'Calibrated vs 500 Seed across Contests #1–#6 (35% All-Rounder weight)', route: 'championship-elo/' },

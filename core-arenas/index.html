@@ -5,26 +5,37 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="root-path" content="../" />
     <meta name="active-route" content="core-arenas" />
-    <title>Core 15 Arena ELOs | Arithmo-Edge 20-ELO Telemetry Hub</title>
+    <title>02. Core 15 Arena ELOs (5 Arenas × 3 Tiers) | Arithmo-Edge</title>
     <meta
       name="description"
-      content="Explore Tracks #01-#15 General, Expert, and Arena Average ELO calibrations plus the 12 Shadow Bot personas across Algebra, Combinatorics, Geometry, Number Theory, and Mixed Arena."
+      content="Deterministic domain-isolated rating architecture across 5 core Olympiad disciplines (#01 Number Theory, #02 Algebra, #03 Geometry, #04 Combinatorics & Permutation, #05 Mixed Mathematical Olympiad) with Tracks #01-#15, Dynamic System Expectation, and Segment Auto-Promotion."
     />
+    <meta
+      name="keywords"
+      content="Arithmo-Edge, Core 15 Arena ELOs, Tracks 01-15, General ELO, Expert ELO, Arena ELO, No-Mixed Policy, Find the Flaw, Segment Rating Caps, Initiate, Contender, Advanced, Finalist"
+    />
+    <meta name="author" content="Rayaan Tasnim (@rayaantasnim), Jalees Habib (@jaleeshabib)" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://rayaantasnim.github.io/Rating-Telemetry/core-arenas/" />
     <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg" />
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Arithmo-Edge: 20-ELO Rating Telemetry Hub" />
-    <meta property="og:title" content="Core 15 Arena ELOs | Arithmo-Edge" />
-    <meta property="og:description" content="Tracks #01-#15 General (200 seed), Expert (0 seed), Arena Averages (100 seed), and 12 Shadow Bots." />
+    <meta property="og:title" content="02. Core 15 Arena ELOs (5 Arenas × 3 Tiers) | Arithmo-Edge" />
+    <meta
+      property="og:description"
+      content="Tracks #01-#05 General ELO (Starts at 200), Tracks #06-#10 Expert ELO (Starts at 0), Tracks #11-#15 Domain Arena ELO (Starts at 100), interactive simulator, and Segment Auto-Promotion."
+    />
     <meta property="og:url" content="https://rayaantasnim.github.io/Rating-Telemetry/core-arenas/" />
-    <meta property="og:image" content="https://images.pexels.com/photos/373543/pexels-photo-373543.jpeg?auto=compress&cs=tinysrgb&w=1400" />
+    <meta property="og:image" content="https://images.pexels.com/photos/3861969/pexels-photo-3861969.jpeg?auto=compress&cs=tinysrgb&w=1400" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Core 15 Arena ELOs | Arithmo-Edge" />
-    <meta name="twitter:description" content="Tracks #01-#15 General, Expert, and Arena Average calculator with 12 Shadow Bot profiles." />
-    <meta name="twitter:image" content="https://images.pexels.com/photos/373543/pexels-photo-373543.jpeg?auto=compress&cs=tinysrgb&w=1400" />
+    <meta name="twitter:title" content="02. Core 15 Arena ELOs (5 Arenas × 3 Tiers) | Arithmo-Edge" />
+    <meta
+      name="twitter:description"
+      content="Deterministic domain-isolated rating architecture across 5 core Olympiad disciplines and 15 isolated tracks."
+    />
+    <meta name="twitter:image" content="https://images.pexels.com/photos/3861969/pexels-photo-3861969.jpeg?auto=compress&cs=tinysrgb&w=1400" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -33,16 +44,65 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="../assets/css/theme.css" />
+    <link rel="modulepreload" href="../assets/js/core/data.js" />
+    <link rel="modulepreload" href="../assets/js/core/layout.js" />
 
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@graph": [
           {
-            "@type": "WebPage",
-            "name": "Core 15 Arena ELOs | Arithmo-Edge",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "01. Home — Arithmo-Edge: 20-ELO Rating Telemetry Hub",
+                "item": "https://rayaantasnim.github.io/Rating-Telemetry/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "02. Core 15 Arena ELOs",
+                "item": "https://rayaantasnim.github.io/Rating-Telemetry/core-arenas/"
+              }
+            ]
+          },
+          {
+            "@type": "TechArticle",
+            "headline": "02. Core 15 Arena ELOs (5 Arenas × 3 Tiers)",
             "url": "https://rayaantasnim.github.io/Rating-Telemetry/core-arenas/",
-            "description": "Tracks #01-#15 General, Expert, and Arena Average telemetry specifications and 12 Shadow Bots."
+            "author": [
+              { "@type": "Person", "name": "Rayaan Tasnim", "alternateName": "@rayaantasnim" },
+              { "@type": "Person", "name": "Jalees Habib", "alternateName": "@jaleeshabib" }
+            ],
+            "publisher": {
+              "@type": "Organization",
+              "name": "Olympiad Edge"
+            },
+            "description": "Deterministic domain-isolated rating architecture across 5 core Olympiad disciplines: General ELO (Tracks #01-#05, starts at 200), Expert ELO (Tracks #06-#10, starts at 0), and Domain Arena ELO (Tracks #11-#15, starts at 100)."
+          },
+          {
+            "@type": "ItemList",
+            "name": "Core 15 Arena ELO Tracks (#01–#15)",
+            "numberOfItems": 15,
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Track #01: Number Theory General ELO (Starts at 200)" },
+              { "@type": "ListItem", "position": 2, "name": "Track #02: Algebra General ELO (Starts at 200)" },
+              { "@type": "ListItem", "position": 3, "name": "Track #03: Geometry General ELO (Starts at 200)" },
+              { "@type": "ListItem", "position": 4, "name": "Track #04: Combinatorics & Permutation General ELO (Starts at 200)" },
+              { "@type": "ListItem", "position": 5, "name": "Track #05: Mixed Mathematical Olympiad General ELO (Starts at 200)" },
+              { "@type": "ListItem", "position": 6, "name": "Track #06: Number Theory Expert ELO (Starts at 0)" },
+              { "@type": "ListItem", "position": 7, "name": "Track #07: Algebra Expert ELO (Starts at 0)" },
+              { "@type": "ListItem", "position": 8, "name": "Track #08: Geometry Expert ELO (Starts at 0)" },
+              { "@type": "ListItem", "position": 9, "name": "Track #09: Combinatorics & Permutation Expert ELO (Starts at 0)" },
+              { "@type": "ListItem", "position": 10, "name": "Track #10: Mixed Mathematical Olympiad Expert ELO (Starts at 0)" },
+              { "@type": "ListItem", "position": 11, "name": "Track #11: Number Theory Arena ELO (Starts at 100)" },
+              { "@type": "ListItem", "position": 12, "name": "Track #12: Algebra Arena ELO (Starts at 100)" },
+              { "@type": "ListItem", "position": 13, "name": "Track #13: Geometry Arena ELO (Starts at 100)" },
+              { "@type": "ListItem", "position": 14, "name": "Track #14: Combinatorics & Permutation Arena ELO (Starts at 100)" },
+              { "@type": "ListItem", "position": 15, "name": "Track #15: Mixed Mathematical Olympiad Arena ELO (Starts at 100)" }
+            ]
           }
         ]
       }
@@ -52,8 +112,12 @@
     <main id="app-root"></main>
     <noscript>
       <div style="max-width:960px; margin:40px auto; padding:24px; font-family:sans-serif; color:#f1f5f9;">
-        <h1>Core 15 Arena ELOs — Arithmo-Edge</h1>
-        <p>Documents Tracks #01-#05 General (200 seed), Tracks #06-#10 Expert (0 seed), Tracks #11-#15 Arena Averages (100 seed), and 12 Shadow Bots. <a href="../">Return Home</a>.</p>
+        <h1>02. Core 15 Arena ELOs (5 Arenas × 3 Tiers)</h1>
+        <p>Deterministic domain-isolated rating architecture across 5 core Olympiad disciplines. Strict No-Mixed policy prevents cross-domain rating inflation.</p>
+        <p>5 Canonical Arenas: #01 Number Theory (Primes, Modular Arithmetic, p-adic Valuations, Diophantine Equations); #02 Algebra (Inequalities, Polynomials, Functional Equations); #03 Geometry (Synthetic, Projective, and Inversive Euclidean Geometry); #04 Combinatorics &amp; Permutation (Graph Theory, Invariants, Monovariants, Game Theory); #05 Mixed Mathematical Olympiad (Full IMO &amp; Putnam championship simulation).</p>
+        <p>Layer A (Tracks #01-#05 General ELO, starts at 200, settles T+30m to T+3h); Layer B (Tracks #06-#10 Expert ELO, starts at 0, settles T+12h); Layer C (Tracks #11-#15 Domain Arena ELO, Arena ELO = (General ELO + Expert ELO) / 2, starts at 100).</p>
+        <p>Segment Rating Caps (General Mode &amp; Expert Mode independently): Initiate (up to 1199), Contender (up to 1799), Advanced (up to 2399), Finalist (2400+ Unlimited).</p>
+        <p><a href="../">01. Home</a> | <a href="../all-rounder/">03. All-Rounder &amp; World Cup</a></p>
       </div>
     </noscript>
     <script type="module" src="../assets/js/pages/core-arenas.js"></script>

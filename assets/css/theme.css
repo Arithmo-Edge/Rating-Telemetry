@@ -760,6 +760,24 @@ select {
   border-color: var(--accent-cyan);
 }
 
+.ae-select {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 240, 255, 0.28);
+  background: rgba(5, 8, 20, 0.92);
+  color: #f8fafc;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.ae-select:focus {
+  outline: none;
+  border-color: var(--accent-cyan);
+}
+
 /* Accent Text Helpers */
 .text-cyan { color: var(--accent-cyan); }
 .text-violet { color: #a78bfa; }
