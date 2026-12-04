@@ -1,0 +1,154 @@
+export const SITE_META = {
+  brand: 'Arithmo-Edge',
+  hubTitle: 'Arithmo-Edge: 20-ELO Rating Telemetry Hub',
+  poweredBy: 'Olympiad Edge',
+  canonicalBase: 'https://rayaantasnim.github.io/Rating-Telemetry/',
+  sourceRepo: 'https://github.com/rayaantasnim/Rating-Telemetry',
+  founders: [
+    { name: 'Rayaan Tasnim', handle: '@rayaantasnim', role: 'Co-Founder & Core System Architect' },
+    { name: 'Jalees Habib', handle: '@jaleeshabib', role: 'Co-Founder & Chief Mathematical Architect' },
+  ],
+  sisterPortals: [
+    {
+      name: 'Contest-Portal',
+      url: 'https://rayaantasnim.github.io/Contest-Portal/',
+      role: 'Live Arena Matchmaking & Timed Olympiad Rounds',
+    },
+    {
+      name: 'Arithmo-Version',
+      url: 'https://rayaantasnim.github.io/Arithmo-Version/',
+      role: 'Release Telemetry, SDK Versioning & Changelog Ledger',
+    },
+  ],
+};
+
+export const ROUTES = [
+  { id: 'home', label: '01. Home', path: '', fullTitle: '01. Home — Master 20-ELO Telemetry Hub' },
+  { id: 'core-arenas', label: '02. Core 15 Arena ELOs', path: 'core-arenas/', fullTitle: '02. Core 15 Arena ELOs (General, Expert & Averages)' },
+  { id: 'all-rounder', label: '03. All-Rounder & World Cup', path: 'all-rounder/', fullTitle: '03. All-Rounder Composite & Top 128 World Cup' },
+  { id: 'championship-elo', label: '04. Championship & 500-Seed', path: 'championship-elo/', fullTitle: '04. Championship ELO & 500-Seed Calibration' },
+  { id: 'academy-elo', label: '05. 20th Academy ELO', path: 'academy-elo/', fullTitle: '05. 20th Academy ELO (Dual-Layer Group & Member)' },
+  { id: 'merit-elo', label: '06. Contribution, HQ & Anti-Farm', path: 'merit-elo/', fullTitle: '06. Contribution Wallet, HQ Ladder & Anti-Farm Shield' },
+];
+
+export const TWENTY_ELO_TRACKS = [
+  { id: 1, code: 'TRK-01', category: 'General Arena', name: 'Algebra General ELO', domain: 'Algebra', startSeed: 200, formula: 'Standard ELO Δ vs Dynamic Expectation (General Tier)', route: 'core-arenas/' },
+  { id: 2, code: 'TRK-02', category: 'General Arena', name: 'Combinatorics General ELO', domain: 'Combinatorics', startSeed: 200, formula: 'Standard ELO Δ vs Dynamic Expectation (General Tier)', route: 'core-arenas/' },
+  { id: 3, code: 'TRK-03', category: 'General Arena', name: 'Geometry General ELO', domain: 'Geometry', startSeed: 200, formula: 'Standard ELO Δ vs Dynamic Expectation (General Tier)', route: 'core-arenas/' },
+  { id: 4, code: 'TRK-04', category: 'General Arena', name: 'Number Theory General ELO', domain: 'Number Theory', startSeed: 200, formula: 'Standard ELO Δ vs Dynamic Expectation (General Tier)', route: 'core-arenas/' },
+  { id: 5, code: 'TRK-05', category: 'General Arena', name: 'Mixed General ELO', domain: 'Mixed Arena', startSeed: 200, formula: 'Standard ELO Δ vs Mixed Expectation (All-Rounder + Champ + L6)', route: 'core-arenas/' },
+
+  { id: 6, code: 'TRK-06', category: 'Expert Arena', name: 'Algebra Expert ELO', domain: 'Algebra', startSeed: 0, formula: 'Zero-Base High-Difficulty Proof Delta (Expert Pool)', route: 'core-arenas/' },
+  { id: 7, code: 'TRK-07', category: 'Expert Arena', name: 'Combinatorics Expert ELO', domain: 'Combinatorics', startSeed: 0, formula: 'Zero-Base High-Difficulty Proof Delta (Expert Pool)', route: 'core-arenas/' },
+  { id: 8, code: 'TRK-08', category: 'Expert Arena', name: 'Geometry Expert ELO', domain: 'Geometry', startSeed: 0, formula: 'Zero-Base High-Difficulty Proof Delta (Expert Pool)', route: 'core-arenas/' },
+  { id: 9, code: 'TRK-09', category: 'Expert Arena', name: 'Number Theory Expert ELO', domain: 'Number Theory', startSeed: 0, formula: 'Zero-Base High-Difficulty Proof Delta (Expert Pool)', route: 'core-arenas/' },
+  { id: 10, code: 'TRK-10', category: 'Expert Arena', name: 'Mixed Expert ELO', domain: 'Mixed Arena', startSeed: 0, formula: 'Zero-Base Mixed Olympiad Proof Delta (Expert Pool)', route: 'core-arenas/' },
+
+  { id: 11, code: 'TRK-11', category: 'Arena Average', name: 'Algebra Arena ELO', domain: 'Algebra', startSeed: 100, formula: '0.5 × General Algebra + 0.5 × Expert Algebra', route: 'core-arenas/' },
+  { id: 12, code: 'TRK-12', category: 'Arena Average', name: 'Combinatorics Arena ELO', domain: 'Combinatorics', startSeed: 100, formula: '0.5 × General Combinatorics + 0.5 × Expert Combinatorics', route: 'core-arenas/' },
+  { id: 13, code: 'TRK-13', category: 'Arena Average', name: 'Geometry Arena ELO', domain: 'Geometry', startSeed: 100, formula: '0.5 × General Geometry + 0.5 × Expert Geometry', route: 'core-arenas/' },
+  { id: 14, code: 'TRK-14', category: 'Arena Average', name: 'Number Theory Arena ELO', domain: 'Number Theory', startSeed: 100, formula: '0.5 × General Number Theory + 0.5 × Expert Number Theory', route: 'core-arenas/' },
+  { id: 15, code: 'TRK-15', category: 'Arena Average', name: 'Mixed Arena ELO', domain: 'Mixed Arena', startSeed: 100, formula: '0.5 × General Mixed + 0.5 × Expert Mixed', route: 'core-arenas/' },
+
+  { id: 16, code: 'TRK-16', category: 'Composite Macro', name: 'Overall All-Rounder ELO', domain: 'Global Standing', startSeed: 500, formula: 'Sum(5 Arenas) + 0.35 × Championship ELO + 0.50 × Member Academy ELO', route: 'all-rounder/' },
+  { id: 17, code: 'TRK-17', category: 'Championship', name: 'Championship ELO', domain: 'Contests #1–#6', startSeed: 500, formula: 'Calibrated vs 500 Seed across Contests #1–#6 (35% All-Rounder weight)', route: 'championship-elo/' },
+  { id: 18, code: 'TRK-18', category: 'Ecosystem Merit', name: 'Contribution ELO', domain: 'Problem Authorship', startSeed: 0, formula: 'Wallet Milestones: +50 (Approved), +100 (Verified), +250 (Featured), +500 (Grand)', route: 'merit-elo/' },
+  { id: 19, code: 'TRK-19', category: 'Ecosystem Merit', name: 'HQ (High Quality) ELO', domain: 'Editorial Rigor', startSeed: 100, formula: '5-Tier Merit Ladder starting at 100 based on editorial & proof polish', route: 'merit-elo/' },
+  { id: 20, code: 'TRK-20', category: 'Academy Dual-Layer', name: 'Academy ELO (Group + Member)', domain: 'Cohort Telemetry', startSeed: 0, formula: 'Dual-Layer: Group Academy ELO + Member Academy ELO (50% All-Rounder weight)', route: 'academy-elo/' },
+];
+
+export const DYNAMIC_EXPECTATION_MODELS = [
+  {
+    scope: 'Subject Arenas (#01–#04)',
+    domains: 'Algebra, Combinatorics, Geometry, Number Theory',
+    inputs: 'Arena ELO (50%) + Overall All-Rounder Normalized (30%) + Last 6 Form (20%)',
+    formula: 'R_eff = 0.50 * Arena_ELO + 0.30 * (AllRounder / 5) + 0.20 * Last6_Form',
+    rationale: 'Anchors domain strength while preventing sandbagging in a single neglected sub-track.',
+  },
+  {
+    scope: 'Mixed Arena (#05)',
+    domains: 'Cross-Discipline Olympiad Rounds',
+    inputs: 'Overall All-Rounder Normalized (45%) + Championship ELO (35%) + Last 6 Form (20%)',
+    formula: 'R_eff = 0.45 * (AllRounder / 5) + 0.35 * Championship_ELO + 0.20 * Last6_Form',
+    rationale: 'Reflects cross-topic synthesis and tournament pressure performance under Championship seeding.',
+  },
+];
+
+export const SHADOW_BOTS = [
+  { id: 1, handle: '@bot_euclid_anchor', archetype: 'Euclidean Baseline', targetElo: 450, domain: 'Geometry', volatility: 0.04, purpose: 'Lower-band geometry calibration (T01–T03)' },
+  { id: 2, handle: '@bot_gauss_mod', archetype: 'Modular Arithmetic', targetElo: 750, domain: 'Number Theory', volatility: 0.05, purpose: 'Congruence & Fermat Little Theorem sparring' },
+  { id: 3, handle: '@bot_pigeon_sweep', archetype: 'Counting & Bijection', targetElo: 1020, domain: 'Combinatorics', volatility: 0.06, purpose: 'Mid-tier Pigeonhole & recurrence probing' },
+  { id: 4, handle: '@bot_vieta_root', archetype: 'Polynomial Systems', targetElo: 1240, domain: 'Algebra', volatility: 0.05, purpose: 'Symmetric polynomial & Vieta jumping verification' },
+  { id: 5, handle: '@bot_amgm_bound', archetype: 'Inequality Engine', targetElo: 1480, domain: 'Algebra', volatility: 0.06, purpose: '1500 Forge threshold gatekeeper bot' },
+  { id: 6, handle: '@bot_inversion_arc', archetype: 'Projective Geometry', targetElo: 1680, domain: 'Geometry', volatility: 0.07, purpose: 'Radical axis & inversion consistency check' },
+  { id: 7, handle: '@bot_generating_fn', archetype: 'Generating Functions', targetElo: 1920, domain: 'Combinatorics', volatility: 0.06, purpose: 'High-order enumeration & graph coloring stress test' },
+  { id: 8, handle: '@bot_lte_prime', archetype: 'P-Adic Valuation', targetElo: 2150, domain: 'Number Theory', volatility: 0.05, purpose: 'Lifting The Exponent & Diophantine calibration' },
+  { id: 9, handle: '@bot_mixed_seed500', archetype: '500-Seed Qualifier', targetElo: 2380, domain: 'Mixed Arena', volatility: 0.08, purpose: 'Simulates Contest #1–#3 Championship seeding curve' },
+  { id: 10, handle: '@bot_academy_cohort', archetype: 'Academy Dual-Sync', targetElo: 2560, domain: 'Mixed Arena', volatility: 0.05, purpose: 'Validates Group + Member Academy ELO parity' },
+  { id: 11, handle: '@bot_sympy_auditor', archetype: 'Proof Flaw Sentinel', targetElo: 2790, domain: 'Algebra', volatility: 0.03, purpose: 'Post-contest SymPy edge-case stress testing' },
+  { id: 12, handle: '@bot_laureate_apex', archetype: 'Olympiad Laureate', targetElo: 3080, domain: 'Mixed Arena', volatility: 0.04, purpose: 'Top 128 World Cup ceiling calibration anchor' },
+];
+
+export const CONTRIBUTION_MILESTONES = [
+  { tier: 'Milestone 1', label: 'Approved Submission', delta: '+50', requirement: '1 verified original problem passes QPRT-4 & duplication check' },
+  { tier: 'Milestone 2', label: 'Verified Editorial', delta: '+100', requirement: 'SymPy-checked multi-lemma solution published with test cases' },
+  { tier: 'Milestone 3', label: 'Featured Contest Problem', delta: '+250', requirement: 'Selected for official Sunday Arena or BdMO warm-up slate' },
+  { tier: 'Milestone 4', label: 'Grand Olympiad Selection', delta: '+500', requirement: 'Anchored as Championship #1–#6 benchmark with zero errata' },
+];
+
+export const HQ_MERIT_LADDER = [
+  { tier: 1, title: 'Tier 1 · Standard Baseline', range: '100 – 249 HQ', multiplier: '1.00x', criteria: 'Clean LaTeX formatting and complete step-by-step proof.' },
+  { tier: 2, title: 'Tier 2 · Rigorous Proof', range: '250 – 449 HQ', multiplier: '1.15x', criteria: 'Explicit boundary lemmas and zero logical jumps.' },
+  { tier: 3, title: 'Tier 3 · Editorial Grade', range: '450 – 699 HQ', multiplier: '1.30x', criteria: 'Alternative proofs provided + SymPy verification parity.' },
+  { tier: 4, title: 'Tier 4 · Olympiad Benchmark', range: '700 – 949 HQ', multiplier: '1.50x', criteria: 'Zero flaw audit findings across 25+ peer submissions.' },
+  { tier: 5, title: 'Tier 5 · Laureate Standard', range: '950+ HQ', multiplier: '1.75x', criteria: 'Canonical reference standard endorsed by Olympiad Edge.' },
+];
+
+export const CHAMPIONSHIP_CONTESTS = [
+  { num: 1, code: 'CMP-01', name: 'Contest #1 · Opening Qualifier', seedBase: 500, kWeight: 36, floorThreshold: 420, description: 'Initial calibration against 500 Championship seed.' },
+  { num: 2, code: 'CMP-02', name: 'Contest #2 · Algebraic Sprint', seedBase: 500, kWeight: 32, floorThreshold: 460, description: 'First momentum adjustment with Last-6 Form blend.' },
+  { num: 3, code: 'CMP-03', name: 'Contest #3 · Mid-Season Cut', seedBase: 500, kWeight: 28, floorThreshold: 500, description: 'Separates 1500+ Forge contenders from provisional pool.' },
+  { num: 4, code: 'CMP-04', name: 'Contest #4 · Proof Endurance', seedBase: 500, kWeight: 26, floorThreshold: 540, description: 'Weighted SymPy + human rubric verification round.' },
+  { num: 5, code: 'CMP-05', name: 'Contest #5 · World Cup Seeding', seedBase: 500, kWeight: 24, floorThreshold: 580, description: 'Locks Top 128 World Cup bracket seed positions.' },
+  { num: 6, code: 'CMP-06', name: 'Contest #6 · Grand Championship', seedBase: 500, kWeight: 22, floorThreshold: 620, description: 'Season finale contributing 35% weight to Overall All-Rounder.' },
+];
+
+export function computeArenaAverage(generalElo, expertElo) {
+  return Number((0.5 * Number(generalElo) + 0.5 * Number(expertElo)).toFixed(1));
+}
+
+export function computeAllRounderComposite({
+  arenaAverages,
+  championshipElo,
+  memberAcademyElo,
+}) {
+  const arenaSum = arenaAverages.reduce((acc, v) => acc + Number(v), 0);
+  const champContrib = 0.35 * Number(championshipElo);
+  const academyContrib = 0.5 * Number(memberAcademyElo);
+  const total = arenaSum + champContrib + academyContrib;
+  return {
+    arenaSum: Number(arenaSum.toFixed(1)),
+    champContrib: Number(champContrib.toFixed(1)),
+    academyContrib: Number(academyContrib.toFixed(1)),
+    overallAllRounder: Number(total.toFixed(1)),
+    forgeEligible: total >= 1500,
+    worldCupReady: total >= 2250,
+  };
+}
+
+export function computeExpectedScore(effectiveElo, opponentElo) {
+  return 1 / (1 + Math.pow(10, (Number(opponentElo) - Number(effectiveElo)) / 400));
+}
+
+export function computeAntiFarmGuard({ hostElo, problemElo, rawDelta }) {
+  const gap = Number(problemElo) - Number(hostElo);
+  const minAllowedGap = -200;
+  const clamped = gap < minAllowedGap && rawDelta > 0;
+  return {
+    gap,
+    minAllowedGap,
+    clamped,
+    finalDelta: clamped ? 0 : Number(rawDelta.toFixed(2)),
+    status: clamped ? 'Anti-Farm Clamped' : 'Nominal',
+  };
+}

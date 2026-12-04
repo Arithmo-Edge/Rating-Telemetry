@@ -1,0 +1,5 @@
+{
+  "name": "Arithmo-Edge: 20-ELO Rating Telemetry Hub",
+  "description": "Foundational enterprise architecture and real-time 20-ELO rating telemetry console for Arithmo-Edge, powered by Olympiad Edge.",
+  "requestFramePermissions": []
+}
