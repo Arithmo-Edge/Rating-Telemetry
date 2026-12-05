@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     template: '%s | Arithmo-Edge',
   },
   description:
-    'Foundational enterprise architecture and real-time 20-ELO rating telemetry console for Arithmo-Edge, powered by Olympiad Edge. Explore all 20 deterministic ELO tracks, Dynamic System Expectation, 500-Seed Championship calibration, Dual-Layer Academy ELO, and live Composite Simulator.',
+    'Foundational enterprise architecture and real-time 20-ELO rating telemetry console for Arithmo-Edge, powered by Olympiad Edge. Explore all 20 deterministic ELO tracks including 70% Expert / 30% General weighted Arena ELOs (Seed 60), Dynamic System Expectation, 500-Seed Championship calibration, Dual-Layer Academy ELO, and live Composite Simulator.',
   keywords: [
     'Arithmo-Edge',
     '20-ELO',
@@ -42,6 +42,7 @@ export const metadata: Metadata = {
     'Rayaan Tasnim',
     'Jalees Habib',
     'Core 15 Arena ELOs',
+    '70% Expert 30% General Weighted Arena ELO',
     'Overall All-Rounder ELO',
     '500-Seed Championship',
     'Dual-Layer Academy ELO',
@@ -75,7 +76,7 @@ export const metadata: Metadata = {
     siteName: 'Arithmo-Edge Telemetry Hub',
     title: 'Arithmo-Edge: 20-ELO Rating Telemetry Hub | Olympiad Edge',
     description:
-      'Real-time 20-ELO Rating Telemetry Hub, Composite All-Rounder Simulator, Dynamic System Expectation Engine, 500-Seed Calibration, and Anti-Farm Shield powered by Olympiad Edge.',
+      'Real-time 20-ELO Rating Telemetry Hub featuring 70% Expert / 30% General weighted Arena ELOs (Seed 60), Composite All-Rounder Simulator (Seed 300), Dynamic System Expectation Engine, 500-Seed Calibration, and Anti-Farm Shield powered by Olympiad Edge.',
     url: SITE_META.canonicalBase,
   },
   twitter: {
@@ -83,7 +84,7 @@ export const metadata: Metadata = {
     creator: '@rayaantasnim',
     title: 'Arithmo-Edge: 20-ELO Rating Telemetry Hub | Olympiad Edge',
     description:
-      'Explore all 20 ELO tracks, 500-Seed Championship calibration, Dual-Layer Academy ELO, 5-Tier HQ Merit Ladder, and Anti-Farm Shield.',
+      'Explore all 20 ELO tracks including 70% Expert / 30% General weighted Arena ELOs (Seed 60), 500-Seed Championship calibration, Dual-Layer Academy ELO, 5-Tier HQ Merit Ladder, and Anti-Farm Shield.',
   },
 };
 

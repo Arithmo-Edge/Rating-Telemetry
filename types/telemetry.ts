@@ -10,7 +10,7 @@ export type RouteId =
 export type TrackCategory =
   | 'General Arena'
   | 'Expert Arena'
-  | 'Arena Average'
+  | 'Weighted Arena'
   | 'Composite Macro'
   | 'Championship'
   | 'Ecosystem Merit'

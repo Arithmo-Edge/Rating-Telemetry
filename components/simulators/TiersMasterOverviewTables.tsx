@@ -55,7 +55,7 @@ export function TiersMasterOverviewTables() {
         <SectionHeading
           id="master-core-overview"
           title="Master Overview Table 1 · 60 Core Olympiad Arena Titles (Tracks #01–#15 → #11–#15)"
-          lead="All 60 domain-isolated rank titles across 12 canonical rating bands (0–499 through 3000+). Under the Strict No-Mixed policy, every arena rank advances solely from its own General + Expert average."
+          lead="All 60 domain-isolated rank titles across 12 canonical rating bands (0–499 through 3000+). Under the Strict No-Mixed policy, every arena rank advances solely from its own 70% Expert / 30% General weighted Arena ELO."
         />
 
         {/* Prominent Callout Banner Explaining Exact Arena Formula */}
@@ -70,7 +70,7 @@ export function TiersMasterOverviewTables() {
             </span>
           </div>
           <FormulaBox
-            formula="Arena Rank ELO = (General ELO + Expert ELO) / 2"
+            formula="Arena Rank ELO = (0.70 × Expert ELO) + (0.30 × General ELO)"
             copyLabel="Copied to clipboard"
             accent="cyan"
           />
@@ -79,7 +79,7 @@ export function TiersMasterOverviewTables() {
             <strong className="font-mono text-[#0284C7]">200</strong> and every Expert track
             (#06–#10) starts at <strong className="font-mono text-[#4F46E5]">0</strong>, placing
             all five Arena Rank ELO tracks (#11–#15) at{' '}
-            <strong className="font-mono text-[#059669]">(200 + 0) / 2 = 100</strong> inside the{' '}
+            <strong className="font-mono text-[#059669]">(0.70 × 0) + (0.30 × 200) = 60</strong> inside the{' '}
             <strong className="text-[#0F172A]">0–499 Initiate Band</strong>. Crossing{' '}
             <strong className="font-mono text-[#059669]">1600–1799</strong> unlocks{' '}
             <strong className="text-[#059669]">

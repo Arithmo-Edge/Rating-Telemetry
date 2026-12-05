@@ -56,8 +56,36 @@ export default function HomePage() {
         '@id': `${SITE_META.canonicalBase}#dataset`,
         name: 'Arithmo-Edge 20-ELO Rating Telemetry Specification (Tracks #01–#20)',
         description:
-          'Complete deterministic 20-track Olympiad rating specification covering Core 15 Arena ELOs (#01–#15), Track #16 Overall All-Rounder (500 seed), Track #17 500-Seed Championship ELO, Track #18 Contribution ELO, Track #19 HQ ELO 5-Tier Merit Ladder, and Track #20 Dual-Layer Academy ELO.',
+          'Complete deterministic 20-track Olympiad rating specification covering Core 15 Arena ELOs (#01–#15, with Tracks #11–#15 computed via the Olympiad-prioritized weighted 70% Expert / 30% General formula at Seed 60), Track #16 Overall All-Rounder (300 seed), Track #17 500-Seed Championship ELO, Track #18 Contribution ELO, Track #19 HQ ELO 5-Tier Merit Ladder, and Track #20 Dual-Layer Academy ELO.',
         url: SITE_META.canonicalBase,
+      },
+      {
+        '@type': 'WebApplication',
+        '@id': `${SITE_META.canonicalBase}#webapp`,
+        name: 'Arithmo-Edge 20-ELO Telemetry Console',
+        applicationCategory: 'EducationalApplication',
+        operatingSystem: 'Any',
+        url: SITE_META.canonicalBase,
+        featureList: [
+          'Core 15 Domain Arena ELOs (#01–#15) with weighted 70% Expert / 30% General formula: (0.70 × Expert ELO) + (0.30 × General ELO) seeded at 60',
+          'Track #16 Overall All-Rounder Composite (Seed 300): Sum of 5 Weighted Arenas + 0.35 × Championship + 0.50 × Member Academy',
+          'Track #17 500-Seed Championship Calibration & Dynamic System Expectation Engine',
+          'Track #18 Contribution Wallet, Track #19 5-Tier HQ Merit Ladder, Track #20 Dual-Layer Academy ELO & Shadow Bot Anti-Farm Shield',
+        ],
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${SITE_META.canonicalBase}#faq`,
+        mainEntity: [
+          {
+            '@type': 'Question',
+            name: 'How are Core Domain Arena ELOs (Tracks #11–#15) calculated?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Every Core Domain Arena ELO uses the Olympiad-prioritized weighted 70/30 formula: Arena ELO = (0.70 × Expert ELO) + (0.30 × General ELO). With General ELO initialized at 200 and Expert ELO at 0, every Domain Arena starts at (0.70 × 0) + (0.30 × 200) = 60, yielding a Track #16 Overall All-Rounder starting baseline of 300.',
+            },
+          },
+        ],
       },
     ],
   };
@@ -84,9 +112,9 @@ export default function HomePage() {
             </h1>
             <p className="max-w-[70ch] text-sm sm:text-base leading-relaxed text-slate-300">
               Enterprise rating architecture engineered for deterministic Olympiad competition.
-              Tracks 20 synchronized ELO signals across 5 General tracks, 5 Expert tracks, 5 Arena
-              Averages, Overall All-Rounder, 500-Seed Championship, Contribution Wallet, 5-Tier HQ
-              Merit, and Dual-Layer Academy ELO.
+              Tracks 20 synchronized ELO signals across 5 General tracks, 5 Expert tracks, 5
+              Weighted Arena ELOs (70% Expert / 30% General), Overall All-Rounder, 500-Seed
+              Championship, Contribution Wallet, 5-Tier HQ Merit, and Dual-Layer Academy ELO.
             </p>
             <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-slate-300">
               <span className="text-emerald-400">Zero Pay-to-Win Guarantee</span>
@@ -150,7 +178,7 @@ export default function HomePage() {
         <SectionHeading
           id="taxonomy-matrix"
           title="02. Complete 20-Track Taxonomy Matrix"
-          lead="Every competitor carries 20 independently calibrated ratings: Tracks #01–#05 General (seeded at 200), Tracks #06–#10 Expert (seeded at 0), Tracks #11–#15 Arena Averages (seeded at 100), Track #16 Overall All-Rounder, Track #17 Championship (500 seed), Track #18 Contribution Wallet, Track #19 HQ Merit (100 seed), and Track #20 Dual-Layer Academy ELO."
+          lead="Every competitor carries 20 independently calibrated ratings: Tracks #01–#05 General (seeded at 200), Tracks #06–#10 Expert (seeded at 0), Tracks #11–#15 Weighted Arena ELOs (seeded at 60 via 0.70 × Expert + 0.30 × General), Track #16 Overall All-Rounder (300 seed), Track #17 Championship (500 invisible seed), Track #18 Contribution Wallet, Track #19 HQ Merit (100 seed), and Track #20 Dual-Layer Academy ELO."
         />
         <TaxonomyMatrixTable />
       </section>
@@ -168,7 +196,7 @@ export default function HomePage() {
         <SectionHeading
           id="master-simulator"
           title="03. Interactive Master 20-ELO Composite Simulator"
-          lead="Adjust all 5 General ELOs, 5 Expert ELOs, Championship ELO (35% weight), and Member Academy ELO (50% weight) to compute live Arena Averages, Overall All-Rounder ELO, 1500+ Forge eligibility, and Top 128 World Cup readiness."
+          lead="Adjust all 5 General ELOs, 5 Expert ELOs, Championship ELO (35% weight), and Member Academy ELO (50% weight) to compute live 70/30 Weighted Arena ELOs, Overall All-Rounder ELO, 1500+ Forge eligibility, and Top 128 World Cup readiness."
         />
         <MasterCompositeSimulator />
       </section>

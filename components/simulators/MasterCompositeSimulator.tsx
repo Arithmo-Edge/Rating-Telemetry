@@ -8,7 +8,7 @@ import {
   HOME_SIMULATOR_ARENAS,
   HOME_SIMULATOR_PRESETS,
   computeAllRounderComposite,
-  computeArenaAverage,
+  computeWeightedArenaElo,
 } from '@/data/telemetry-registry';
 import { FormulaBox } from '@/components/ui/FormulaBox';
 import { TelemetrySlider } from '@/components/ui/TelemetrySlider';
@@ -174,38 +174,38 @@ export function MasterCompositeSimulator() {
   const [academy, setAcademy] = useState(340);
   const [activePreset, setActivePreset] = useState<string>('baseline');
 
-  const averages = useMemo(
-    () => arenas.map((a) => computeArenaAverage(a.gen, a.exp)),
+  const arenaElos = useMemo(
+    () => arenas.map((a) => computeWeightedArenaElo(a.gen, a.exp)),
     [arenas],
   );
 
   const result = useMemo(
     () =>
       computeAllRounderComposite({
-        arenaAverages: averages,
+        arenaElos,
         championshipElo: champ,
         memberAcademyElo: academy,
       }),
-    [averages, champ, academy],
+    [arenaElos, champ, academy],
   );
 
-  const avgByKey = useMemo(() => {
+  const arenaByKey = useMemo(() => {
     const map: Record<string, number> = {};
     arenas.forEach((a, i) => {
-      map[a.key] = averages[i];
+      map[a.key] = arenaElos[i];
     });
     return map;
-  }, [arenas, averages]);
+  }, [arenas, arenaElos]);
 
   const radarAxes = useMemo(
     () => [
-      { track: '#11', shortLabel: 'NT', value: avgByKey.nt ?? 100 },
-      { track: '#12', shortLabel: 'Alg', value: avgByKey.alg ?? 100 },
-      { track: '#13', shortLabel: 'Geo', value: avgByKey.geo ?? 100 },
-      { track: '#14', shortLabel: 'Comb', value: avgByKey.cmb ?? 100 },
-      { track: '#15', shortLabel: 'Mixed', value: avgByKey.mix ?? 100 },
+      { track: '#11', shortLabel: 'NT', value: arenaByKey.nt ?? 60 },
+      { track: '#12', shortLabel: 'Alg', value: arenaByKey.alg ?? 60 },
+      { track: '#13', shortLabel: 'Geo', value: arenaByKey.geo ?? 60 },
+      { track: '#14', shortLabel: 'Comb', value: arenaByKey.cmb ?? 60 },
+      { track: '#15', shortLabel: 'Mixed', value: arenaByKey.mix ?? 60 },
     ],
-    [avgByKey],
+    [arenaByKey],
   );
 
   const forgePct = Math.min(100, Math.max(0, (result.overallAllRounder / 1500) * 100));
@@ -329,7 +329,7 @@ export function MasterCompositeSimulator() {
             {result.arenaSum.toFixed(1)}
           </div>
           <p className="text-sm leading-relaxed text-[#475569]">
-            Combined sum of Algebra, Combinatorics, Geometry, Number Theory &amp; Mixed averages
+            Combined sum of Algebra, Combinatorics, Geometry, Number Theory &amp; Mixed 70/30 weighted Arena ELOs
           </p>
         </div>
 
@@ -427,7 +427,7 @@ export function MasterCompositeSimulator() {
       {/* 5 Arena Sliders (5th Mixed Arena spans full row on md+ to eliminate orphan card) */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         {arenas.map((arena, idx) => {
-          const avg = averages[idx];
+          const weightedArenaElo = arenaElos[idx];
           const isFifth = idx === arenas.length - 1;
           const displayTitle =
             arena.label === 'Mixed Arena' ? 'Mixed Arena' : `${arena.label} Arena`;
@@ -446,7 +446,7 @@ export function MasterCompositeSimulator() {
                   </h3>
                 </div>
                 <span className="rounded-full border border-sky-200 bg-sky-50 px-2.5 py-0.5 font-mono text-xs font-bold text-[#0284C7] tabular-nums">
-                  Avg: {avg.toFixed(1)}
+                  Arena: {weightedArenaElo.toFixed(1)}
                 </span>
               </div>
 

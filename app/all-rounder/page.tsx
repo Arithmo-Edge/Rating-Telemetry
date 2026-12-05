@@ -22,8 +22,21 @@ export const metadata: Metadata = {
 };
 
 export default function AllRounderPage() {
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: '03. Overall All-Rounder ELO & World Cup (Track #16)',
+    url: `${SITE_META.canonicalBase}all-rounder/`,
+    description:
+      'Track #16 Overall All-Rounder ELO starts at 300 (5 × 60 + 0 + 0) from the 5 Olympiad-weighted Arena ELOs (70% Expert / 30% General), plus 0.35 × Championship ELO and 0.50 × Member Academy ELO.',
+  };
+
   return (
     <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-10 px-4 sm:px-6 py-8 sm:py-12">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       {/* 1. HERO & TELEMETRY OVERVIEW (30% Midnight Navy Anchor) */}
       <section
         id="all-rounder-hero"
@@ -70,7 +83,7 @@ export default function AllRounderPage() {
               badge="UNIFIED GLOBAL STANDING"
               metricLabel="TRACK #16 INITIAL SEED"
               title="Overall All-Rounder Composite"
-              metricValue="500.0"
+              metricValue="300.0"
               caption="Top 128 Year-End World Cup Cut · Portal #10 Gate at 1500+"
             />
           </div>
@@ -86,16 +99,17 @@ export default function AllRounderPage() {
             </div>
             <div
               data-gsap="counter"
-              data-target="500"
-              data-final="500"
+              data-target="300"
+              data-final="300"
               className="font-mono text-3xl font-bold text-cyan-300 tabular-nums"
             >
-              500
+              300
             </div>
             <p className="text-sm leading-relaxed text-slate-300">
               Computed at initialization as{' '}
-              <span className="font-mono text-cyan-300">5 × 100 + 0 + 0 = 500</span> across the 5
-              starting Arena ELOs, initial Championship ELO (0), and Member Academy ELO (0).
+              <span className="font-mono text-cyan-300">5 × 60 + 0 + 0 = 300</span> across the 5
+              starting weighted Arena ELOs (70% Expert / 30% General), initial Championship ELO
+              (0), and Member Academy ELO (0).
             </p>
           </div>
           <div className="flex flex-col gap-2.5 rounded-xl border border-white/12 bg-white/[0.05] p-5 transition-colors hover:border-indigo-400/50">

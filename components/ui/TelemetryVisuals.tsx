@@ -131,7 +131,7 @@ export function TelemetryHeroShowcase() {
           <div className="text-right">
             <div className="font-mono text-[10px] text-slate-400">START SEED</div>
             <div className="font-mono text-2xl font-bold text-cyan-300 tabular-nums">
-              {activeTrack.id === 16 ? '500.0' : activeTrack.startSeed}
+              {activeTrack.id === 16 ? '300.0' : activeTrack.startSeed}
             </div>
           </div>
         </div>

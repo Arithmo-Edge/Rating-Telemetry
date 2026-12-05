@@ -96,8 +96,8 @@ export function Navbar() {
       })),
       {
         kind: 'Formula',
-        title: 'Domain Arena ELO = (General ELO + Expert ELO) / 2',
-        subtitle: 'Tracks #11–#15 · Initial State: (200 + 0) / 2 = 100',
+        title: 'Domain Arena ELO = (0.70 × Expert ELO) + (0.30 × General ELO)',
+        subtitle: 'Tracks #11–#15 · Initial State: (0.70 × 0) + (0.30 × 200) = 60',
         href: '/core-arenas#three-tier-breakdown',
       },
       {
@@ -105,7 +105,7 @@ export function Navbar() {
         title:
           'Overall All-Rounder ELO = Sum(5 Arenas) + (0.35 × Championship) + (0.50 × Member Academy)',
         subtitle:
-          'Track #16 · Starts at 500 · Portal #10 (1500+ & 6 clean matches) & Top 128 World Cup',
+          'Track #16 · Starts at 300 · Portal #10 (1500+ & 6 clean matches) & Top 128 World Cup',
         href: '/all-rounder#all-rounder-calculator',
       },
       {
@@ -150,7 +150,7 @@ export function Navbar() {
       ...CORE_ARENA_RANK_BANDS.map((band) => ({
         kind: `Arena ${band.band}`,
         title: `${band.nt} · ${band.alg} · ${band.geo} · ${band.comb} · ${band.mixed}`,
-        subtitle: `Arena Rank ELO = (General + Expert) / 2 · ${band.significance}`,
+        subtitle: `Arena Rank ELO = (0.70 × Expert) + (0.30 × General) · ${band.significance}`,
         href: '/tiers-and-ranks#core-arenas-ranks',
       })),
       ...ALL_ROUNDER_RANK_TIERS.map((tier) => ({

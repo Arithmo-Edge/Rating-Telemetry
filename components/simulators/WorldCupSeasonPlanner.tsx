@@ -73,7 +73,7 @@ export function WorldCupSeasonPlanner() {
             id="wc-arenas-sum"
             label="Combined 5 Domain Arenas Sum (#11–#15)"
             value={currentArenasSum}
-            min={500}
+            min={300}
             max={3500}
             maxInput={5000}
             step={20}
@@ -166,7 +166,7 @@ export function WorldCupSeasonPlanner() {
               <div className="font-mono text-xl font-bold text-[#0F172A] tabular-nums">
                 +{metrics.perArenaNeeded}
               </div>
-              <span className="text-[11px] text-slate-600">Mean gain per domain (#11–#15)</span>
+              <span className="text-[11px] text-slate-600">Weighted gain per domain (#11–#15)</span>
             </div>
 
             <div className="flex flex-col gap-1 rounded-xl border border-amber-200 bg-amber-50/75 p-4">

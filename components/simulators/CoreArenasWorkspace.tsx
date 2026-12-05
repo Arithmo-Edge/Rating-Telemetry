@@ -6,7 +6,7 @@ import {
   CORE_FIVE_DOMAINS,
   SEGMENT_RATING_CAPS,
   TWENTY_ELO_TRACKS,
-  computeArenaAverage,
+  computeWeightedArenaElo,
   resolveCoreArenaRankBand,
   resolveDivision,
 } from '@/data/telemetry-registry';
@@ -77,7 +77,7 @@ export function CoreArenasWorkspace() {
     [selectedKey],
   );
 
-  const arenaAvg = computeArenaAverage(genElo, expElo);
+  const arenaAvg = computeWeightedArenaElo(genElo, expElo);
   const genSeg = resolveDivision(genElo, SEGMENT_RATING_CAPS);
   const expSeg = resolveDivision(expElo, SEGMENT_RATING_CAPS);
   const arenaSeg = resolveDivision(arenaAvg, SEGMENT_RATING_CAPS);
@@ -135,12 +135,12 @@ export function CoreArenasWorkspace() {
         <TelemetrySectionBanner
           imageKey="core-arenas"
           eyebrow="SECTION 03 · TRACKS #01–#15 SIMULATOR"
-          caption="Interactive 15-Track Matrix & Domain Arena Mean Calculator"
+          caption="Interactive 15-Track Matrix & Weighted 70/30 Arena ELO Calculator"
         />
         <SectionHeading
           id="arena-simulator"
           title="Interactive 15-Track Matrix & Arena ELO Simulator"
-          lead="Select any of the 5 Arenas (#01 to #05), enter or slide hypothetical General ELO (default 200) and Expert ELO (default 0), and compute live Domain Arena ELO using (General + Expert) / 2 alongside independent Segment Rating Caps."
+          lead="Select any of the 5 Arenas (#01 to #05), enter or slide hypothetical General ELO (default 200) and Expert ELO (default 0), and compute live Domain Arena ELO using (0.70 × Expert ELO) + (0.30 × General ELO) alongside independent Segment Rating Caps."
         />
 
         <div className="flex flex-col gap-6">
@@ -172,7 +172,7 @@ export function CoreArenasWorkspace() {
                   {CORE_FIVE_DOMAINS.map((d) => (
                     <option key={d.key} value={d.key}>
                       #{d.num} {d.name} (General {d.generalTrackNum} / Expert {d.expertTrackNum} /
-                      Mean {d.arenaTrackNum})
+                      Arena {d.arenaTrackNum})
                     </option>
                   ))}
                 </select>
@@ -216,7 +216,7 @@ export function CoreArenasWorkspace() {
                 {arenaAvg.toFixed(1)}
               </div>
               <div className="rounded-lg border border-emerald-200 bg-emerald-50/70 px-3.5 py-2.5 font-mono text-sm font-semibold text-emerald-800 tabular-nums">
-                ({genElo} + {expElo}) / 2 = {arenaAvg.toFixed(1)}
+                (0.70 × {expElo}) + (0.30 × {genElo}) = {arenaAvg.toFixed(1)}
               </div>
 
               <div className="flex flex-col gap-2 border-t border-slate-200 pt-3 font-mono text-xs">
@@ -496,7 +496,7 @@ export function CoreArenasWorkspace() {
                 SEGMENT RATING CAPS (GENERAL MODE &amp; EXPERT MODE INDEPENDENTLY)
               </div>
               <span className="font-mono text-[11px] font-semibold text-[#059669] tabular-nums">
-                Arena Mean: {arenaAvg.toFixed(1)} ({arenaSeg.name})
+                Arena ELO: {arenaAvg.toFixed(1)} ({arenaSeg.name})
               </span>
             </div>
             <h3 className="font-display text-lg font-bold text-[#0F172A]">

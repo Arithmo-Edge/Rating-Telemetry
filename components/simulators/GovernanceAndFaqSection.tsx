@@ -58,6 +58,10 @@ const SCENARIOS: Record<
 
 const FAQS = [
   {
+    q: 'How are Core Arena ELOs (Tracks #11–#15) calculated using the 70/30 weighted formula?',
+    a: 'Every Domain Arena ELO (Tracks #11–#15) uses the Olympiad-prioritized weighted formula (0.70 × Expert ELO) + (0.30 × General ELO). With initial General Seed 200 and Expert Seed 0, each Arena ELO initializes at (0.70 × 0) + (0.30 × 200) = 60, and Track #16 Overall All-Rounder ELO starts at 300 (5 × 60 + 0 + 0).',
+  },
+  {
     q: 'Why does Championship ELO display 0 on my public profile when the backend seed is 500?',
     a: 'Track #17 prevents artificial day-one rating spikes by showing 0 visibly on your public profile before your first championship while calibrating match outcomes against an invisible 500 System Expectation Seed over your opening 6 championships (0 → 118 → 245 → 362 → 448 → 510 → 564).',
   },

@@ -42,14 +42,14 @@ export function MacroMeritRanksDeepDive() {
         <SectionHeading
           id="all-rounder-ranks"
           title="Module 06 · Overall All-Rounder ELO (Track #16 · 10 Tiers)"
-          lead="Global unified Olympiad standing aggregating all 5 Core Arena averages plus Championship and Member Academy cross-feeds, governing 1500+ Arithmo Forge authoring and Top 128 Annual World Cup qualification."
+          lead="Global unified Olympiad standing aggregating all 5 Core Weighted Arena ELOs plus Championship and Member Academy cross-feeds, governing 1500+ Arithmo Forge authoring and Top 128 Annual World Cup qualification."
         />
 
         {/* Sub-Section 6A: Formula & Global Aggregation Mechanics */}
         <div className="flex flex-col gap-4 rounded-xl border border-slate-800 bg-[#0B1120] p-5 text-white shadow-md">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">
-              SUB-SECTION 6A · FORMULA &amp; GLOBAL AGGREGATION MECHANICS (SEED 500)
+              SUB-SECTION 6A · FORMULA &amp; GLOBAL AGGREGATION MECHANICS (SEED 300)
             </span>
             <button
               type="button"
@@ -80,9 +80,9 @@ export function MacroMeritRanksDeepDive() {
           </div>
 
           <p className="text-sm leading-relaxed text-slate-300">
-            Initializes at <strong className="font-mono text-emerald-300">500</strong> (
-            <span className="font-mono text-cyan-300">5 × 100 + 0 + 0</span>) across the 5 domain
-            averages (#11–#15). Unifies multi-arena technical breadth with high-stakes national
+            Initializes at <strong className="font-mono text-emerald-300">300</strong> (
+            <span className="font-mono text-cyan-300">5 × 60 + 0 + 0</span>) across the 5 weighted
+            domain Arena ELOs (#11–#15). Unifies multi-arena technical breadth with high-stakes national
             Championship standing (<span className="font-mono text-amber-300">0.35×</span>) and
             institutional Academy performance (
             <span className="font-mono text-violet-300">0.50×</span>). Every Annual World Cup round

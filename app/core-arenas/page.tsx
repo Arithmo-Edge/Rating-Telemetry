@@ -27,8 +27,34 @@ export const metadata: Metadata = {
 };
 
 export default function CoreArenasPage() {
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: '02. Core 15 Arena ELOs (5 Arenas × 3 Tiers)',
+    url: `${SITE_META.canonicalBase}core-arenas/`,
+    description:
+      'Core 15 Domain Arena ELO architecture governed by the Olympiad-prioritized weighted formula Arena ELO = (0.70 × Expert ELO) + (0.30 × General ELO) initialized at Seed 60.',
+    mainEntity: {
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'What is the canonical weighted formula for Tracks #11–#15 Domain Arena ELOs?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Domain Arena ELO is computed as (0.70 × Expert ELO) + (0.30 × General ELO), prioritizing Olympiad deductive proof mastery (70%) alongside calculation speed (30%) for a baseline seed of (0.70 × 0) + (0.30 × 200) = 60.',
+          },
+        },
+      ],
+    },
+  };
+
   return (
     <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-10 px-4 sm:px-6 py-8 sm:py-12">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       {/* 1. HERO & TELEMETRY OVERVIEW (30% Deep Midnight Navy Anchor) */}
       <section
         id="core-hero"
@@ -53,7 +79,7 @@ export default function CoreArenasPage() {
               <span aria-hidden="true">·</span>
               <span className="text-indigo-300">Expert (#06–#10): 0</span>
               <span aria-hidden="true">·</span>
-              <span className="text-emerald-400">Arena Mean (#11–#15): 100</span>
+              <span className="text-emerald-400">Weighted Arena (#11–#15): 60</span>
             </div>
 
             <div className="flex flex-wrap sm:flex-nowrap items-center gap-3 pt-1">
@@ -84,8 +110,8 @@ export default function CoreArenasPage() {
               badge="STRICT NO-MIXED ISOLATION"
               metricLabel="TRACKS #01 TO #15"
               title="5 Canonical Arenas × 3 Tiers"
-              metricValue="200 / 0 / 100"
-              caption="General (#01–#05) · Expert (#06–#10) · Arena Mean (#11–#15)"
+              metricValue="200 / 0 / 60"
+              caption="General (#01–#05) · Expert (#06–#10) · Weighted 70/30 Arena ELO (#11–#15)"
             />
           </div>
         </div>
@@ -111,7 +137,7 @@ export default function CoreArenasPage() {
                     <span aria-hidden="true">·</span>
                     <span>Expert {d.expertTrackNum}</span>
                     <span aria-hidden="true">·</span>
-                    <span>Mean {d.arenaTrackNum}</span>
+                    <span>Arena {d.arenaTrackNum}</span>
                   </div>
                   <div className="flex items-center gap-2">
                     {isFifth && (
@@ -214,21 +240,22 @@ export default function CoreArenasPage() {
 
         <div className="flex flex-col gap-4 rounded-xl border border-emerald-200 bg-emerald-50/40 p-5">
           <div className="font-mono text-xs font-semibold tracking-wider text-[#059669]">
-            LAYER C · TRACKS #11–#15 · DOMAIN ARENA ELO (STARTS AT 100)
+            LAYER C · TRACKS #11–#15 · DOMAIN ARENA ELO (70% EXPERT / 30% GENERAL · STARTS AT 60)
           </div>
           <FormulaBox
-            formula="Arena ELO = (General ELO + Expert ELO) / 2"
+            formula="Arena ELO = (0.70 × Expert ELO) + (0.30 × General ELO)"
             copyLabel="Copied to clipboard"
             accent="emerald"
           >
-            <div className="flex flex-wrap items-center gap-3.5">
-              <span className="text-base font-bold">Arena ELO</span>
-              <span className="text-base">=</span>
-              <span className="inline-flex flex-col items-center text-center leading-tight">
-                <span className="border-b border-emerald-500/50 px-2 pb-1 text-sm">
-                  General ELO + Expert ELO
-                </span>
-                <span className="pt-1 text-sm">2</span>
+            <div className="flex flex-wrap items-center gap-2.5 text-sm sm:text-base font-bold">
+              <span>Arena ELO</span>
+              <span>=</span>
+              <span className="rounded-md border border-indigo-400/40 bg-indigo-500/10 px-2.5 py-1 text-indigo-300">
+                (0.70 × Expert ELO)
+              </span>
+              <span>+</span>
+              <span className="rounded-md border border-cyan-400/40 bg-cyan-500/10 px-2.5 py-1 text-cyan-300">
+                (0.30 × General ELO)
               </span>
             </div>
           </FormulaBox>
@@ -236,8 +263,11 @@ export default function CoreArenasPage() {
             <strong className="text-[#0F172A]">Initial State:</strong> Since{' '}
             <span className="font-mono font-semibold text-[#0284C7]">General ELO = 200</span> and{' '}
             <span className="font-mono font-semibold text-[#4F46E5]">Expert ELO = 0</span> at
-            initialization, every Domain Arena ELO starts at{' '}
-            <span className="font-mono font-semibold text-[#059669]">(200 + 0) / 2 = 100</span>.
+            initialization, every Olympiad-weighted Domain Arena ELO starts at{' '}
+            <span className="font-mono font-semibold text-[#059669]">
+              (0.70 × 0) + (0.30 × 200) = 60
+            </span>
+            .
           </p>
         </div>
       </section>

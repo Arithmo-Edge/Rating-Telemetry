@@ -52,7 +52,7 @@ export const ROUTES: TelemetryRoute[] = [
     href: '/',
     fullTitle: '01. Home — Master 20-ELO Telemetry Hub',
     description:
-      'Official Arithmo-Edge 20-ELO Rating Telemetry Hub powered by Olympiad Edge. Explore all 20 deterministic ELO tracks, Dynamic System Expectation, 500-Seed Championship calibration, Dual-Layer Academy ELO, and live Composite Simulator.',
+      'Official Arithmo-Edge 20-ELO Rating Telemetry Hub powered by Olympiad Edge. Explore all 20 deterministic ELO tracks including 70% Expert / 30% General weighted Core Arena ELOs (Seed 60), Dynamic System Expectation, 500-Seed Championship calibration, Dual-Layer Academy ELO, and live Composite Simulator.',
     accent: 'cyan',
   },
   {
@@ -60,9 +60,9 @@ export const ROUTES: TelemetryRoute[] = [
     label: '02. Core 15 Arena ELOs',
     path: 'core-arenas/',
     href: '/core-arenas',
-    fullTitle: '02. Core 15 Arena ELOs (General, Expert & Averages)',
+    fullTitle: '02. Core 15 Arena ELOs (General, Expert & Weighted 70/30 Arenas)',
     description:
-      'Deterministic domain-isolated rating architecture across 5 core Olympiad disciplines (#01 Number Theory, #02 Algebra, #03 Geometry, #04 Combinatorics & Permutation, #05 Mixed Mathematical Olympiad) with Tracks #01-#15, Dynamic System Expectation, and Segment Auto-Promotion.',
+      'Deterministic domain-isolated rating architecture across 5 core Olympiad disciplines (#01 Number Theory, #02 Algebra, #03 Geometry, #04 Combinatorics & Permutation, #05 Mixed Mathematical Olympiad) with Tracks #01-#15, 70% Expert / 30% General weighted Arena ELOs (Seed 60), Dynamic System Expectation, and Segment Auto-Promotion.',
     accent: 'cyan',
   },
   {
@@ -72,7 +72,7 @@ export const ROUTES: TelemetryRoute[] = [
     href: '/all-rounder',
     fullTitle: '03. All-Rounder Composite & Top 128 World Cup',
     description:
-      'Global unified solver index (Track #16) starting at 500, aggregating all 5 Domain Arenas, 0.35 × Championship ELO, and 0.50 × Member Academy ELO for Portal #10 (Arithmo Forge) and Annual World Cup Top 128 qualification.',
+      'Global unified solver index (Track #16) starting at 300, aggregating all 5 Weighted Domain Arenas (70% Expert / 30% General, Seed 60), 0.35 × Championship ELO, and 0.50 × Member Academy ELO for Portal #10 (Arithmo Forge) and Annual World Cup Top 128 qualification.',
     accent: 'emerald',
   },
   {
@@ -112,7 +112,7 @@ export const ROUTES: TelemetryRoute[] = [
     href: '/tiers-and-ranks',
     fullTitle: '07. ELO Tiers & Mathematical Rank Matrix',
     description:
-      'Complete canonical 20-track rank taxonomy: 60 Core Olympiad Arena titles across 12 bands governed by Arena Rank ELO = (General ELO + Expert ELO) / 2, 10 All-Rounder tiers, 8 Championship tiers, 7 Contribution tiers, 5 HQ Officer tiers, and Dual-Layer Academy Divisions & Member Ranks.',
+      'Complete canonical 20-track rank taxonomy: 60 Core Olympiad Arena titles across 12 bands governed by Arena Rank ELO = (0.70 × Expert ELO) + (0.30 × General ELO) (Seed 60), 10 All-Rounder tiers, 8 Championship tiers, 7 Contribution tiers, 5 HQ Officer tiers, and Dual-Layer Academy Divisions & Member Ranks.',
     accent: 'violet',
   },
 ];
@@ -322,11 +322,11 @@ export const TWENTY_ELO_TRACKS: TelemetryTrack[] = [
   {
     id: 11,
     code: 'TRK-11',
-    category: 'Arena Average',
+    category: 'Weighted Arena',
     name: 'Number Theory Arena ELO',
     domain: '#01 Number Theory',
-    startSeed: 100,
-    formula: 'Arena ELO = (General ELO + Expert ELO) / 2 · Initial: (200 + 0) / 2 = 100',
+    startSeed: 60,
+    formula: 'Arena ELO = (0.70 × Expert ELO) + (0.30 × General ELO) · Initial: (0.70 × 0) + (0.30 × 200) = 60',
     route: 'core-arenas/',
     href: '/core-arenas',
     tierAccent: 'emerald',
@@ -334,11 +334,11 @@ export const TWENTY_ELO_TRACKS: TelemetryTrack[] = [
   {
     id: 12,
     code: 'TRK-12',
-    category: 'Arena Average',
+    category: 'Weighted Arena',
     name: 'Algebra Arena ELO',
     domain: '#02 Algebra',
-    startSeed: 100,
-    formula: 'Arena ELO = (General ELO + Expert ELO) / 2 · Initial: (200 + 0) / 2 = 100',
+    startSeed: 60,
+    formula: 'Arena ELO = (0.70 × Expert ELO) + (0.30 × General ELO) · Initial: (0.70 × 0) + (0.30 × 200) = 60',
     route: 'core-arenas/',
     href: '/core-arenas',
     tierAccent: 'emerald',
@@ -346,11 +346,11 @@ export const TWENTY_ELO_TRACKS: TelemetryTrack[] = [
   {
     id: 13,
     code: 'TRK-13',
-    category: 'Arena Average',
+    category: 'Weighted Arena',
     name: 'Geometry Arena ELO',
     domain: '#03 Geometry',
-    startSeed: 100,
-    formula: 'Arena ELO = (General ELO + Expert ELO) / 2 · Initial: (200 + 0) / 2 = 100',
+    startSeed: 60,
+    formula: 'Arena ELO = (0.70 × Expert ELO) + (0.30 × General ELO) · Initial: (0.70 × 0) + (0.30 × 200) = 60',
     route: 'core-arenas/',
     href: '/core-arenas',
     tierAccent: 'emerald',
@@ -358,11 +358,11 @@ export const TWENTY_ELO_TRACKS: TelemetryTrack[] = [
   {
     id: 14,
     code: 'TRK-14',
-    category: 'Arena Average',
+    category: 'Weighted Arena',
     name: 'Combinatorics & Permutation Arena ELO',
     domain: '#04 Combinatorics & Permutation',
-    startSeed: 100,
-    formula: 'Arena ELO = (General ELO + Expert ELO) / 2 · Initial: (200 + 0) / 2 = 100',
+    startSeed: 60,
+    formula: 'Arena ELO = (0.70 × Expert ELO) + (0.30 × General ELO) · Initial: (0.70 × 0) + (0.30 × 200) = 60',
     route: 'core-arenas/',
     href: '/core-arenas',
     tierAccent: 'emerald',
@@ -370,11 +370,11 @@ export const TWENTY_ELO_TRACKS: TelemetryTrack[] = [
   {
     id: 15,
     code: 'TRK-15',
-    category: 'Arena Average',
+    category: 'Weighted Arena',
     name: 'Mixed Mathematical Olympiad Arena ELO',
     domain: '#05 Mixed Mathematical Olympiad',
-    startSeed: 100,
-    formula: 'Arena ELO = (General ELO + Expert ELO) / 2 · Initial: (200 + 0) / 2 = 100',
+    startSeed: 60,
+    formula: 'Arena ELO = (0.70 × Expert ELO) + (0.30 × General ELO) · Initial: (0.70 × 0) + (0.30 × 200) = 60',
     route: 'core-arenas/',
     href: '/core-arenas',
     tierAccent: 'emerald',
@@ -385,7 +385,7 @@ export const TWENTY_ELO_TRACKS: TelemetryTrack[] = [
     category: 'Composite Macro',
     name: 'Overall All-Rounder ELO',
     domain: 'Global Standing',
-    startSeed: 500,
+    startSeed: 300,
     formula: 'Σ (i=1 to 5) [Arena ELO_i] + (0.35 × Championship ELO) + (0.50 × Member Academy ELO)',
     route: 'all-rounder/',
     href: '/all-rounder',
@@ -451,16 +451,16 @@ export const HOME_SIMULATOR_ARENAS = [
 
 export const HOME_SIMULATOR_PRESETS = [
   { id: 'baseline', label: 'Seed Baseline', gen: 200, exp: 0, champ: 500, academy: 340 },
-  { id: 'forge', label: '1500+ Forge Preset', gen: 360, exp: 140, champ: 620, academy: 460 },
+  { id: 'forge', label: '1500+ Forge Preset', gen: 360, exp: 160, champ: 620, academy: 460 },
   { id: 'worldcup', label: 'Top 128 World Cup', gen: 520, exp: 310, champ: 880, academy: 640 },
 ] as const;
 
 export const ALL_ROUNDER_ARENA_INPUTS = [
-  { id: 'ar-nt', label: '#01 Number Theory Arena ELO', track: 'Track #11', defaultVal: 100 },
-  { id: 'ar-alg', label: '#02 Algebra Arena ELO', track: 'Track #12', defaultVal: 100 },
-  { id: 'ar-geo', label: '#03 Geometry Arena ELO', track: 'Track #13', defaultVal: 100 },
-  { id: 'ar-cmb', label: '#04 Combinatorics Arena ELO', track: 'Track #14', defaultVal: 100 },
-  { id: 'ar-mix', label: '#05 Mixed Olympiad Arena ELO', track: 'Track #15', defaultVal: 100 },
+  { id: 'ar-nt', label: '#01 Number Theory Arena ELO', track: 'Track #11', defaultVal: 60 },
+  { id: 'ar-alg', label: '#02 Algebra Arena ELO', track: 'Track #12', defaultVal: 60 },
+  { id: 'ar-geo', label: '#03 Geometry Arena ELO', track: 'Track #13', defaultVal: 60 },
+  { id: 'ar-cmb', label: '#04 Combinatorics Arena ELO', track: 'Track #14', defaultVal: 60 },
+  { id: 'ar-mix', label: '#05 Mixed Olympiad Arena ELO', track: 'Track #15', defaultVal: 60 },
 ] as const;
 
 export const DYNAMIC_EXPECTATION_MODELS: DynamicExpectationModel[] = [
@@ -583,22 +583,22 @@ export const ACADEMY_PRESETS = [
   { id: 'sovereign', label: 'Sovereign Citadel Preset', top50: 1940, clash: 1650, m1: 2320, m2: 2110, m3: 1980, member: 1240 },
 ] as const;
 
-export function computeArenaAverage(generalElo: number, expertElo: number): number {
-  return Number((0.5 * Number(generalElo) + 0.5 * Number(expertElo)).toFixed(1));
+export function computeWeightedArenaElo(generalElo: number, expertElo: number): number {
+  return Number((0.7 * Number(expertElo) + 0.3 * Number(generalElo)).toFixed(1));
 }
 
 export function computeAllRounderComposite({
-  arenaAverages,
+  arenaElos,
   championshipElo,
   memberAcademyElo,
   cleanMatches = 6,
 }: {
-  arenaAverages: number[];
+  arenaElos: number[];
   championshipElo: number;
   memberAcademyElo: number;
   cleanMatches?: number;
 }): AllRounderCompositeResult {
-  const arenaSum = arenaAverages.reduce((acc, v) => acc + Number(v), 0);
+  const arenaSum = arenaElos.reduce((acc, v) => acc + Number(v), 0);
   const champContrib = 0.35 * Number(championshipElo);
   const academyContrib = 0.5 * Number(memberAcademyElo);
   const total = arenaSum + champContrib + academyContrib;
@@ -684,7 +684,7 @@ export const CORE_ARENA_RANK_BANDS: CoreArenaRankBand[] = [
     geo: 'Euclidean Initiate',
     comb: 'Counting Initiate',
     mixed: 'Olympiad Initiate',
-    significance: 'Entry calibration cohort around initial Arena Mean seed 100 ((200 + 0) / 2).',
+    significance: 'Entry calibration cohort around initial Arena ELO seed 60 ((0.70 × 0) + (0.30 × 200)).',
     tone: 'slate',
   },
   {
@@ -830,10 +830,10 @@ export const CORE_ARENA_DEEP_PROFILES: CoreArenaDeepProfile[] = [
     name: 'Arena 01 — Number Theory',
     generalTrack: 'Track #01 (Seed 200)',
     expertTrack: 'Track #06 (Seed 0)',
-    arenaTrack: 'Track #11 (Seed 100)',
-    formulaText: 'NT Rank ELO (Track #11) = (General ELO [Track #01] + Expert ELO [Track #06]) / 2',
+    arenaTrack: 'Track #11 (Seed 60)',
+    formulaText: 'NT Rank ELO (Track #11) = (0.70 × Expert ELO [Track #06]) + (0.30 × General ELO [Track #01])',
     mechanicsSummary:
-      'Strict No-Mixed domain isolation covering Primes, Modular Arithmetic, p-adic Valuations, and Diophantine Equations. High-speed Weekly General calculation (T+30m–3h settlement) averages 50/50 with Weekly Expert deductive proof rigor (0–7 rubric, 2–5 decay, T+12h settlement) to yield Track #11, starting at (200 + 0) / 2 = 100.',
+      'Strict No-Mixed domain isolation covering Primes, Modular Arithmetic, p-adic Valuations, and Diophantine Equations. Weekly Expert deductive proof rigor (0–7 rubric, 2–5 decay, T+12h settlement) carries 70% weight alongside 30% Weekly General computational speed (T+30m–3h settlement) to yield Track #11, starting at (0.70 × 0) + (0.30 × 200) = 60.',
     expectationNote:
       'Single-Domain Expectation = f(NT Arena ELO #11, Overall All-Rounder ELO #16, Last 6 Contests Form).',
     tiers: [
@@ -842,8 +842,8 @@ export const CORE_ARENA_DEEP_PROFILES: CoreArenaDeepProfile[] = [
         min: 0,
         max: 499,
         title: 'Foundry Initiate',
-        meaning: 'Initializes at 100 Arena ELO; establishes divisibility tests, GCD/LCM fluency, and basic modular residues.',
-        milestone: 'Initializes at (200 + 0) / 2 = 100 · Spark BOT 380 sparring active',
+        meaning: 'Initializes at 60 Arena ELO; establishes divisibility tests, GCD/LCM fluency, and basic modular residues.',
+        milestone: 'Initializes at (0.70 × 0) + (0.30 × 200) = 60 · Spark BOT 380 sparring active',
         tone: 'slate',
       },
       {
@@ -852,7 +852,7 @@ export const CORE_ARENA_DEEP_PROFILES: CoreArenaDeepProfile[] = [
         max: 899,
         title: 'Composite Apprentice',
         meaning: 'Applies fundamental prime factorization, Euclidean algorithm reductions, and parity arguments cleanly.',
-        milestone: 'Consistent Weekly General participation pushes past 500 mean',
+        milestone: 'Consistent Weekly General & Expert participation pushes past 500 Arena ELO',
         tone: 'slate',
       },
       {
@@ -955,10 +955,10 @@ export const CORE_ARENA_DEEP_PROFILES: CoreArenaDeepProfile[] = [
     name: 'Arena 02 — Algebra',
     generalTrack: 'Track #02 (Seed 200)',
     expertTrack: 'Track #07 (Seed 0)',
-    arenaTrack: 'Track #12 (Seed 100)',
-    formulaText: 'Algebra Rank ELO (Track #12) = (General ELO [Track #02] + Expert ELO [Track #07]) / 2',
+    arenaTrack: 'Track #12 (Seed 60)',
+    formulaText: 'Algebra Rank ELO (Track #12) = (0.70 × Expert ELO [Track #07]) + (0.30 × General ELO [Track #02])',
     mechanicsSummary:
-      'Strict single-domain isolation across Inequalities, Polynomials, and Functional Equations. Blends timed algebraic manipulation in General Track #02 (T+30m–3h settlement) with strict proof & counterexample defense in Expert Track #07 (T+12h settlement), initialized at (200 + 0) / 2 = 100.',
+      'Strict single-domain isolation across Inequalities, Polynomials, and Functional Equations. Weights strict proof & counterexample defense in Expert Track #07 (70%, T+12h settlement) with timed algebraic manipulation in General Track #02 (30%, T+30m–3h settlement), initialized at (0.70 × 0) + (0.30 × 200) = 60.',
     expectationNote:
       'Single-Domain Expectation = f(Algebra Arena ELO #12, Overall All-Rounder ELO #16, Last 6 Contests Form).',
     tiers: [
@@ -968,7 +968,7 @@ export const CORE_ARENA_DEEP_PROFILES: CoreArenaDeepProfile[] = [
         max: 499,
         title: 'Variable Initiate',
         meaning: 'Builds clean symbolic manipulation, factoring identities, and foundational quadratic manipulations.',
-        milestone: 'Initializes at (200 + 0) / 2 = 100',
+        milestone: 'Initializes at (0.70 × 0) + (0.30 × 200) = 60',
         tone: 'slate',
       },
       {
@@ -1080,10 +1080,10 @@ export const CORE_ARENA_DEEP_PROFILES: CoreArenaDeepProfile[] = [
     name: 'Arena 03 — Geometry',
     generalTrack: 'Track #03 (Seed 200)',
     expertTrack: 'Track #08 (Seed 0)',
-    arenaTrack: 'Track #13 (Seed 100)',
-    formulaText: 'Geometry Rank ELO (Track #13) = (General ELO [Track #03] + Expert ELO [Track #08]) / 2',
+    arenaTrack: 'Track #13 (Seed 60)',
+    formulaText: 'Geometry Rank ELO (Track #13) = (0.70 × Expert ELO [Track #08]) + (0.30 × General ELO [Track #03])',
     mechanicsSummary:
-      'Strict domain isolation dedicated to Synthetic, Projective, and Inversive Euclidean Geometry. Averages numerical/configuration calculation speed in Track #03 (T+30m–3h) with full configuration-independent Euclidean proofs in Track #08 (T+12h), initialized at (200 + 0) / 2 = 100.',
+      'Strict domain isolation dedicated to Synthetic, Projective, and Inversive Euclidean Geometry. Weights configuration-independent Euclidean proofs in Track #08 (70%, T+12h) alongside numerical/configuration calculation speed in Track #03 (30%, T+30m–3h), initialized at (0.70 × 0) + (0.30 × 200) = 60.',
     expectationNote:
       'Single-Domain Expectation = f(Geometry Arena ELO #13, Overall All-Rounder ELO #16, Last 6 Contests Form).',
     tiers: [
@@ -1093,7 +1093,7 @@ export const CORE_ARENA_DEEP_PROFILES: CoreArenaDeepProfile[] = [
         max: 499,
         title: 'Euclidean Initiate',
         meaning: 'Applies congruence, similarity ratios, and classical area/Pythagorean relationships accurately.',
-        milestone: 'Initializes at (200 + 0) / 2 = 100',
+        milestone: 'Initializes at (0.70 × 0) + (0.30 × 200) = 60',
         tone: 'slate',
       },
       {
@@ -1205,10 +1205,10 @@ export const CORE_ARENA_DEEP_PROFILES: CoreArenaDeepProfile[] = [
     name: 'Arena 04 — Combinatorics & Permutation',
     generalTrack: 'Track #04 (Seed 200)',
     expertTrack: 'Track #09 (Seed 0)',
-    arenaTrack: 'Track #14 (Seed 100)',
-    formulaText: 'Combinatorics Rank ELO (Track #14) = (General ELO [Track #04] + Expert ELO [Track #09]) / 2',
+    arenaTrack: 'Track #14 (Seed 60)',
+    formulaText: 'Combinatorics Rank ELO (Track #14) = (0.70 × Expert ELO [Track #09]) + (0.30 × General ELO [Track #04])',
     mechanicsSummary:
-      'Isolated discipline spanning Graph Theory, Invariants, Monovariants, and Game Theory. Combines fast exact enumeration in Track #04 (T+30m–3h) with airtight constructive/existence proofs in Track #09 (T+12h), initialized at (200 + 0) / 2 = 100.',
+      'Isolated discipline spanning Graph Theory, Invariants, Monovariants, and Game Theory. Weights airtight constructive/existence proofs in Track #09 (70%, T+12h) alongside fast exact enumeration in Track #04 (30%, T+30m–3h), initialized at (0.70 × 0) + (0.30 × 200) = 60.',
     expectationNote:
       'Single-Domain Expectation = f(Combinatorics Arena ELO #14, Overall All-Rounder ELO #16, Last 6 Contests Form).',
     tiers: [
@@ -1218,7 +1218,7 @@ export const CORE_ARENA_DEEP_PROFILES: CoreArenaDeepProfile[] = [
         max: 499,
         title: 'Counting Initiate',
         meaning: 'Executes fundamental permutations, combinations, and basic inclusion-exclusion counts cleanly.',
-        milestone: 'Initializes at (200 + 0) / 2 = 100',
+        milestone: 'Initializes at (0.70 × 0) + (0.30 × 200) = 60',
         tone: 'slate',
       },
       {
@@ -1330,10 +1330,10 @@ export const CORE_ARENA_DEEP_PROFILES: CoreArenaDeepProfile[] = [
     name: 'Arena 05 — Mixed Mathematical Olympiad',
     generalTrack: 'Track #05 (Seed 200)',
     expertTrack: 'Track #10 (Seed 0)',
-    arenaTrack: 'Track #15 (Seed 100)',
-    formulaText: 'Mixed Olympiad Rank ELO (Track #15) = (General ELO [Track #05] + Expert ELO [Track #10]) / 2',
+    arenaTrack: 'Track #15 (Seed 60)',
+    formulaText: 'Mixed Olympiad Rank ELO (Track #15) = (0.70 × Expert ELO [Track #10]) + (0.30 × General ELO [Track #05])',
     mechanicsSummary:
-      'Dedicated Full IMO & Putnam championship simulation environment blending cross-disciplinary switching across all 4 specialized fields. Averages Track #05 General speed (T+30m–3h) with Track #10 Expert proof stamina (T+12h), initialized at (200 + 0) / 2 = 100.',
+      'Dedicated Full IMO & Putnam championship simulation environment blending cross-disciplinary switching across all 4 specialized fields. Weights Track #10 Expert proof stamina (70%, T+12h) alongside Track #05 General speed (30%, T+30m–3h), initialized at (0.70 × 0) + (0.30 × 200) = 60.',
     expectationNote:
       'Mixed Arena Expectation = f(Overall All-Rounder ELO #16, Championship ELO #17, Last 6 Contests Form).',
     tiers: [
@@ -1343,7 +1343,7 @@ export const CORE_ARENA_DEEP_PROFILES: CoreArenaDeepProfile[] = [
         max: 499,
         title: 'Olympiad Initiate',
         meaning: 'Enters mixed-topic timed contests balancing arithmetic, algebra, geometry, and counting.',
-        milestone: 'Initializes at (200 + 0) / 2 = 100',
+        milestone: 'Initializes at (0.70 × 0) + (0.30 × 200) = 60',
         tone: 'slate',
       },
       {
@@ -1454,7 +1454,7 @@ export const ALL_ROUNDER_RANK_TIERS: MacroRankTier[] = [
   {
     band: '0–599',
     title: 'Null-Set Neophyte',
-    significance: 'Foundational entry state encompassing the Track #16 start seed of 500 (5 × 100 + 0 + 0).',
+    significance: 'Foundational entry state encompassing the Track #16 start seed of 300 (5 × 60 + 0 + 0).',
   },
   {
     band: '600–899',
@@ -1496,7 +1496,7 @@ export const ALL_ROUNDER_RANK_TIERS: MacroRankTier[] = [
   {
     band: '2700–2999',
     title: 'Langlands Unifier',
-    significance: 'Grand unification across all Olympiad tracks combining five arena means and flagship multipliers.',
+    significance: 'Grand unification across all Olympiad tracks combining five weighted Arena ELOs and flagship multipliers.',
   },
   {
     band: '3000+',
@@ -1642,7 +1642,7 @@ export const MACRO_MERIT_OVERVIEW_ROWS: MacroOverviewSummaryRow[] = [
     trackTitle: 'Overall All-Rounder ELO',
     tierCountLabel: '10 Tiers',
     rangeLabel: '0–599 → 3000+',
-    formulaAndSeed: 'Seed 500 · Σ(5 Arenas) + 0.35 × Championship + 0.50 × Member Academy',
+    formulaAndSeed: 'Seed 300 · Σ(5 Weighted Arenas) + 0.35 × Championship + 0.50 × Member Academy',
     keyHighlights: 'Null-Set Neophyte to Absolute Continuum · Forge Conjecturist (1500+ Forge Gate) & Top 128 World Cup',
     anchorId: 'all-rounder-ranks',
     accent: 'emerald',

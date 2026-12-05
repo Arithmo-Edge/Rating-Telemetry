@@ -5,7 +5,7 @@ import { Award, CheckCircle2, Eye, Flame, Sparkles } from 'lucide-react';
 import {
   CORE_FIVE_DOMAINS,
   SEGMENT_RATING_CAPS,
-  computeArenaAverage,
+  computeWeightedArenaElo,
   resolveDivision,
 } from '@/data/telemetry-registry';
 import { SafeTelemetryImage, type TelemetryImageKey } from '@/components/ui/TelemetryVisuals';
@@ -109,7 +109,7 @@ export function ArenaDomainDeepDive() {
       const mod = streakPreset === 'hot' ? d : idx === 2 ? -12 : Math.round(d * 0.75);
       curGen += mod;
       curExp += streakPreset === 'hot' ? mod + 4 : idx === 2 ? -8 : mod;
-      const arena = computeArenaAverage(curGen, curExp);
+      const arena = computeWeightedArenaElo(curGen, curExp);
       return {
         match: `Match #${idx + 1}`,
         delta: mod,
@@ -159,7 +159,7 @@ export function ArenaDomainDeepDive() {
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="font-mono text-xs font-semibold tracking-wider text-cyan-300">
               ARENA #{activeDomain.num} · GENERAL {activeDomain.generalTrackNum} · EXPERT{' '}
-              {activeDomain.expertTrackNum} · ARENA MEAN {activeDomain.arenaTrackNum}
+              {activeDomain.expertTrackNum} · ARENA ELO {activeDomain.arenaTrackNum}
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1 font-mono text-[11px] text-white backdrop-blur-sm">
               <Sparkles className="h-3 w-3 text-cyan-300" aria-hidden="true" />
@@ -280,7 +280,7 @@ export function ArenaDomainDeepDive() {
                   {step.delta} ELO
                 </span>
                 <span className="text-[#475569]">
-                  Mean: <strong className="text-[#0284C7]">{step.arenaElo.toFixed(1)}</strong>
+                  Arena: <strong className="text-[#0284C7]">{step.arenaElo.toFixed(1)}</strong>
                 </span>
                 <span className="rounded border border-slate-200 bg-white px-2 py-0.5 text-[10px] font-semibold text-[#4F46E5]">
                   {step.segment.name}
@@ -292,7 +292,7 @@ export function ArenaDomainDeepDive() {
           <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-2.5 font-mono text-xs">
             <span className="flex items-center gap-1.5 text-[#059669] font-semibold">
               <Award className="h-4 w-4" aria-hidden="true" />
-              <span>Projected Arena Mean ({activeDomain.arenaTrackNum}): {finalStep.arenaElo.toFixed(1)}</span>
+              <span>Projected Arena ELO ({activeDomain.arenaTrackNum}): {finalStep.arenaElo.toFixed(1)}</span>
             </span>
             <span className="text-slate-500">Gen {finalStep.genElo} · Exp {finalStep.expElo}</span>
           </div>

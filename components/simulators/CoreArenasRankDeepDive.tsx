@@ -5,7 +5,7 @@ import { Award, Check, Copy, Crown, RotateCcw, ShieldCheck } from 'lucide-react'
 import {
   CORE_ARENA_DEEP_PROFILES,
   SEGMENT_RATING_CAPS,
-  computeArenaAverage,
+  computeWeightedArenaElo,
   resolveCoreArenaRankBand,
   resolveDivision,
 } from '@/data/telemetry-registry';
@@ -73,7 +73,7 @@ export function CoreArenasRankDeepDive() {
   const [expElo, setExpElo] = useState<number>(0);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
-  const arenaAverage = computeArenaAverage(genElo, expElo);
+  const arenaAverage = computeWeightedArenaElo(genElo, expElo);
   const matchedBand = useMemo(() => resolveCoreArenaRankBand(arenaAverage), [arenaAverage]);
   const genSeg = resolveDivision(genElo, SEGMENT_RATING_CAPS);
   const expSeg = resolveDivision(expElo, SEGMENT_RATING_CAPS);
@@ -112,7 +112,7 @@ export function CoreArenasRankDeepDive() {
       <SectionHeading
         id="core-arenas-ranks"
         title="Modules 01–05 · Core 5 Olympiad Arenas (10 Deep-Dive Sub-Sections)"
-        lead="Filter individual domains or preview your exact canonical title dynamically using Arena Rank ELO = (General ELO + Expert ELO) / 2. Every arena enforces strict Strict No-Mixed isolation across all 12 rating tiers."
+        lead="Filter individual domains or preview your exact canonical title dynamically using Arena Rank ELO = (0.70 × Expert ELO) + (0.30 × General ELO). Every arena enforces Strict No-Mixed isolation across all 12 rating tiers."
       />
 
       {/* Interactive Arena Quick-Filter Bar */}
@@ -157,7 +157,7 @@ export function CoreArenasRankDeepDive() {
                 LIVE &quot;TEST YOUR ARENA TITLE&quot; MINI-CALCULATOR
               </div>
               <h3 className="font-display text-lg font-bold text-[#0F172A]">
-                Compute (General + Expert) / 2 &amp; Preview Canonical Rank
+                Compute (0.70 × Expert) + (0.30 × General) &amp; Preview Canonical Rank
               </h3>
             </div>
             <button
@@ -228,7 +228,7 @@ export function CoreArenasRankDeepDive() {
               EARNED ARENA TITLE · BAND {matchedBand.band}
             </span>
             <span className="inline-flex items-center gap-1 rounded-full border border-cyan-400/40 bg-cyan-500/15 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-cyan-300 tabular-nums">
-              Mean: {arenaAverage.toFixed(1)} ELO
+              Arena: {arenaAverage.toFixed(1)} ELO
             </span>
           </div>
 
@@ -242,7 +242,7 @@ export function CoreArenasRankDeepDive() {
 
           <div className="flex flex-col gap-2 border-t border-white/10 pt-3 font-mono text-xs">
             <div className="text-cyan-300 tabular-nums">
-              ({genElo} + {expElo}) / 2 = {arenaAverage.toFixed(1)} ELO
+              (0.70 × {expElo}) + (0.30 × {genElo}) = {arenaAverage.toFixed(1)} ELO
             </div>
             <div
               className={`inline-flex w-fit items-center gap-1.5 rounded-md border px-2.5 py-1 text-[11px] font-semibold ${
@@ -285,7 +285,7 @@ export function CoreArenasRankDeepDive() {
                   </h3>
                 </div>
                 <span className="rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 font-mono text-xs font-semibold text-[#4F46E5]">
-                  12 Canonical Ranks · Initial Mean 100
+                  12 Canonical Ranks · Initial Seed 60
                 </span>
               </div>
 

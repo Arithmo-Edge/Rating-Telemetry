@@ -25,7 +25,7 @@ const TIMELINE_MODES: TimelineMode[] = [
       { time: 'T + 0m', title: 'Contest / Duel Closes', detail: 'Automated score verification locks numerical responses across 2–10 players or Shadow Bots.' },
       { time: 'T + 30m', title: 'Initial Telemetry Batch', detail: 'Provisional General ELO deltas begin streaming as automated answer-key checksums settle.' },
       { time: 'T + 0m → 3h', title: 'Answer-Key Appeal Window', detail: '3-hour live window handles boundary notation or answer-key edge appeals before final lock.' },
-      { time: 'T + 3h', title: 'Mean & Segment Update', detail: 'Track #11–#15 Arena Mean recomputes (General + Expert)/2 and checks segment caps (1200/1800/2400).' },
+      { time: 'T + 3h', title: 'Arena ELO & Segment Update', detail: 'Track #11–#15 Arena ELO recomputes (0.70 × Expert) + (0.30 × General) and checks segment caps (1200/1800/2400).' },
     ],
   },
   {
@@ -39,7 +39,7 @@ const TIMELINE_MODES: TimelineMode[] = [
       { time: 'T + 0h', title: 'Proof Writing Lock', detail: 'Deductive Olympiad proofs finalize with 0–7 rubric weight and 2–5 attempt submission decay.' },
       { time: 'T + 0h → 6h', title: 'Room-Based "Find the Flaw"', detail: '6-hour peer hacking window awards hacking bonuses/penalties for rigorous flaw detection.' },
       { time: 'T + 6h → 12h', title: 'Server & HQ Arbitration', detail: '6-hour server audit and Chief Arbiter / Prime Sovereign appeal resolution finalizes scores.' },
-      { time: 'T + 12h', title: 'Expert Track Settled', detail: 'Final Expert ELO locks in, immediately propagating into Arena Averages (#11–#15) and Track #16.' },
+      { time: 'T + 12h', title: 'Expert Track Settled', detail: 'Final Expert ELO locks in, immediately propagating into Weighted Arena ELOs (#11–#15) and Track #16.' },
     ],
   },
   {

@@ -40,7 +40,7 @@ export function AllRounderCalculator() {
   const res = useMemo(
     () =>
       computeAllRounderComposite({
-        arenaAverages: arenaValues,
+        arenaElos: arenaValues,
         championshipElo: champ,
         memberAcademyElo: academy,
         cleanMatches,
@@ -103,7 +103,7 @@ export function AllRounderCalculator() {
           onClick={handleReset}
           className="min-h-[38px] max-[480px]:w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-sky-400 hover:bg-sky-50 hover:text-sky-800 cursor-pointer whitespace-nowrap"
         >
-          Reset Initial State (500)
+          Reset Initial State (300)
         </button>
       </div>
 

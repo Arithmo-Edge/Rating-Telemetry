@@ -33,7 +33,7 @@ Strict **No-Mixed policy** isolates all 5 canonical Olympiad disciplines so cros
 | :--- | :--- | :---: | :--- |
 | **Layer A: General ELO** | `#01 – #05` | `200` | Weekly General Mode, Ranked Arena Duels (`1–120 mins`, `2–10 players`), mutual URL Direct Rival Challenges, Shadow Bot Gauntlet (`Bot ELO >= Solver Arena ELO`). Gradual settlement **`T+30m` to `T+3h`** (3-hour Answer-Key appeal window). |
 | **Layer B: Expert ELO** | `#06 – #10` | `0` | Weekly Expert Mode (`0–7` rubric grading, `2–5` submission decay, peer **"Find the Flaw"** hacking). Final settlement **`T+12h`** (`6h` room-based hacking + `6h` server & appeal arbitration). |
-| **Layer C: Arena ELO** | `#11 – #15` | `100` | **`Arena ELO = (General ELO + Expert ELO) / 2`** — Initialized as `(200 + 0) / 2 = 100`. |
+| **Layer C: Arena ELO** | `#11 – #15` | `60` | **`Arena ELO = (0.70 × Expert ELO) + (0.30 × General ELO)`** — Initialized as `(0.70 × 0) + (0.30 × 200) = 60`. |
 
 #### Segment Rating Caps (Applied Independently to General Mode & Expert Mode)
 Exceeding a segment ceiling automatically promotes a solver to the next higher segment starting from the next contest:
@@ -50,7 +50,7 @@ Exceeding a segment ceiling automatically promotes a solver to the next higher s
 ---
 
 ### 2. Track `#16` · Overall All-Rounder ELO & Annual World Cup
-- **Starting Value:** `500` (`5 × 100 + 0 + 0 = 500`)
+- **Starting Value:** `300` (`5 × 60 + 0 + 0 = 300`)
 - **Master Formula:**
   ```text
   Overall All-Rounder ELO = Σ (i=1 to 5) [Arena ELO_i] + (0.35 × Championship ELO) + (0.50 × Member Academy ELO)

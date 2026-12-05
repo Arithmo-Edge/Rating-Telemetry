@@ -11,7 +11,9 @@ const nextConfig: NextConfig = {
         basePath,
         trailingSlash: true,
       }
-    : {}),
+    : {
+        output: 'standalone',
+      }),
   env: {
     NEXT_PUBLIC_BASE_PATH: basePath,
   },

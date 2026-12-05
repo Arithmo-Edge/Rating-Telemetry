@@ -28,8 +28,21 @@ const QUICK_JUMP_PILLS = [
 ];
 
 export default function TiersAndRanksPage() {
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: '07. ELO Tiers & Mathematical Rank Matrix',
+    url: `${SITE_META.canonicalBase}tiers-and-ranks/`,
+    description:
+      'Complete canonical 20-track rank taxonomy: 60 Core Olympiad Arena titles governed by Arena Rank ELO = (0.70 × Expert ELO) + (0.30 × General ELO) (Seed 60), plus Tracks #16–#20.',
+  };
+
   return (
     <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-10 px-4 sm:px-6 py-8 sm:py-12">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       {/* 1. HERO & QUICK-JUMP ARCHITECTURE (30% Midnight Navy Anchor) */}
       <section
         id="tiers-hero"
@@ -47,7 +60,7 @@ export default function TiersAndRanksPage() {
               Encyclopedic canonical rank directory governing every rating band across Arithmo-Edge.
               All 60 Olympiad Arena titles derive strictly from{' '}
               <strong className="font-mono text-cyan-300">
-                Arena Rank ELO = (General ELO + Expert ELO) / 2
+                Arena Rank ELO = (0.70 × Expert ELO) + (0.30 × General ELO)
               </strong>{' '}
               (Tracks #11–#15 from #01–#10), unified alongside Track #16 All-Rounder (10 tiers),
               Track #17 Championship (8 tiers), Track #18 Contribution (7 tiers), Track #19 HQ
@@ -105,7 +118,7 @@ export default function TiersAndRanksPage() {
               metricLabel="60 ARENA + 35 MACRO/MERIT RANKS"
               title="Complete Mathematical Rank Lattice"
               metricValue="95+ Titles"
-              caption="(General + Expert) / 2 · 12 Bands × 5 Arenas · Tracks #16–#20"
+              caption="(0.70 × Expert) + (0.30 × General) · 12 Bands × 5 Arenas · Tracks #16–#20"
             />
           </div>
         </div>

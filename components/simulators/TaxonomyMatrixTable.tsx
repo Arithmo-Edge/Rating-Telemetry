@@ -7,13 +7,13 @@ import { TWENTY_ELO_TRACKS } from '@/data/telemetry-registry';
 import type { TrackCategory } from '@/types/telemetry';
 import { useToast } from '@/components/ui/ToastProvider';
 
-type FilterTab = 'All' | 'General Arena' | 'Expert Arena' | 'Arena Average' | 'Macro';
+type FilterTab = 'All' | 'General Arena' | 'Expert Arena' | 'Weighted Arena' | 'Macro';
 
 const FILTER_TABS: Array<{ id: FilterTab; label: string }> = [
   { id: 'All', label: 'All 20 Tracks' },
   { id: 'General Arena', label: 'General (#01–#05)' },
   { id: 'Expert Arena', label: 'Expert (#06–#10)' },
-  { id: 'Arena Average', label: 'Averages (#11–#15)' },
+  { id: 'Weighted Arena', label: 'Weighted Arenas (#11–#15)' },
   { id: 'Macro', label: 'Macro & Merit (#16–#20)' },
 ];
 
@@ -23,7 +23,7 @@ export function getCategoryBadgeClass(category: TrackCategory): string {
       return 'border-sky-200 bg-sky-50 text-sky-700';
     case 'Expert Arena':
       return 'border-indigo-200 bg-indigo-50 text-indigo-700';
-    case 'Arena Average':
+    case 'Weighted Arena':
       return 'border-emerald-200 bg-emerald-50 text-emerald-700';
     default:
       return 'border-amber-200 bg-amber-50 text-amber-800';
