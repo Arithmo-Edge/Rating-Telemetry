@@ -4,8 +4,10 @@ import type { Metadata } from 'next';
 import { ArrowRight, ExternalLink, Play } from 'lucide-react';
 import {
   DYNAMIC_EXPECTATION_MODELS,
+  ECOSYSTEM_PORTAL_STATUSES,
   ROUTES,
   SITE_META,
+  STAGED_ROLLOUT_PHASES,
 } from '@/data/telemetry-registry';
 import { TaxonomyMatrixTable } from '@/components/simulators/TaxonomyMatrixTable';
 import { MasterCompositeSimulator } from '@/components/simulators/MasterCompositeSimulator';
@@ -56,7 +58,7 @@ export default function HomePage() {
         '@id': `${SITE_META.canonicalBase}#dataset`,
         name: 'Arithmo-Edge 20-ELO Rating Telemetry Specification (Tracks #01–#20)',
         description:
-          'Complete deterministic 20-track Olympiad rating specification covering Core 15 Arena ELOs (#01–#15, with Tracks #11–#15 computed via the Olympiad-prioritized weighted 70% Expert / 30% General formula at Seed 60), Track #16 Overall All-Rounder (300 seed), Track #17 500-Seed Championship ELO, Track #18 Contribution ELO, Track #19 HQ ELO 5-Tier Merit Ladder, and Track #20 Dual-Layer Academy ELO.',
+          'Complete deterministic 20-track Olympiad rating specification covering Core 15 Arena ELOs (#01–#15, with Tracks #11–#15 computed via the Olympiad-prioritized weighted 70% Expert / 30% General formula at Seed 60), Track #16 Overall All-Rounder (300 seed), Track #17 500-Seed Championship ELO (December 2026 Mixed-only & Dec 21–22 BdMO Special Warm-Up), Track #18 Contribution ELO, Track #19 HQ ELO 5-Tier Merit Ladder, and Track #20 Dual-Layer Academy ELO.',
         url: SITE_META.canonicalBase,
       },
       {
@@ -67,10 +69,10 @@ export default function HomePage() {
         operatingSystem: 'Any',
         url: SITE_META.canonicalBase,
         featureList: [
-          'Core 15 Domain Arena ELOs (#01–#15) with weighted 70% Expert / 30% General formula: (0.70 × Expert ELO) + (0.30 × General ELO) seeded at 60',
-          'Track #16 Overall All-Rounder Composite (Seed 300): Sum of 5 Weighted Arenas + 0.35 × Championship + 0.50 × Member Academy',
-          'Track #17 500-Seed Championship Calibration & Dynamic System Expectation Engine',
-          'Track #18 Contribution Wallet, Track #19 5-Tier HQ Merit Ladder, Track #20 Dual-Layer Academy ELO & Shadow Bot Anti-Farm Shield',
+          'Staged Rollout Phase 1 (Dec 16–19, 2026): V1.0 launches Core Portal (#00), Public Standings (#07), Mixed Olympiad (#05) General Mode (TRK-05, Seed 200), 2–10p Arena Duels (1–120m), 15-min URL Direct Rival, and 12 Shadow Bots',
+          'Staged Rollout Phase 2 (Dec 20, 2026): Expert Mode (TRK-10, Seed 0) activates full (0.70 × Expert) + (0.30 × General) weighted Arena ELO alongside Arithmo Forge (Portal #10) 5-pillar problem authoring',
+          'December 2026 Mixed (#05) & custom seasonal contests only including the Dec 21–22 BdMO Special Warm-Up Championship; Mid-Jan – Mar 2027 sequential unlock of Subject Arenas #01–#04',
+          'Track #16 Overall All-Rounder Composite (Seed 300): Sum of 5 Weighted Arenas (Seed 60 each) + 0.35 × Championship (500 Backend Seed) + 0.50 × Member Academy',
         ],
       },
       {
@@ -83,6 +85,14 @@ export default function HomePage() {
             acceptedAnswer: {
               '@type': 'Answer',
               text: 'Every Core Domain Arena ELO uses the Olympiad-prioritized weighted 70/30 formula: Arena ELO = (0.70 × Expert ELO) + (0.30 × General ELO). With General ELO initialized at 200 and Expert ELO at 0, every Domain Arena starts at (0.70 × 0) + (0.30 × 200) = 60, yielding a Track #16 Overall All-Rounder starting baseline of 300.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'What is the Arithmo-Edge staged rollout timeline from December 2026 to March 2027?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Dec 16–19, 2026 (V1.0) launches Core Portal (#00), Public Standings (#07), and Mixed Olympiad (#05) General Mode (TRK-05, Seed 200) alongside 2–10p Duels (1–120m), 15-min URL Direct Rival, and 12 Shadow Bots. On Dec 20, 2026, Expert Mode (TRK-10, Seed 0) unlocks to activate the full 70/30 Arena ELO alongside Arithmo Forge (Portal #10) for 5-pillar problem authoring. Throughout December 2026 (including the Dec 21–22 BdMO Special Warm-Up Championship), only Mixed Olympiad (#05) and custom seasonal contests operate. Starting Mid-January – March 2027, Subject Arenas #01–#04 unlock sequentially one by one over a 2-month window.',
             },
           },
         ],
@@ -116,6 +126,13 @@ export default function HomePage() {
               Weighted Arena ELOs (70% Expert / 30% General), Overall All-Rounder, 500-Seed
               Championship, Contribution Wallet, 5-Tier HQ Merit, and Dual-Layer Academy ELO.
             </p>
+            <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-slate-300">
+              <span className="text-cyan-400">V1.0 Dec 16–19: #05 Mixed General + #00/#07</span>
+              <span aria-hidden="true">·</span>
+              <span className="text-indigo-300">Dec 20: Expert TRK-10 &amp; Forge #10</span>
+              <span aria-hidden="true">·</span>
+              <span className="text-amber-300">Mid-Jan – Mar 2027: #01–#04 Sequential</span>
+            </div>
             <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-slate-300">
               <span className="text-emerald-400">Zero Pay-to-Win Guarantee</span>
               <span aria-hidden="true">·</span>
@@ -245,21 +262,118 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Section 05: 6-Portal Directory & Cross-Ecosystem Links */}
+      {/* Section 05: Staged Rollout Roadmap, Portal Status & 6-Portal Directory */}
       <section
         id="portal-directory"
         className="scroll-mt-24 flex flex-col gap-6 rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-8 shadow-sm"
       >
         <TelemetrySectionBanner
           imageKey="championship"
-          eyebrow="SECTION 05 · OLYMPIAD EDGE PORTAL NETWORK"
-          caption="6-Portal Directory & Federated Sister Systems"
+          eyebrow="SECTION 05 · STAGED ROLLOUT & PORTAL NETWORK"
+          caption="Dec 2026 – Mar 2027 Rollout Roadmap, Portal Status Badges & 6-Module Directory"
         />
         <SectionHeading
           id="portal-directory"
-          title="05. 6-Portal Directory & Cross-Ecosystem Links"
-          lead="Navigate all 6 extensionless subfolder modules inside Rating-Telemetry or jump directly to sister Olympiad Edge federated portals including Contest-Portal and Arithmo-Version."
+          title="05. Staged Rollout Roadmap, 6-Portal Directory & Ecosystem Links"
+          lead="Follow our four-phase deployment from V1.0 Pure General + Mixed Olympiad (#05) on Dec 16–19, to Expert Mode (TRK-10) & Arithmo Forge (Portal #10) on Dec 20, December Mixed-only seasonal contests (Dec 21–22 BdMO Special Warm-Up), and Mid-Jan – March 2027 sequential unlock of Subject Arenas #01–#04."
         />
+
+        {/* Staged Rollout Roadmap (4 Phases) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {STAGED_ROLLOUT_PHASES.map((phase) => {
+            const accentStyles =
+              phase.accent === 'cyan'
+                ? {
+                    card: 'border-sky-200 bg-sky-50/45 hover:border-[#0284C7]',
+                    eyebrow: 'text-[#0284C7]',
+                    badge: 'border-sky-200 bg-white text-[#0284C7]',
+                  }
+                : phase.accent === 'indigo'
+                  ? {
+                      card: 'border-indigo-200 bg-indigo-50/45 hover:border-[#4F46E5]',
+                      eyebrow: 'text-[#4F46E5]',
+                      badge: 'border-indigo-200 bg-white text-[#4F46E5]',
+                    }
+                  : phase.accent === 'amber'
+                    ? {
+                        card: 'border-amber-200 bg-amber-50/50 hover:border-[#D97706]',
+                        eyebrow: 'text-[#B45309]',
+                        badge: 'border-amber-200 bg-white text-[#B45309]',
+                      }
+                    : {
+                        card: 'border-emerald-200 bg-emerald-50/45 hover:border-[#059669]',
+                        eyebrow: 'text-[#059669]',
+                        badge: 'border-emerald-200 bg-white text-[#059669]',
+                      };
+
+            return (
+              <div
+                key={phase.id}
+                className={`flex flex-col gap-3 rounded-xl border p-5 transition-colors ${accentStyles.card}`}
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className={`font-mono text-xs font-bold tracking-wider ${accentStyles.eyebrow}`}>
+                    {phase.phaseBadge}
+                  </span>
+                  <span
+                    className={`inline-flex items-center rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-semibold whitespace-nowrap ${accentStyles.badge}`}
+                  >
+                    {phase.dateWindow}
+                  </span>
+                </div>
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 className="font-display text-lg font-bold text-[#0F172A]">{phase.title}</h3>
+                  <span className="font-mono text-[11px] font-semibold text-slate-600">
+                    {phase.statusLabel}
+                  </span>
+                </div>
+                <p className="text-sm leading-relaxed text-[#475569]">{phase.summary}</p>
+                <ul className="mt-auto grid grid-cols-1 gap-1.5 border-t border-slate-200/80 pt-3 font-mono text-[11px] text-[#334155]">
+                  {phase.highlights.map((item) => (
+                    <li key={item}>• {item}</li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Live Portal Status Badges (#00, #07, #10, #11/#13) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {ECOSYSTEM_PORTAL_STATUSES.map((portal) => {
+            const badgeClass =
+              portal.accent === 'cyan'
+                ? 'border-sky-200 bg-sky-50 text-[#0284C7]'
+                : portal.accent === 'indigo'
+                  ? 'border-indigo-200 bg-indigo-50 text-[#4F46E5]'
+                  : portal.accent === 'emerald'
+                    ? 'border-emerald-200 bg-emerald-50 text-[#059669]'
+                    : 'border-amber-200 bg-amber-50 text-[#B45309]';
+
+            return (
+              <Link
+                key={portal.portalCode}
+                href={portal.href || '/'}
+                className="group flex flex-col gap-2 rounded-xl border border-slate-200 bg-slate-50/75 p-4 transition-all hover:border-[#0284C7] hover:bg-white hover:shadow-sm"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-1.5">
+                  <span className="font-mono text-[11px] font-bold text-[#0F172A]">
+                    {portal.portalCode}
+                  </span>
+                  <span
+                    className={`inline-flex items-center rounded-full border px-2 py-0.5 font-mono text-[10px] font-semibold whitespace-nowrap ${badgeClass}`}
+                  >
+                    {portal.statusBadge}
+                  </span>
+                </div>
+                <div className="font-display text-base font-bold text-[#0F172A] group-hover:text-[#0284C7] transition-colors">
+                  {portal.name}
+                </div>
+                <p className="text-xs leading-relaxed text-[#475569]">{portal.description}</p>
+              </Link>
+            );
+          })}
+        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {ROUTES.filter((r) => r.id !== 'home').map((r) => (
@@ -361,13 +475,13 @@ export default function HomePage() {
       >
         <TelemetrySectionBanner
           imageKey="expectation"
-          eyebrow="SECTION 08 · SETTLEMENT & ARBITRATION CLOCKS"
-          caption="General Mode (T+30m–3h), Expert Mode (T+12h), Championships & Sunday Mega Audits"
+          eyebrow="SECTION 08 · SETTLEMENT, ROLLOUT & ARBITRATION CLOCKS"
+          caption="V1.0 General (Dec 16–19), Expert TRK-10 & Forge (Dec 20), Dec 21–22 BdMO & Mid-Jan–Mar 2027"
         />
         <SectionHeading
           id="settlement-timeline"
-          title="08. Contest Settlement Windows & Arbitration Explorer"
-          lead="Trace exact post-contest timelines across Weekly General Mode answer-key appeals, Expert Mode 6-hour Find-the-Flaw hacking + 6-hour arbitration, Saturday National Championships, and Sunday Mega audits."
+          title="08. Contest Settlement Windows & Staged Rollout Explorer"
+          lead="Trace exact post-contest timelines across Weekly General Mode answer-key appeals (live Dec 16–19 in #05 Mixed), Expert Mode 6-hour Find-the-Flaw + 6-hour arbitration (TRK-10 unlocking Dec 20 alongside Portal #10 Arithmo Forge), December Mixed-only Championships (Dec 21–22 BdMO Special Warm-Up), and Mid-Jan–Mar 2027 subject arena unlocks."
         />
         <SettlementTimelineExplorer />
       </section>

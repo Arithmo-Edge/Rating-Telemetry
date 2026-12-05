@@ -25,12 +25,12 @@ const FLOW_NODES: FlowNode[] = [
     code: 'TRK-01 → TRK-15',
     title: '5 Core Domain Arenas',
     weight: '0.70 Exp + 0.30 Gen (100% Weight)',
-    settlement: 'General T+30m–3h · Expert T+12h',
+    settlement: '#05 Dec 16/20 · #01–#04 Mid-Jan–Mar',
     color: 'cyan',
     upstream: [],
     downstream: ['all-rounder'],
     description:
-      'Number Theory (#01), Algebra (#02), Geometry (#03), Combinatorics (#04), and Mixed Olympiad (#05) each combine Expert (0 seed, 70%) + General (200 seed, 30%) into Weighted Domain Arena ELO (60 seed).',
+      'Mixed Olympiad (#05) launches V1.0 General Mode Dec 16–19 (TRK-05, Seed 200) and Expert Mode Dec 20 (TRK-10, Seed 0); Arenas #01–#04 unlock sequentially Mid-Jan – Mar 2027. Each combines Expert (0 seed, 70%) + General (200 seed, 30%) into Weighted Domain Arena ELO (60 seed).',
     href: '/core-arenas',
   },
   {
@@ -39,12 +39,12 @@ const FLOW_NODES: FlowNode[] = [
     code: 'TRK-17',
     title: 'Championship ELO (500-Seed)',
     weight: '0.35× (35% Feed)',
-    settlement: '6-Contest Calibration · T+12h',
+    settlement: 'Dec Mixed Only · Dec 21–22 BdMO',
     color: 'amber',
     upstream: [],
     downstream: ['all-rounder'],
     description:
-      'Governs Saturday National/Seasonal Championships and Sunday Mega Contests. Frontend 0 calibrates against an invisible 500 backend seed over 6 events and feeds 35% into Track #16.',
+      'Throughout December 2026—including the Dec 21–22 BdMO Special Warm-Up Championship—only Mixed (#05) and custom seasonal contests operate. Frontend 0 calibrates against an invisible 500 backend seed over 6 events and feeds 35% into Track #16.',
     href: '/championship-elo',
   },
   {
@@ -95,12 +95,12 @@ const FLOW_NODES: FlowNode[] = [
     code: 'PORTAL #10',
     title: 'Arithmo Forge Gate',
     weight: '1500+ ELO + 6 Clean Matches',
-    settlement: 'Original Authoring Unlock',
+    settlement: 'Launches Dec 20 · 5-Pillar Authoring',
     color: 'emerald',
     upstream: ['all-rounder'],
     downstream: ['contribution'],
     description:
-      'Unlocks original Olympiad problem authoring on Portal #10 once a solver holds 1500+ Track #16 All-Rounder ELO and 6 consecutive clean matches.',
+      'Launches Dec 20, 2026 alongside Expert Mode (TRK-10) ahead of major contests: unlocks 5-pillar original Olympiad problem authoring on Portal #10 once a solver holds 1500+ Track #16 All-Rounder ELO and 6 consecutive clean matches.',
     href: '/all-rounder#world-cup-milestones',
   },
   {

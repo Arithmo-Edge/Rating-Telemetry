@@ -33,7 +33,7 @@ export default function CoreArenasPage() {
     name: '02. Core 15 Arena ELOs (5 Arenas × 3 Tiers)',
     url: `${SITE_META.canonicalBase}core-arenas/`,
     description:
-      'Core 15 Domain Arena ELO architecture governed by the Olympiad-prioritized weighted formula Arena ELO = (0.70 × Expert ELO) + (0.30 × General ELO) initialized at Seed 60.',
+      'Core 15 Domain Arena ELO architecture governed by the Olympiad-prioritized weighted formula Arena ELO = (0.70 × Expert ELO) + (0.30 × General ELO) initialized at Seed 60. Staged Rollout: V1.0 (Dec 16–19, 2026) launches #05 Mixed General Mode (TRK-05, Seed 200); Dec 20 unlocks Expert Mode (TRK-10, Seed 0) & Arithmo Forge (#10); Mid-Jan – Mar 2027 sequentially unlocks #01–#04.',
     mainEntity: {
       '@type': 'FAQPage',
       mainEntity: [
@@ -43,6 +43,14 @@ export default function CoreArenasPage() {
           acceptedAnswer: {
             '@type': 'Answer',
             text: 'Domain Arena ELO is computed as (0.70 × Expert ELO) + (0.30 × General ELO), prioritizing Olympiad deductive proof mastery (70%) alongside calculation speed (30%) for a baseline seed of (0.70 × 0) + (0.30 × 200) = 60.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'When do Mixed (#05), Expert Mode (TRK-10), and Subject Arenas #01–#04 unlock?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'V1.0 (Dec 16–19, 2026) launches Core Portal (#00) and #05 Mixed Mathematical Olympiad in General Mode only (TRK-05, Seed 200). On Dec 20, 2026, Expert Mode (TRK-10, Seed 0) unlocks alongside Arithmo Forge (#10). Throughout December 2026 only Mixed (#05) and custom seasonal contests run; from Mid-January to March 2027, Arenas #01 Number Theory, #02 Algebra, #03 Geometry, and #04 Combinatorics unlock one by one over a 2-month window.',
           },
         },
       ],
@@ -70,14 +78,16 @@ export default function CoreArenasPage() {
             </h1>
             <p className="max-w-[70ch] text-sm sm:text-base leading-relaxed text-slate-300">
               Deterministic domain-isolated rating architecture across Arenas #01–#04 (#01 Number
-              Theory, #02 Algebra, #03 Geometry, #04 Combinatorics &amp; Permutation) alongside
-              dedicated #05 Mixed Mathematical Olympiad. Strict No-Mixed policy prevents cross-domain
-              rating inflation across specialized tracks.
+              Theory, #02 Algebra, #03 Geometry, #04 Combinatorics &amp; Permutation — unlocking
+              sequentially Mid-Jan to March 2027) alongside V1.0 flagship{' '}
+              <strong className="text-white">#05 Mixed Mathematical Olympiad</strong> (Dec 16–19
+              General Mode · Dec 20 Expert TRK-10 unlock). Strict No-Mixed policy prevents
+              cross-domain rating inflation.
             </p>
             <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-slate-300">
               <span className="text-cyan-400">General (#01–#05): 200</span>
               <span aria-hidden="true">·</span>
-              <span className="text-indigo-300">Expert (#06–#10): 0</span>
+              <span className="text-indigo-300">Expert (#06–#10): 0 (TRK-10 Dec 20)</span>
               <span aria-hidden="true">·</span>
               <span className="text-emerald-400">Weighted Arena (#11–#15): 60</span>
             </div>
@@ -140,11 +150,15 @@ export default function CoreArenasPage() {
                     <span>Arena {d.arenaTrackNum}</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    {isFifth && (
-                      <span className="inline-flex items-center rounded-full border border-amber-400/50 bg-amber-500/20 px-3 py-1 font-mono text-[11px] font-semibold text-amber-200 whitespace-nowrap">
-                        Full IMO &amp; Putnam Championship Simulation
-                      </span>
-                    )}
+                    <span
+                      className={`inline-flex items-center rounded-full border px-3 py-1 font-mono text-[11px] font-semibold whitespace-nowrap ${
+                        isFifth
+                          ? 'border-amber-400/50 bg-amber-500/20 text-amber-200'
+                          : 'border-cyan-400/40 bg-cyan-500/15 text-cyan-200'
+                      }`}
+                    >
+                      {d.rolloutStatus ?? (isFifth ? 'V1.0 Live Dec 16 Gen · Dec 20 Expert' : 'Mid-Jan – Mar 2027 Sequential Unlock')}
+                    </span>
                     <CardSparkVisual
                       variant="orbit"
                       accent={isFifth ? 'amber' : 'cyan'}
@@ -200,9 +214,10 @@ export default function CoreArenasPage() {
             </p>
             <p className="text-sm leading-relaxed text-[#475569]">
               <strong className="text-[#0F172A]">Rated Triggers:</strong> Weekly General Mode
-              contests, Ranked Arena Duels (1–120 mins, 2–10 players), mutual URL Direct Rival
-              Challenges, and Shadow Bot Gauntlet matches against bots with ELO ≥ solver&apos;s live
-              Arena ELO.
+              contests (V1.0 Dec 16–19 launches Pure General + Mixed #05 only via TRK-05; Arenas
+              #01–#04 follow sequentially Mid-Jan – Mar 2027), Ranked Arena Duels (1–120 mins, 2–10
+              players), 15-min URL Direct Rival Challenges, and 12 Shadow Bots with ELO ≥ solver&apos;s
+              live Arena ELO.
             </p>
             <p className="text-sm leading-relaxed text-[#475569]">
               <strong className="text-[#0F172A]">Settlement Timeline:</strong> Gradual settlement
@@ -227,8 +242,11 @@ export default function CoreArenasPage() {
               proof writing, logical rigor, and peer flaw detection (&quot;Find the Flaw&quot;).
             </p>
             <p className="text-sm leading-relaxed text-[#475569]">
-              <strong className="text-[#0F172A]">Rated Triggers:</strong> Weekly Expert Mode contests
-              (0–7 rubric grading, 2–5 submission decay, and peer hacking bonuses/penalties).
+              <strong className="text-[#0F172A]">Rated Triggers &amp; Rollout:</strong> Mixed
+              Olympiad Expert Mode (<span className="font-mono font-semibold">TRK-10</span>, Seed
+              0) unlocks <strong className="text-[#0F172A]">Dec 20, 2026</strong> alongside Arithmo
+              Forge (Portal #10); Tracks #06–#09 unlock sequentially Mid-Jan – Mar 2027 (0–7 rubric,
+              2–5 decay, peer hacking bonuses/penalties).
             </p>
             <p className="text-sm leading-relaxed text-[#475569]">
               <strong className="text-[#0F172A]">Settlement Timeline:</strong> Final settlement at{' '}

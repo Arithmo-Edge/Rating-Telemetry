@@ -9,6 +9,7 @@ import type {
   CoreArenaRankBand,
   CoreDomain,
   DynamicExpectationModel,
+  EcosystemPortalBadge,
   GroupAcademyResult,
   HqMeritTier,
   MacroOverviewSummaryRow,
@@ -16,6 +17,7 @@ import type {
   SegmentRatingCap,
   ShadowBot,
   SiteMeta,
+  StagedRolloutPhase,
   TelemetryRoute,
   TelemetryTrack,
 } from '@/types/telemetry';
@@ -52,7 +54,7 @@ export const ROUTES: TelemetryRoute[] = [
     href: '/',
     fullTitle: '01. Home — Master 20-ELO Telemetry Hub',
     description:
-      'Official Arithmo-Edge 20-ELO Rating Telemetry Hub powered by Olympiad Edge. Explore all 20 deterministic ELO tracks including 70% Expert / 30% General weighted Core Arena ELOs (Seed 60), Dynamic System Expectation, 500-Seed Championship calibration, Dual-Layer Academy ELO, and live Composite Simulator.',
+      'Official Arithmo-Edge 20-ELO Rating Telemetry Hub powered by Olympiad Edge. Staged Rollout: V1.0 (Dec 16–19, 2026) launches Core Portal (#00), Public Standings (#07), and Mixed Olympiad (#05) General Mode (TRK-05, Seed 200); Dec 20 unlocks Expert Mode (TRK-10, Seed 0) & Arithmo Forge (#10); Dec 21–22 BdMO Special Warm-Up runs Mixed-only; Mid-Jan – Mar 2027 unlocks Arenas #01–#04 sequentially alongside 70/30 Arena ELO (Seed 60) and Track #16 (Seed 300).',
     accent: 'cyan',
   },
   {
@@ -62,7 +64,7 @@ export const ROUTES: TelemetryRoute[] = [
     href: '/core-arenas',
     fullTitle: '02. Core 15 Arena ELOs (General, Expert & Weighted 70/30 Arenas)',
     description:
-      'Deterministic domain-isolated rating architecture across 5 core Olympiad disciplines (#01 Number Theory, #02 Algebra, #03 Geometry, #04 Combinatorics & Permutation, #05 Mixed Mathematical Olympiad) with Tracks #01-#15, 70% Expert / 30% General weighted Arena ELOs (Seed 60), Dynamic System Expectation, and Segment Auto-Promotion.',
+      'Deterministic domain-isolated rating architecture across 5 core Olympiad disciplines with 70% Expert / 30% General weighted Arena ELOs (Seed 60). V1.0 launches #05 Mixed Olympiad General Mode (TRK-05, Dec 16–19), unlocks Expert Mode (TRK-10, Dec 20), and sequentially unlocks Arenas #01–#04 one by one from Mid-January to March 2027.',
     accent: 'cyan',
   },
   {
@@ -72,7 +74,7 @@ export const ROUTES: TelemetryRoute[] = [
     href: '/all-rounder',
     fullTitle: '03. All-Rounder Composite & Top 128 World Cup',
     description:
-      'Global unified solver index (Track #16) starting at 300, aggregating all 5 Weighted Domain Arenas (70% Expert / 30% General, Seed 60), 0.35 × Championship ELO, and 0.50 × Member Academy ELO for Portal #10 (Arithmo Forge) and Annual World Cup Top 128 qualification.',
+      'Global unified solver index (Track #16) starting at 300, aggregating all 5 Weighted Domain Arenas (70% Expert / 30% General, Seed 60), 0.35 × Championship ELO, and 0.50 × Member Academy ELO for Portal #10 Arithmo Forge (launching Dec 20, 2026 for 5-pillar problem authoring) and Annual World Cup Top 128 qualification.',
     accent: 'emerald',
   },
   {
@@ -82,7 +84,7 @@ export const ROUTES: TelemetryRoute[] = [
     href: '/championship-elo',
     fullTitle: '04. Championship ELO & 500-Seed Calibration',
     description:
-      'High-stakes flagship tournament telemetry (Track #17) for Saturday National/Seasonal Championships and Sunday Mega Contests, calibrating Frontend 0 against an invisible 500 System Expectation Seed over 6 championships.',
+      'High-stakes flagship tournament telemetry (Track #17) for December 2026 Mixed (#05) & custom seasonal contests—including the Dec 21–22, 2026 BdMO Special Warm-Up Championship—and Sunday Mega Contests, calibrating Frontend 0 against an invisible 500 System Expectation Seed over 6 championships.',
     accent: 'amber',
   },
   {
@@ -102,7 +104,7 @@ export const ROUTES: TelemetryRoute[] = [
     href: '/merit-elo',
     fullTitle: '06. Contribution Wallet, HQ Ladder & Anti-Farm Shield',
     description:
-      'Academic merit governance (Tracks #18 & #19): Contribution ELO (+5 Blog-to-Lab, +2 KaTeX Study Guidebook, +50/+100/+250/+500 wallet milestones, +200 HQ gate), 5-Tier HQ Merit Ladder (100+ to 1000+ Prime Sovereign), Shadow Bot Anti-Farm Shield (380-3140), and Zero Pay-to-Win Guarantee.',
+      'Academic merit governance (Tracks #18 & #19): Contribution ELO (+5 Blog-to-Lab, +2 KaTeX Study Guidebook, Portal #10 Arithmo Forge 5-pillar authoring launching Dec 20, 2026, +50/+100/+250/+500 wallet milestones, +200 HQ gate), 5-Tier HQ Merit Ladder (100+ to 1000+ Prime Sovereign), 12 Shadow Bots (380-3140), and Zero Pay-to-Win Guarantee.',
     accent: 'emerald',
   },
   {
@@ -112,7 +114,7 @@ export const ROUTES: TelemetryRoute[] = [
     href: '/tiers-and-ranks',
     fullTitle: '07. ELO Tiers & Mathematical Rank Matrix',
     description:
-      'Complete canonical 20-track rank taxonomy: 60 Core Olympiad Arena titles across 12 bands governed by Arena Rank ELO = (0.70 × Expert ELO) + (0.30 × General ELO) (Seed 60), 10 All-Rounder tiers, 8 Championship tiers, 7 Contribution tiers, 5 HQ Officer tiers, and Dual-Layer Academy Divisions & Member Ranks.',
+      'Complete canonical 20-track rank taxonomy: 60 Core Olympiad Arena titles across 12 bands governed by Arena Rank ELO = (0.70 × Expert ELO) + (0.30 × General ELO) (Seed 60), Track #16 Overall All-Rounder (Seed 300), Portal #10 Forge (Dec 20 launch), and staged Dec 2026 – Mar 2027 Arena rollout.',
     accent: 'violet',
   },
 ];
@@ -129,6 +131,7 @@ export const CORE_FIVE_DOMAINS: CoreDomain[] = [
     generalTrackNum: '#01',
     expertTrackNum: '#06',
     arenaTrackNum: '#11',
+    rolloutStatus: 'Mid-Jan – Mar 2027 Sequential Unlock',
   },
   {
     key: 'algebra',
@@ -141,6 +144,7 @@ export const CORE_FIVE_DOMAINS: CoreDomain[] = [
     generalTrackNum: '#02',
     expertTrackNum: '#07',
     arenaTrackNum: '#12',
+    rolloutStatus: 'Mid-Jan – Mar 2027 Sequential Unlock',
   },
   {
     key: 'geometry',
@@ -153,6 +157,7 @@ export const CORE_FIVE_DOMAINS: CoreDomain[] = [
     generalTrackNum: '#03',
     expertTrackNum: '#08',
     arenaTrackNum: '#13',
+    rolloutStatus: 'Mid-Jan – Mar 2027 Sequential Unlock',
   },
   {
     key: 'combinatorics',
@@ -165,6 +170,7 @@ export const CORE_FIVE_DOMAINS: CoreDomain[] = [
     generalTrackNum: '#04',
     expertTrackNum: '#09',
     arenaTrackNum: '#14',
+    rolloutStatus: 'Mid-Jan – Mar 2027 Sequential Unlock',
   },
   {
     key: 'mixed',
@@ -177,6 +183,117 @@ export const CORE_FIVE_DOMAINS: CoreDomain[] = [
     generalTrackNum: '#05',
     expertTrackNum: '#10',
     arenaTrackNum: '#15',
+    rolloutStatus: 'V1.0 Live Dec 16 Gen · Dec 20 Expert',
+  },
+];
+
+export const STAGED_ROLLOUT_PHASES: StagedRolloutPhase[] = [
+  {
+    id: 'v1-launch',
+    phaseBadge: 'PHASE 01 · V1.0 LAUNCH',
+    dateWindow: 'Dec 16 – Dec 19, 2026',
+    title: 'Pure General + Mixed Olympiad (#05) Only',
+    statusLabel: 'Portal #00 & #07 Live',
+    accent: 'cyan',
+    summary:
+      'V1.0 launches Core Portal (#00) and Flagship Mixed Mathematical Olympiad (#05) running General Mode only (TRK-05, Seed 200), alongside live matchmaking and Public Standings (#07).',
+    highlights: [
+      'Core Portal (#00) & Public Standings (#07)',
+      'Mixed Olympiad (#05) General Mode (TRK-05, Seed 200)',
+      '2–10p Arena Duels (1–120m) & 15-min URL Direct Rival',
+      'All 12 Shadow Bots (380–3140 Anti-Farm Shield)',
+    ],
+  },
+  {
+    id: 'expert-forge',
+    phaseBadge: 'PHASE 02 · EXPERT & FORGE',
+    dateWindow: 'Dec 20, 2026',
+    title: 'Expert Mode (TRK-10) + Arithmo Forge (#10)',
+    statusLabel: '70/30 + 5-Pillar Authoring',
+    accent: 'indigo',
+    summary:
+      'Expert Mode (TRK-10, Seed 0) unlocks on Dec 20—activating the full (0.70 × Expert) + (0.30 × General) Arena ELO—paired with Arithmo Forge (Portal #10) for 5-pillar problem authoring ahead of major contests.',
+    highlights: [
+      'Mixed Expert Mode (TRK-10, Seed 0 · T+12h settlement)',
+      'Activates full 70/30 Weighted Arena ELO (TRK-15, Seed 60)',
+      'Arithmo Forge (Portal #10) opens Dec 20 (1500+ & 6 clean)',
+      '5-pillar problem authoring for upcoming major contests',
+    ],
+  },
+  {
+    id: 'december-scope',
+    phaseBadge: 'PHASE 03 · DECEMBER SCOPE',
+    dateWindow: 'All of Dec 2026 (incl. Dec 21–22)',
+    title: 'Mixed (#05) & Custom Seasonal Contests Only',
+    statusLabel: 'BdMO Dec 21–22',
+    accent: 'amber',
+    summary:
+      'Throughout all of December 2026—including the Dec 21–22 BdMO Special Warm-Up Championship—only Mixed Olympiad (#05) and custom seasonal contests operate.',
+    highlights: [
+      'Dec 21–22 BdMO Special Warm-Up Championship (TRK-17)',
+      'Mixed Olympiad (#05) & custom seasonal brackets only',
+      'Subject Arenas #01–#04 remain sealed throughout Dec 2026',
+      '0 Visible / 500 Invisible Seed Championship calibration',
+    ],
+  },
+  {
+    id: 'sequential-2027',
+    phaseBadge: 'PHASE 04 · 2-MONTH UNLOCK',
+    dateWindow: 'Mid-January – March 2027',
+    title: 'Sequential Unlock of Subject Arenas #01–#04',
+    statusLabel: 'One-by-One Rollout',
+    accent: 'emerald',
+    summary:
+      'Starting Mid-January 2027, the remaining four single-domain arenas (#01 Number Theory, #02 Algebra, #03 Geometry, #04 Combinatorics & Permutation) unlock one by one over a 2-month rollout window.',
+    highlights: [
+      '#01 Number Theory (TRK-01 / TRK-06 / TRK-11)',
+      '#02 Algebra (TRK-02 / TRK-07 / TRK-12)',
+      '#03 Geometry (TRK-03 / TRK-08 / TRK-13)',
+      '#04 Combinatorics & Permutation (TRK-04 / TRK-09 / TRK-14)',
+    ],
+  },
+];
+
+export const ECOSYSTEM_PORTAL_STATUSES: EcosystemPortalBadge[] = [
+  {
+    portalCode: 'PORTAL #00',
+    name: 'Core Portal',
+    statusBadge: 'V1.0 · Dec 16–19, 2026',
+    launchWindow: 'Dec 16, 2026',
+    accent: 'cyan',
+    description:
+      'Primary solver hub launching Dec 16 with Mixed Olympiad (#05) General Mode, 2–10p Arena Duels (1–120m), 15-min URL Direct Rival challenges, and 12 Shadow Bots.',
+    href: '/core-arenas',
+  },
+  {
+    portalCode: 'PORTAL #07',
+    name: 'Public Standings',
+    statusBadge: 'V1.0 · Dec 16–19, 2026',
+    launchWindow: 'Dec 16, 2026',
+    accent: 'indigo',
+    description:
+      'Transparent public rating ledger & Track #16 All-Rounder / World Cup standings active at V1.0 launch.',
+    href: '/all-rounder',
+  },
+  {
+    portalCode: 'PORTAL #10',
+    name: 'Arithmo Forge',
+    statusBadge: 'Launches Dec 20, 2026',
+    launchWindow: 'Dec 20, 2026',
+    accent: 'emerald',
+    description:
+      '5-pillar problem authoring workbench unlocking Dec 20 ahead of major contests (1500+ Track #16 ELO + 6 consecutive clean matches; subject to Sunday Mega Total + 1 audits).',
+    href: '/merit-elo#contribution-elo',
+  },
+  {
+    portalCode: 'PORTAL #11 & #13',
+    name: 'Arithmo Socials & Virtual Practice',
+    statusBadge: 'Ecosystem Telemetry Sync',
+    launchWindow: 'Active Governance',
+    accent: 'amber',
+    description:
+      'Portal #11 Blog-to-Lab (+5 Track #18 Contribution ELO) and Portal #13 Virtual Practice (0 ELO impact unrated sandboxes).',
+    href: '/merit-elo',
   },
 ];
 
@@ -206,10 +323,11 @@ export const TWENTY_ELO_TRACKS: TelemetryTrack[] = [
     name: 'Number Theory General ELO',
     domain: '#01 Number Theory',
     startSeed: 200,
-    formula: 'Weekly General, Ranked Duels (1–120m, 2–10p), Direct Rival & Shadow Bot · T+30m–3h',
+    formula: 'Weekly General, Ranked Duels (1–120m, 2–10p), 15-min Direct Rival & Shadow Bot · T+30m–3h',
     route: 'core-arenas/',
     href: '/core-arenas',
     tierAccent: 'cyan',
+    rolloutTag: 'Mid-Jan – Mar 2027 Unlock',
   },
   {
     id: 2,
@@ -218,10 +336,11 @@ export const TWENTY_ELO_TRACKS: TelemetryTrack[] = [
     name: 'Algebra General ELO',
     domain: '#02 Algebra',
     startSeed: 200,
-    formula: 'Weekly General, Ranked Duels (1–120m, 2–10p), Direct Rival & Shadow Bot · T+30m–3h',
+    formula: 'Weekly General, Ranked Duels (1–120m, 2–10p), 15-min Direct Rival & Shadow Bot · T+30m–3h',
     route: 'core-arenas/',
     href: '/core-arenas',
     tierAccent: 'cyan',
+    rolloutTag: 'Mid-Jan – Mar 2027 Unlock',
   },
   {
     id: 3,
@@ -230,10 +349,11 @@ export const TWENTY_ELO_TRACKS: TelemetryTrack[] = [
     name: 'Geometry General ELO',
     domain: '#03 Geometry',
     startSeed: 200,
-    formula: 'Weekly General, Ranked Duels (1–120m, 2–10p), Direct Rival & Shadow Bot · T+30m–3h',
+    formula: 'Weekly General, Ranked Duels (1–120m, 2–10p), 15-min Direct Rival & Shadow Bot · T+30m–3h',
     route: 'core-arenas/',
     href: '/core-arenas',
     tierAccent: 'cyan',
+    rolloutTag: 'Mid-Jan – Mar 2027 Unlock',
   },
   {
     id: 4,
@@ -242,10 +362,11 @@ export const TWENTY_ELO_TRACKS: TelemetryTrack[] = [
     name: 'Combinatorics & Permutation General ELO',
     domain: '#04 Combinatorics & Permutation',
     startSeed: 200,
-    formula: 'Weekly General, Ranked Duels (1–120m, 2–10p), Direct Rival & Shadow Bot · T+30m–3h',
+    formula: 'Weekly General, Ranked Duels (1–120m, 2–10p), 15-min Direct Rival & Shadow Bot · T+30m–3h',
     route: 'core-arenas/',
     href: '/core-arenas',
     tierAccent: 'cyan',
+    rolloutTag: 'Mid-Jan – Mar 2027 Unlock',
   },
   {
     id: 5,
@@ -254,10 +375,11 @@ export const TWENTY_ELO_TRACKS: TelemetryTrack[] = [
     name: 'Mixed Mathematical Olympiad General ELO',
     domain: '#05 Mixed Mathematical Olympiad',
     startSeed: 200,
-    formula: 'Weekly General, Ranked Duels (1–120m, 2–10p), Mixed Expectation · T+30m–3h',
+    formula: 'V1.0 Live (Dec 16–19 Gen only): Weekly General, Duels (1–120m, 2–10p), 15-min Direct Rival & Shadow Bots · T+30m–3h',
     route: 'core-arenas/',
     href: '/core-arenas',
     tierAccent: 'cyan',
+    rolloutTag: 'V1.0 Live · Dec 16, 2026',
   },
   {
     id: 6,
@@ -270,6 +392,7 @@ export const TWENTY_ELO_TRACKS: TelemetryTrack[] = [
     route: 'core-arenas/',
     href: '/core-arenas',
     tierAccent: 'violet',
+    rolloutTag: 'Mid-Jan – Mar 2027 Unlock',
   },
   {
     id: 7,
@@ -282,6 +405,7 @@ export const TWENTY_ELO_TRACKS: TelemetryTrack[] = [
     route: 'core-arenas/',
     href: '/core-arenas',
     tierAccent: 'violet',
+    rolloutTag: 'Mid-Jan – Mar 2027 Unlock',
   },
   {
     id: 8,
@@ -294,6 +418,7 @@ export const TWENTY_ELO_TRACKS: TelemetryTrack[] = [
     route: 'core-arenas/',
     href: '/core-arenas',
     tierAccent: 'violet',
+    rolloutTag: 'Mid-Jan – Mar 2027 Unlock',
   },
   {
     id: 9,
@@ -306,6 +431,7 @@ export const TWENTY_ELO_TRACKS: TelemetryTrack[] = [
     route: 'core-arenas/',
     href: '/core-arenas',
     tierAccent: 'violet',
+    rolloutTag: 'Mid-Jan – Mar 2027 Unlock',
   },
   {
     id: 10,
@@ -314,10 +440,11 @@ export const TWENTY_ELO_TRACKS: TelemetryTrack[] = [
     name: 'Mixed Mathematical Olympiad Expert ELO',
     domain: '#05 Mixed Mathematical Olympiad',
     startSeed: 0,
-    formula: 'Weekly Expert (0–7 rubric, 2–5 decay, Mixed Expectation) · T+12h',
+    formula: 'Unlocks Dec 20, 2026: Weekly Expert (0–7 rubric, 2–5 decay, Mixed Expectation) · T+12h settlement',
     route: 'core-arenas/',
     href: '/core-arenas',
     tierAccent: 'violet',
+    rolloutTag: 'Unlocks Dec 20, 2026',
   },
   {
     id: 11,
@@ -330,6 +457,7 @@ export const TWENTY_ELO_TRACKS: TelemetryTrack[] = [
     route: 'core-arenas/',
     href: '/core-arenas',
     tierAccent: 'emerald',
+    rolloutTag: 'Mid-Jan – Mar 2027 Unlock',
   },
   {
     id: 12,
@@ -342,6 +470,7 @@ export const TWENTY_ELO_TRACKS: TelemetryTrack[] = [
     route: 'core-arenas/',
     href: '/core-arenas',
     tierAccent: 'emerald',
+    rolloutTag: 'Mid-Jan – Mar 2027 Unlock',
   },
   {
     id: 13,
@@ -354,6 +483,7 @@ export const TWENTY_ELO_TRACKS: TelemetryTrack[] = [
     route: 'core-arenas/',
     href: '/core-arenas',
     tierAccent: 'emerald',
+    rolloutTag: 'Mid-Jan – Mar 2027 Unlock',
   },
   {
     id: 14,
@@ -366,6 +496,7 @@ export const TWENTY_ELO_TRACKS: TelemetryTrack[] = [
     route: 'core-arenas/',
     href: '/core-arenas',
     tierAccent: 'emerald',
+    rolloutTag: 'Mid-Jan – Mar 2027 Unlock',
   },
   {
     id: 15,
@@ -374,10 +505,11 @@ export const TWENTY_ELO_TRACKS: TelemetryTrack[] = [
     name: 'Mixed Mathematical Olympiad Arena ELO',
     domain: '#05 Mixed Mathematical Olympiad',
     startSeed: 60,
-    formula: 'Arena ELO = (0.70 × Expert ELO) + (0.30 × General ELO) · Initial: (0.70 × 0) + (0.30 × 200) = 60',
+    formula: 'Arena ELO = (0.70 × Expert ELO) + (0.30 × General ELO) · Initial: (0.70 × 0) + (0.30 × 200) = 60 (Full 70/30 active Dec 20)',
     route: 'core-arenas/',
     href: '/core-arenas',
     tierAccent: 'emerald',
+    rolloutTag: 'Gen Dec 16 · Full 70/30 Dec 20',
   },
   {
     id: 16,
@@ -390,6 +522,7 @@ export const TWENTY_ELO_TRACKS: TelemetryTrack[] = [
     route: 'all-rounder/',
     href: '/all-rounder',
     tierAccent: 'amber',
+    rolloutTag: 'V1.0 Public Standings (#07)',
   },
   {
     id: 17,
@@ -398,10 +531,11 @@ export const TWENTY_ELO_TRACKS: TelemetryTrack[] = [
     name: 'Championship ELO',
     domain: 'Contests #1–#6',
     startSeed: 0,
-    formula: 'Frontend starts at 0 · Calibrated across 6 championships vs invisible 500 seed (35% All-Rounder weight)',
+    formula: 'Frontend starts at 0 · Calibrated vs invisible 500 seed · Dec 2026 Mixed (#05) & custom seasonal only (incl. Dec 21–22 BdMO)',
     route: 'championship-elo/',
     href: '/championship-elo',
     tierAccent: 'amber',
+    rolloutTag: 'Dec 21–22 BdMO Special Warm-Up',
   },
   {
     id: 18,
@@ -410,10 +544,11 @@ export const TWENTY_ELO_TRACKS: TelemetryTrack[] = [
     name: 'Contribution ELO',
     domain: 'Non-HQ Solvers',
     startSeed: 0,
-    formula: '+5 Blog-to-Lab · +2 KaTeX Guidebook · Dynamic Forge · 10% Member Academy · Wallet +50/+100/+250/+500',
+    formula: '+5 Blog-to-Lab · +2 KaTeX Guidebook · Dynamic Portal #10 Arithmo Forge (5-pillar authoring Dec 20) · 10% Academy · Wallet +50/+100/+250/+500',
     route: 'merit-elo/',
     href: '/merit-elo',
     tierAccent: 'amber',
+    rolloutTag: 'Forge #10 Launches Dec 20, 2026',
   },
   {
     id: 19,

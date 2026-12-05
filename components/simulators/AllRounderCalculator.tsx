@@ -176,7 +176,7 @@ export function AllRounderCalculator() {
         <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-colors hover:border-sky-300">
           <div className="flex items-center justify-between gap-2">
             <div className="font-mono text-xs font-semibold tracking-wider text-[#0284C7]">
-              PORTAL #10 (ARITHMO FORGE) &amp; WORLD CUP STATUS
+              PORTAL #10 (ARITHMO FORGE · DEC 20 LAUNCH) &amp; WORLD CUP STATUS
             </div>
             <CardSparkVisual variant="shield" accent={res.forgeEligible ? 'emerald' : 'amber'} />
           </div>
@@ -189,8 +189,8 @@ export function AllRounderCalculator() {
           </div>
           <p className="text-sm leading-relaxed text-[#475569]">
             {res.forgeEligible
-              ? 'Both gates satisfied: 1500+ Overall All-Rounder ELO and 6+ consecutive clean matches.'
-              : `Requires: ${missingParts.join(' · ')}.`}
+              ? 'Both gates satisfied: 1500+ Overall All-Rounder ELO and 6+ consecutive clean matches for Portal #10 5-pillar authoring (launches Dec 20, 2026).'
+              : `Requires: ${missingParts.join(' · ')} (Portal #10 5-pillar authoring launches Dec 20, 2026).`}
           </p>
           <div className="mt-auto border-t border-slate-200 pt-3 font-mono text-xs text-[#475569]">
             {res.overallAllRounder >= 1500

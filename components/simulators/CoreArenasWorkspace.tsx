@@ -303,7 +303,10 @@ export function CoreArenasWorkspace() {
                           <strong className="font-display text-base font-bold text-[#0F172A]">
                             {t.name}
                           </strong>
-                          <span className="text-xs text-[#475569]">{t.domain}</span>
+                          <span className="text-xs text-[#475569]">
+                            {t.domain}
+                            {t.rolloutTag ? ` · ${t.rolloutTag}` : ''}
+                          </span>
                         </div>
                         <div className="rounded-lg border border-slate-200/80 bg-slate-50 p-3 font-mono text-xs leading-relaxed text-[#475569]">
                           {t.formula}
@@ -316,7 +319,12 @@ export function CoreArenasWorkspace() {
                       #{String(t.id).padStart(2, '0')} ({t.code})
                     </td>
                     <td className="hidden md:table-cell border-b border-slate-100 px-4 py-3.5 font-semibold text-[#0F172A] whitespace-nowrap">
-                      {t.domain}
+                      <div>{t.domain}</div>
+                      {t.rolloutTag && (
+                        <div className="font-mono text-[10px] font-medium text-[#0284C7]">
+                          {t.rolloutTag}
+                        </div>
+                      )}
                     </td>
                     <td className="hidden md:table-cell border-b border-slate-100 px-4 py-3.5">
                       <span

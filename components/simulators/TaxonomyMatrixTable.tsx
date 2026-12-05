@@ -187,6 +187,11 @@ export function TaxonomyMatrixTable() {
                             {track.name}
                           </strong>
                           <span className="text-xs font-medium text-[#475569]">{track.domain}</span>
+                          {track.rolloutTag && (
+                            <span className="font-mono text-[11px] font-semibold text-[#0284C7]">
+                              {track.rolloutTag}
+                            </span>
+                          )}
                         </div>
 
                         {/* 3. Formula & Settlement Box */}
@@ -233,7 +238,10 @@ export function TaxonomyMatrixTable() {
                           </span>
                           <strong className="font-semibold text-[#0F172A]">{track.name}</strong>
                         </div>
-                        <span className="text-xs text-[#475569]">{track.domain}</span>
+                        <span className="text-xs text-[#475569]">
+                          {track.domain}
+                          {track.rolloutTag ? ` · ${track.rolloutTag}` : ''}
+                        </span>
                       </div>
                     </td>
 

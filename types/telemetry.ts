@@ -59,6 +59,29 @@ export interface CoreDomain {
   generalTrackNum: string;
   expertTrackNum: string;
   arenaTrackNum: string;
+  rolloutStatus?: string;
+}
+
+export interface StagedRolloutPhase {
+  id: string;
+  phaseBadge: string;
+  dateWindow: string;
+  title: string;
+  statusLabel: string;
+  accent: 'cyan' | 'indigo' | 'amber' | 'emerald';
+  summary: string;
+  highlights: string[];
+}
+
+export interface EcosystemPortalBadge {
+  portalCode: string;
+  name: string;
+  statusBadge: string;
+  launchWindow: string;
+  accent: 'cyan' | 'emerald' | 'amber' | 'indigo';
+  description: string;
+  href?: string;
+  external?: boolean;
 }
 
 export interface SegmentRatingCap {
@@ -81,6 +104,7 @@ export interface TelemetryTrack {
   route: string;
   href: string;
   tierAccent: 'cyan' | 'violet' | 'emerald' | 'amber';
+  rolloutTag?: string;
 }
 
 export interface DynamicExpectationModel {

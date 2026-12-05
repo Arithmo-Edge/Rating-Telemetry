@@ -24,8 +24,20 @@ export const metadata: Metadata = {
 };
 
 export default function AcademyEloPage() {
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: '05. 20th Academy ELO: Dual-Layer Institutional Architecture (Track #20)',
+    url: `${SITE_META.canonicalBase}academy-elo/`,
+    description: ROUTES[4].description,
+  };
+
   return (
     <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-10 px-4 sm:px-6 py-8 sm:py-12">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       {/* 1. HERO & DUAL-HANDLE ISOLATION PROTOCOL (30% Midnight Navy Anchor) */}
       <section
         id="academy-hero"

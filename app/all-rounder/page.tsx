@@ -28,7 +28,7 @@ export default function AllRounderPage() {
     name: '03. Overall All-Rounder ELO & World Cup (Track #16)',
     url: `${SITE_META.canonicalBase}all-rounder/`,
     description:
-      'Track #16 Overall All-Rounder ELO starts at 300 (5 × 60 + 0 + 0) from the 5 Olympiad-weighted Arena ELOs (70% Expert / 30% General), plus 0.35 × Championship ELO and 0.50 × Member Academy ELO.',
+      'Track #16 Overall All-Rounder ELO starts at 300 (5 × 60 + 0 + 0) from the 5 Olympiad-weighted Arena ELOs (70% Expert / 30% General), plus 0.35 × Championship ELO and 0.50 × Member Academy ELO. Governs Portal #10 Arithmo Forge (launching Dec 20, 2026 for 5-pillar problem authoring) and Top 128 Annual World Cup.',
   };
 
   return (
@@ -84,7 +84,7 @@ export default function AllRounderPage() {
               metricLabel="TRACK #16 INITIAL SEED"
               title="Overall All-Rounder Composite"
               metricValue="300.0"
-              caption="Top 128 Year-End World Cup Cut · Portal #10 Gate at 1500+"
+              caption="Public Standings (#07) V1.0 Dec 16 · Portal #10 Forge Dec 20 (1500+)"
             />
           </div>
         </div>
@@ -163,7 +163,7 @@ export default function AllRounderPage() {
           <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-slate-50/75 p-5 transition-colors hover:border-emerald-300">
             <div className="flex items-center justify-between gap-2">
               <div className="font-mono text-xs font-semibold tracking-wider text-[#059669]">
-                PORTAL #10 (ARITHMO FORGE) AUTHORING GATE
+                PORTAL #10 (ARITHMO FORGE) · LAUNCHES DEC 20, 2026
               </div>
               <CardSparkVisual variant="shield" accent="emerald" />
             </div>
@@ -171,11 +171,13 @@ export default function AllRounderPage() {
               1500+ ELO · 6 Clean
             </div>
             <h3 className="font-display text-lg font-bold text-[#0F172A]">
-              Original Problem Authoring Unlock
+              5-Pillar Problem Authoring Unlock (Dec 20, 2026)
             </h3>
             <p className="text-sm leading-relaxed text-[#475569]">
-              Reaching 1500+ Overall All-Rounder ELO combined with 6 consecutive clean matches
-              unlocks the ability to submit original problems to Arithmo Forge (Portal #10).
+              Launching <strong className="text-[#0F172A]">Dec 20, 2026</strong> alongside Mixed
+              Expert Mode (TRK-10) ahead of major contests: reaching 1500+ Overall All-Rounder ELO
+              combined with 6 consecutive clean matches unlocks 5-pillar original problem authoring
+              on Arithmo Forge (Portal #10).
             </p>
           </div>
           <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-slate-50/75 p-5 transition-colors hover:border-sky-300">

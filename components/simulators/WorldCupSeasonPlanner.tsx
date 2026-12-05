@@ -5,7 +5,7 @@ import { Award, CheckCircle2, Compass, Target } from 'lucide-react';
 import { TelemetrySlider } from '@/components/ui/TelemetrySlider';
 
 const TARGET_BANDS = [
-  { id: 'forge', label: 'Portal #10 Forge Gate', target: 1500, desc: 'Requires 1500+ ELO + 6 consecutive clean matches' },
+  { id: 'forge', label: 'Portal #10 Forge Gate', target: 1500, desc: 'Launches Dec 20, 2026 (5-pillar authoring) · Requires 1500+ ELO + 6 consecutive clean matches' },
   { id: 'cutoff', label: 'World Cup #128 Cut-Off', target: 2250, desc: 'Projected year-end Top 128 direct qualification threshold' },
   { id: 'seed64', label: 'Top 64 Seed Bracket', target: 2393, desc: 'Upper half Annual World Cup seeding band' },
   { id: 'podium', label: 'Top 16 Main Event Pod', target: 2579, desc: 'Elite multi-arena + championship + academy mastery' },

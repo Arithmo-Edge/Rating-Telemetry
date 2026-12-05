@@ -19,12 +19,12 @@ export function ChampionshipFormatExplorer() {
       isAboveSeed,
       eventTitle:
         eventMode === 'national'
-          ? 'Saturday National / Seasonal Championships (21–22 Dec BdMO Warm-Up)'
+          ? 'Saturday National / Seasonal Championships (Dec 21–22 BdMO Special Warm-Up · Mixed #05 Only)'
           : 'Sunday Mega Contests (The Infinite Gauntlet)',
       auditSummary:
         eventMode === 'national'
-          ? 'Calibrates Frontend 0 against the invisible 500 System Expectation Seed over a solver’s first 6 championships.'
-          : 'High-volume Sunday Mega gauntlet paired with Gemini Total + 1 Forge audit checks for submitted problems.',
+          ? 'Throughout December 2026 only Mixed (#05) and custom seasonal contests operate; calibrates Frontend 0 against the invisible 500 System Expectation Seed over a solver’s first 6 championships.'
+          : 'High-volume Sunday Mega gauntlet paired with Gemini Total + 1 audits for Portal #10 Arithmo Forge (launching Dec 20, 2026 for 5-pillar problem authoring ahead of major contests).',
     };
   }, [champElo, eventMode]);
 
@@ -40,7 +40,7 @@ export function ChampionshipFormatExplorer() {
               : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-amber-300'
           }`}
         >
-          Saturday National &amp; BdMO Warm-Up
+          National &amp; Dec 21–22 BdMO Special Warm-Up
         </button>
         <button
           type="button"

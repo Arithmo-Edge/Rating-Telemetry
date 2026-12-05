@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     template: '%s | Arithmo-Edge',
   },
   description:
-    'Foundational enterprise architecture and real-time 20-ELO rating telemetry console for Arithmo-Edge, powered by Olympiad Edge. Explore all 20 deterministic ELO tracks including 70% Expert / 30% General weighted Arena ELOs (Seed 60), Track #16 Overall All-Rounder (Seed 300), Dynamic System Expectation, 500-Seed Championship calibration, Dual-Layer Academy ELO, and live Composite Simulator.',
+    'Foundational enterprise architecture and real-time 20-ELO rating telemetry console for Arithmo-Edge, powered by Olympiad Edge. Staged Rollout: V1.0 (Dec 16–19, 2026) launches Core Portal (#00), Public Standings (#07), and Mixed Olympiad (#05) General Mode (TRK-05, Seed 200); Dec 20 unlocks Expert Mode (TRK-10, Seed 0) & Arithmo Forge (#10); Dec 21–22 BdMO Special Warm-Up runs Mixed-only; Mid-Jan – Mar 2027 unlocks Arenas #01–#04 sequentially alongside 70/30 Arena ELOs (Seed 60) and Track #16 (Seed 300).',
   keywords: [
     'Arithmo-Edge',
     '20-ELO',
@@ -46,6 +46,8 @@ export const metadata: Metadata = {
     'Overall All-Rounder ELO',
     '500-Seed Championship',
     'Dual-Layer Academy ELO',
+    'Arithmo Forge Portal #10',
+    'BdMO Special Warm-Up Championship',
     'HQ Merit Ladder',
     'Anti-Farm Shield',
   ],
@@ -76,7 +78,7 @@ export const metadata: Metadata = {
     siteName: 'Arithmo-Edge Telemetry Hub',
     title: 'Arithmo-Edge: 20-ELO Rating Telemetry Hub | Olympiad Edge',
     description:
-      'Real-time 20-ELO Rating Telemetry Hub featuring 70% Expert / 30% General weighted Arena ELOs (Seed 60), Composite All-Rounder Simulator (Seed 300), Dynamic System Expectation Engine, 500-Seed Calibration, and Anti-Farm Shield powered by Olympiad Edge.',
+      'Real-time 20-ELO Rating Telemetry Hub featuring 70% Expert / 30% General weighted Arena ELOs (Seed 60) and Track #16 (Seed 300). V1.0 launches Dec 16–19 (#05 Mixed General, Portals #00/#07), unlocks Expert TRK-10 & Arithmo Forge #10 on Dec 20, hosts Dec 21–22 BdMO Special Warm-Up (Mixed-only), and unlocks #01–#04 sequentially Mid-Jan – Mar 2027.',
     url: SITE_META.canonicalBase,
   },
   twitter: {
@@ -84,7 +86,7 @@ export const metadata: Metadata = {
     creator: '@rayaantasnim',
     title: 'Arithmo-Edge: 20-ELO Rating Telemetry Hub | Olympiad Edge',
     description:
-      'Explore all 20 ELO tracks including 70% Expert / 30% General weighted Arena ELOs (Seed 60), Track #16 Overall All-Rounder (Seed 300), 500-Seed Championship calibration, Dual-Layer Academy ELO, 5-Tier HQ Merit Ladder, and Anti-Farm Shield.',
+      'Explore all 20 ELO tracks with 70/30 Arena ELOs (Seed 60), Track #16 (Seed 300), Dec 16–19 V1.0 (#05 General, #00/#07), Dec 20 Expert TRK-10 & Arithmo Forge #10, Dec 21–22 BdMO Special Warm-Up, and Mid-Jan – Mar 2027 #01–#04 sequential unlock.',
   },
 };
 

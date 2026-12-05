@@ -29,8 +29,20 @@ export const metadata: Metadata = {
 };
 
 export default function MeritEloPage() {
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: '06. Contribution ELO, HQ Merit Ladder & Anti-Farm Shield',
+    url: `${SITE_META.canonicalBase}merit-elo/`,
+    description: ROUTES[5].description,
+  };
+
   return (
     <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-10 px-4 sm:px-6 py-8 sm:py-12">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       {/* 1. HERO & TELEMETRY OVERVIEW (30% Midnight Navy Anchor) */}
       <section
         id="merit-hero"
@@ -140,18 +152,19 @@ export default function MeritEloPage() {
           <div className="flex flex-col gap-2.5 rounded-xl border border-slate-200 bg-slate-50/75 p-5 transition-colors hover:border-emerald-300">
             <div className="flex items-center justify-between gap-2">
               <div className="font-mono text-xs font-semibold tracking-wider text-[#059669]">
-                PORTAL #10 (ARITHMO FORGE)
+                PORTAL #10 (ARITHMO FORGE) · LAUNCHES DEC 20, 2026
               </div>
               <CardSparkVisual variant="orbit" accent="emerald" />
             </div>
-            <div className="font-mono text-2xl font-bold text-[#059669]">Dynamic ELO</div>
+            <div className="font-mono text-2xl font-bold text-[#059669]">Dynamic ELO · 5-Pillar</div>
             <h3 className="font-display text-lg font-bold text-[#0F172A]">
-              Approved &amp; Audited Problems
+              Approved &amp; Audited 5-Pillar Problems
             </h3>
             <p className="text-sm leading-relaxed text-[#475569]">
-              Submitting approved &amp; audited problems to Portal #10 (Arithmo Forge) awards
-              dynamic Contribution ELO scaled by problem difficulty. If Gemini invalidates a
-              submitted problem during the Sunday Mega{' '}
+              Launching <strong className="text-[#0F172A]">Dec 20, 2026</strong> alongside Mixed
+              Expert Mode (TRK-10) ahead of major contests: submitting approved &amp; audited
+              5-pillar problems to Portal #10 (Arithmo Forge) awards dynamic Contribution ELO scaled
+              by difficulty. If Gemini invalidates a submitted problem during the Sunday Mega{' '}
               <span className="font-mono font-semibold text-[#D97706]">Total + 1</span> audit, a
               minor Contribution ELO deduction is applied.
             </p>

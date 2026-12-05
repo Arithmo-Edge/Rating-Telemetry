@@ -22,8 +22,33 @@ export const metadata: Metadata = {
 };
 
 export default function ChampionshipEloPage() {
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: '04. Championship ELO & 500-Seed Calibration (Track #17)',
+    url: `${SITE_META.canonicalBase}championship-elo/`,
+    description: ROUTES[3].description,
+    mainEntity: {
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'Which championship formats operate in December 2026 under the staged rollout?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Throughout all of December 2026—including the Dec 21–22 BdMO Special Warm-Up Championship—only Mixed Mathematical Olympiad (#05) and custom seasonal contests operate, backed by Portal #10 Arithmo Forge 5-pillar problem authoring launching Dec 20, 2026. Single-domain arenas #01–#04 unlock sequentially Mid-January – March 2027.',
+          },
+        },
+      ],
+    },
+  };
+
   return (
     <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-10 px-4 sm:px-6 py-8 sm:py-12">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       {/* 1. HERO & TELEMETRY OVERVIEW (30% Midnight Navy Anchor) */}
       <section
         id="champ-hero"
@@ -85,13 +110,16 @@ export default function ChampionshipEloPage() {
               <CardSparkVisual variant="layers" accent="amber" />
             </div>
             <h3 className="font-display text-lg font-bold text-white">
-              National Championships &amp; Sunday Mega Contests
+              December Mixed &amp; Custom Seasonal Championships + Sunday Mega
             </h3>
             <p className="text-sm leading-relaxed text-slate-300">
-              Governs Saturday National &amp; Seasonal Championships (such as the{' '}
-              <strong className="text-white">21–22 December BdMO Warm-Up Championship</strong>) and
-              periodic Sunday Mega Contests (such as{' '}
-              <strong className="text-white">The Infinite Gauntlet</strong>).
+              Governs Saturday National &amp; Seasonal Championships (including the{' '}
+              <strong className="text-white">Dec 21–22, 2026 BdMO Special Warm-Up Championship</strong>)
+              and periodic Sunday Mega Contests (<strong className="text-white">The Infinite Gauntlet</strong>).
+              Throughout December 2026, only{' '}
+              <strong className="text-cyan-300">Mixed Olympiad (#05)</strong> and custom seasonal
+              contests operate, powered ahead of major contests by{' '}
+              <strong className="text-emerald-300">Arithmo Forge (Portal #10, Dec 20 launch)</strong>.
             </p>
           </div>
           <div className="flex flex-col gap-2.5 rounded-xl border border-white/12 bg-white/[0.05] p-5 transition-colors hover:border-amber-400/50">
@@ -184,12 +212,12 @@ export default function ChampionshipEloPage() {
         <TelemetrySectionBanner
           imageKey="hero"
           eyebrow="SECTION 03 · NATIONAL & SUNDAY MEGA SIMULATOR"
-          caption="BdMO Warm-Up Championship, The Infinite Gauntlet & 0.35× Track #16 Cross-Feed"
+          caption="Dec 21–22 BdMO Special Warm-Up Championship (Mixed #05), Infinite Gauntlet & 0.35× Feed"
         />
         <SectionHeading
           id="championship-formats"
           title="National Championship & Sunday Mega Format Simulator"
-          lead="Compare Saturday National Championships against Sunday Mega Contests (The Infinite Gauntlet) and preview live Track #16 cross-feeds alongside Sunday Mega Total + 1 audit readiness."
+          lead="Compare Saturday National & Seasonal Championships (December Mixed #05 & custom seasonal rounds including the Dec 21–22 BdMO Special Warm-Up Championship) against Sunday Mega Contests and Dec 20 Portal #10 Arithmo Forge authoring audits."
         />
         <ChampionshipFormatExplorer />
       </section>

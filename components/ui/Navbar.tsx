@@ -22,10 +22,12 @@ import {
   CONTRIBUTION_RANK_TIERS,
   CORE_ARENA_RANK_BANDS,
   DYNAMIC_EXPECTATION_MODELS,
+  ECOSYSTEM_PORTAL_STATUSES,
   HQ_MERIT_LADDER,
   ROUTES,
   SHADOW_BOTS,
   SITE_META,
+  STAGED_ROLLOUT_PHASES,
   TWENTY_ELO_TRACKS,
 } from '@/data/telemetry-registry';
 import { BrandEmblem } from '@/components/ui/BrandEmblem';
@@ -129,6 +131,18 @@ export function Navbar() {
         subtitle: '12 Shadow Bots (Spark BOT 380 to Apex BOT 3140) · Zero Pay-to-Win Guarantee',
         href: '/merit-elo#anti-farm-tester',
       },
+      ...STAGED_ROLLOUT_PHASES.map((phase) => ({
+        kind: phase.dateWindow,
+        title: `${phase.title} (${phase.statusLabel})`,
+        subtitle: phase.summary,
+        href: '/#portal-directory',
+      })),
+      ...ECOSYSTEM_PORTAL_STATUSES.map((portal) => ({
+        kind: portal.portalCode,
+        title: `${portal.name} · ${portal.statusBadge}`,
+        subtitle: portal.description,
+        href: portal.href || '/',
+      })),
       ...DYNAMIC_EXPECTATION_MODELS.map((m) => ({
         kind: 'Expectation',
         title: `${m.scope}: ${m.formula}`,

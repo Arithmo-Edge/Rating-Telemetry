@@ -81,6 +81,10 @@ const FAQS = [
     q: 'Why are General Mode and Expert Mode ratings settled on different clocks?',
     a: 'General Mode (#01–#05) settles gradually between T+30m and T+3h to allow a 3-hour Answer-Key appeal window, whereas Expert Mode (#06–#10) uses a 0–7 proof rubric and settles at T+12h after a 6-hour "Find the Flaw" room hacking phase plus 6-hour server & appeal arbitration.',
   },
+  {
+    q: 'How does the Staged Rollout Architecture (Dec 2026 – March 2027) unlock arenas and portals?',
+    a: 'Dec 16–19, 2026 (V1.0) launches Core Portal (#00), Public Standings (#07), and #05 Mixed Mathematical Olympiad in General Mode only (TRK-05, Seed 200) alongside 2–10p Arena Duels (1–120m), 15-min URL Direct Rival challenges, and 12 Shadow Bots. On Dec 20, 2026, Mixed Expert Mode (TRK-10, Seed 0) activates the full 70/30 Arena ELO alongside Arithmo Forge (Portal #10) for 5-pillar problem authoring. Throughout December 2026 (including the Dec 21–22 BdMO Special Warm-Up Championship), only Mixed (#05) and custom seasonal contests operate. Starting Mid-January – March 2027, Arenas #01–#04 (#01 Number Theory, #02 Algebra, #03 Geometry, #04 Combinatorics) unlock one by one over a 2-month rollout window.',
+  },
 ];
 
 export function GovernanceAndFaqSection() {

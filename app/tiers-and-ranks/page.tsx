@@ -34,7 +34,7 @@ export default function TiersAndRanksPage() {
     name: '07. ELO Tiers & Mathematical Rank Matrix',
     url: `${SITE_META.canonicalBase}tiers-and-ranks/`,
     description:
-      'Complete canonical 20-track rank taxonomy: 60 Core Olympiad Arena titles governed by Arena Rank ELO = (0.70 × Expert ELO) + (0.30 × General ELO) (Seed 60), Track #16 Overall All-Rounder (Seed 300), plus Tracks #17–#20.',
+      'Complete canonical 20-track rank taxonomy: 60 Core Olympiad Arena titles governed by Arena Rank ELO = (0.70 × Expert ELO) + (0.30 × General ELO) (Seed 60), Track #16 Overall All-Rounder (Seed 300), Portal #10 Arithmo Forge (Dec 20, 2026 launch), and staged rollout from Dec 16–19 #05 Mixed General to Mid-Jan – Mar 2027 sequential unlock of #01–#04.',
   };
 
   return (
