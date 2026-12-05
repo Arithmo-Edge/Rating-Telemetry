@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     template: '%s | Arithmo-Edge',
   },
   description:
-    'Foundational enterprise architecture and real-time 20-ELO rating telemetry console for Arithmo-Edge, powered by Olympiad Edge. Explore all 20 deterministic ELO tracks including 70% Expert / 30% General weighted Arena ELOs (Seed 60), Dynamic System Expectation, 500-Seed Championship calibration, Dual-Layer Academy ELO, and live Composite Simulator.',
+    'Foundational enterprise architecture and real-time 20-ELO rating telemetry console for Arithmo-Edge, powered by Olympiad Edge. Explore all 20 deterministic ELO tracks including 70% Expert / 30% General weighted Arena ELOs (Seed 60), Track #16 Overall All-Rounder (Seed 300), Dynamic System Expectation, 500-Seed Championship calibration, Dual-Layer Academy ELO, and live Composite Simulator.',
   keywords: [
     'Arithmo-Edge',
     '20-ELO',
@@ -84,7 +84,7 @@ export const metadata: Metadata = {
     creator: '@rayaantasnim',
     title: 'Arithmo-Edge: 20-ELO Rating Telemetry Hub | Olympiad Edge',
     description:
-      'Explore all 20 ELO tracks including 70% Expert / 30% General weighted Arena ELOs (Seed 60), 500-Seed Championship calibration, Dual-Layer Academy ELO, 5-Tier HQ Merit Ladder, and Anti-Farm Shield.',
+      'Explore all 20 ELO tracks including 70% Expert / 30% General weighted Arena ELOs (Seed 60), Track #16 Overall All-Rounder (Seed 300), 500-Seed Championship calibration, Dual-Layer Academy ELO, 5-Tier HQ Merit Ladder, and Anti-Farm Shield.',
   },
 };
 

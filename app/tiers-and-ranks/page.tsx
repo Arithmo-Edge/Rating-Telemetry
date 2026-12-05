@@ -34,7 +34,7 @@ export default function TiersAndRanksPage() {
     name: '07. ELO Tiers & Mathematical Rank Matrix',
     url: `${SITE_META.canonicalBase}tiers-and-ranks/`,
     description:
-      'Complete canonical 20-track rank taxonomy: 60 Core Olympiad Arena titles governed by Arena Rank ELO = (0.70 × Expert ELO) + (0.30 × General ELO) (Seed 60), plus Tracks #16–#20.',
+      'Complete canonical 20-track rank taxonomy: 60 Core Olympiad Arena titles governed by Arena Rank ELO = (0.70 × Expert ELO) + (0.30 × General ELO) (Seed 60), Track #16 Overall All-Rounder (Seed 300), plus Tracks #17–#20.',
   };
 
   return (
