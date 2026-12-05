@@ -452,7 +452,7 @@ export const HOME_SIMULATOR_ARENAS = [
 export const HOME_SIMULATOR_PRESETS = [
   { id: 'baseline', label: 'Seed Baseline', gen: 200, exp: 0, champ: 500, academy: 340 },
   { id: 'forge', label: '1500+ Forge Preset', gen: 360, exp: 160, champ: 620, academy: 460 },
-  { id: 'worldcup', label: 'Top 128 World Cup', gen: 520, exp: 310, champ: 880, academy: 640 },
+  { id: 'worldcup', label: 'Top 128 World Cup', gen: 520, exp: 400, champ: 880, academy: 640 },
 ] as const;
 
 export const ALL_ROUNDER_ARENA_INPUTS = [

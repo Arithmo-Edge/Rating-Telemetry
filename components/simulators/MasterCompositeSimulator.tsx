@@ -404,7 +404,16 @@ export function MasterCompositeSimulator() {
         {/* World Cup Readiness (Spans full row on md+ so 0-orphan balance) */}
         <div className="md:col-span-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-colors hover:border-sky-300">
           <div className="flex items-center gap-3">
-            <CardSparkVisual variant="shield" accent={result.forgeEligible ? 'cyan' : 'amber'} />
+            <CardSparkVisual
+              variant="shield"
+              accent={
+                result.overallAllRounder >= 2250
+                  ? 'emerald'
+                  : result.forgeEligible
+                    ? 'cyan'
+                    : 'amber'
+              }
+            />
             <div className="flex flex-col gap-0.5">
               <div className="font-mono text-xs font-semibold tracking-wider text-[#0284C7]">
                 WORLD CUP READINESS
@@ -416,10 +425,18 @@ export function MasterCompositeSimulator() {
           </div>
           <div
             className={`font-mono text-2xl sm:text-3xl font-bold tabular-nums whitespace-nowrap ${
-              result.forgeEligible ? 'text-[#0284C7]' : 'text-[#D97706]'
+              result.overallAllRounder >= 2250
+                ? 'text-[#059669]'
+                : result.forgeEligible
+                  ? 'text-[#0284C7]'
+                  : 'text-[#D97706]'
             }`}
           >
-            {result.forgeEligible ? 'Contending' : 'Top 128 Cut'}
+            {result.overallAllRounder >= 2250
+              ? 'Top 128 Qualified'
+              : result.forgeEligible
+                ? 'Contending'
+                : 'Top 128 Cut'}
           </div>
         </div>
       </div>
