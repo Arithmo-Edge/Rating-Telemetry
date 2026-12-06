@@ -24,7 +24,9 @@ export function HqMeritLadderTracker() {
             VISUAL 5-TIER HQ MERIT PROGRESSION TRACKER
           </div>
           <p className="text-xs text-[#475569]">
-            Explore post-induction HQ progression starting strictly at 100 with zero backdated ELO
+            HQ Staff Only (No TRK-18 · HQ contributions credit TRK-19 directly) · Non-monotonic:
+            system slashes apply for abuse/poor setting; ONLY Prime Sovereign promotes, demotes, or
+            expels
           </p>
         </div>
         <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 font-mono text-xs font-semibold text-[#4F46E5]">
@@ -36,7 +38,7 @@ export function HqMeritLadderTracker() {
       <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
         <TelemetrySlider
           id="hq-elo-tracker"
-          label="Simulated Post-Induction HQ ELO (Starts at 100)"
+          label="Simulated Dynamic HQ Merit ELO (Inducted Seed 100 · Non-Monotonic)"
           value={hqElo}
           min={100}
           max={1200}

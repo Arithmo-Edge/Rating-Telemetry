@@ -21,12 +21,12 @@ interface BenchmarkStanding {
 }
 
 const WORLD_CUP_CUTOFF_BENCHMARKS: BenchmarkStanding[] = [
-  { id: 'wc-1', handle: '@euler-vanguard', arenas: 2040, champFeed: 294.0, academyFeed: 245.0, total: 2579.0 },
-  { id: 'wc-2', handle: '@diophantine-edge', arenas: 1910, champFeed: 273.0, academyFeed: 210.0, total: 2393.0 },
-  { id: 'wc-3', handle: '@p-adic-sentinel', arenas: 1840, champFeed: 245.0, academyFeed: 190.0, total: 2275.0 },
-  { id: 'wc-4', handle: '@combinatorial-pulse', arenas: 1815, champFeed: 238.0, academyFeed: 197.0, total: 2250.0 },
-  { id: 'wc-5', handle: '@euclidean-spark', arenas: 1580, champFeed: 189.0, academyFeed: 165.0, total: 1934.0 },
-  { id: 'wc-6', handle: '@olympiad-contender', arenas: 1210, champFeed: 154.0, academyFeed: 136.0, total: 1500.0 },
+  { id: 'wc-1', handle: '@euler-vanguard', arenas: 2219.0, champFeed: 63.0, academyFeed: 57.0, total: 2579.0 },
+  { id: 'wc-2', handle: '@diophantine-edge', arenas: 2048.0, champFeed: 58.5, academyFeed: 46.5, total: 2393.0 },
+  { id: 'wc-3', handle: '@p-adic-sentinel', arenas: 1939.0, champFeed: 52.5, academyFeed: 43.5, total: 2275.0 },
+  { id: 'wc-4', handle: '@combinatorial-pulse', arenas: 1914.0, champFeed: 51.0, academyFeed: 45.0, total: 2250.0 },
+  { id: 'wc-5', handle: '@euclidean-spark', arenas: 1617.5, champFeed: 40.5, academyFeed: 36.0, total: 1934.0 },
+  { id: 'wc-6', handle: '@olympiad-contender', arenas: 1200.0, champFeed: 33.0, academyFeed: 27.0, total: 1500.0 },
 ];
 
 export function AllRounderCalculator() {
@@ -35,6 +35,7 @@ export function AllRounderCalculator() {
   );
   const [champ, setChamp] = useState<number>(0);
   const [academy, setAcademy] = useState<number>(0);
+  const [academyActive, setAcademyActive] = useState<boolean>(true);
   const [cleanMatches, setCleanMatches] = useState<number>(0);
 
   const res = useMemo(
@@ -43,21 +44,23 @@ export function AllRounderCalculator() {
         arenaElos: arenaValues,
         championshipElo: champ,
         memberAcademyElo: academy,
+        academyActive,
         cleanMatches,
       }),
-    [arenaValues, champ, academy, cleanMatches],
+    [arenaValues, champ, academy, academyActive, cleanMatches],
   );
 
   const missingParts: string[] = [];
   if (!res.forgeEloMet) {
-    missingParts.push(`${(1500 - res.overallAllRounder).toFixed(1)} ELO needed for 1500+`);
+    missingParts.push(`${(1500 - res.overallAllRounder).toFixed(2)} ELO needed for 1500+`);
   }
   if (!res.forgeCleanMet) {
     missingParts.push(`${6 - cleanMatches} more consecutive clean matches needed`);
   }
 
   const totalDenominator = Math.max(1, res.overallAllRounder);
-  const arenaPct = (res.arenaSum / totalDenominator) * 100;
+  const seedPct = (res.baseSeed / totalDenominator) * 100;
+  const arenaPct = (res.rmsComponent / totalDenominator) * 100;
   const champPct = (res.champContrib / totalDenominator) * 100;
   const academyPct = (res.academyContrib / totalDenominator) * 100;
 
@@ -65,7 +68,7 @@ export function AllRounderCalculator() {
     const userRow: BenchmarkStanding = {
       id: 'wc-you',
       handle: '@you (Simulated Profile)',
-      arenas: res.arenaSum,
+      arenas: res.rmsComponent,
       champFeed: res.champContrib,
       academyFeed: res.academyContrib,
       total: res.overallAllRounder,
@@ -92,6 +95,7 @@ export function AllRounderCalculator() {
     setArenaValues(ALL_ROUNDER_ARENA_INPUTS.map((a) => a.defaultVal));
     setChamp(0);
     setAcademy(0);
+    setAcademyActive(true);
     setCleanMatches(0);
   };
 
@@ -103,19 +107,19 @@ export function AllRounderCalculator() {
           onClick={handleReset}
           className="min-h-[38px] max-[480px]:w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-sky-400 hover:bg-sky-50 hover:text-sky-800 cursor-pointer whitespace-nowrap"
         >
-          Reset Initial State (300)
+          Reset Initial State (240.00)
         </button>
       </div>
 
       <FormulaBox
-        formula="Overall All-Rounder ELO = Σ (i=1 to 5) [Arena ELO_i] + (0.35 × Championship ELO) + (0.50 × Member Academy ELO)"
-        copyText="Overall All-Rounder ELO = Sum(i=1 to 5)[Arena ELO_i] + (0.35 * Championship ELO) + (0.50 * Member Academy ELO)"
+        formula="TRK-16 = round(240 + sqrt(sum(max(0, Arena_ELO_i - 60)^2 for i in 1..5) / 5) + 0.075 * (Championship_ELO + Active_Member_Academy_ELO), 2)"
+        copyText="TRK-16 = round(240 + sqrt(sum(max(0, Arena_ELO_i - 60)^2 for i in 1..5) / 5) + 0.075 * (Championship_ELO + Active_Member_Academy_ELO), 2)"
         copyLabel="Copied to clipboard"
         accent="cyan"
       >
         <span>
-          Overall All-Rounder ELO = Σ (i=1 to 5) [Arena ELO<sub>i</sub>] + (0.35 × Championship
-          ELO) + (0.50 × Member Academy ELO)
+          TRK-16 = round(240 + √(Σ<sub>i=1..5</sub> max(0, Arena_ELO<sub>i</sub> − 60)² / 5) + 0.075 ×
+          (Championship ELO + Active Member Academy ELO), 2)
         </span>
       </FormulaBox>
 
@@ -124,12 +128,12 @@ export function AllRounderCalculator() {
         <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-colors hover:border-sky-300">
           <div className="flex items-center justify-between gap-2">
             <div className="font-mono text-xs font-semibold tracking-wider text-[#0284C7]">
-              LIVE OUTPUT · TRACK #16
+              LIVE OUTPUT · TRACK #16 (SEED 240.00)
             </div>
             <CardSparkVisual variant="orbit" accent="cyan" />
           </div>
           <div className="font-mono text-4xl font-bold text-[#0284C7] tabular-nums">
-            {res.overallAllRounder.toFixed(1)}
+            {res.overallAllRounder.toFixed(2)}
           </div>
 
           {/* Composite Weight Contribution Bar */}
@@ -139,37 +143,43 @@ export function AllRounderCalculator() {
               className="flex h-3 w-full overflow-hidden rounded-full bg-slate-200"
             >
               <div
+                className="h-full bg-slate-500 transition-all duration-300"
+                style={{ width: `${seedPct}%` }}
+                title="Base Seed: 240.00"
+              />
+              <div
                 className="h-full bg-[#0284C7] transition-all duration-300"
                 style={{ width: `${arenaPct}%` }}
-                title={`5 Arenas Sum: ${res.arenaSum.toFixed(1)}`}
+                title={`5-Arena RMS Gain: ${res.rmsComponent.toFixed(2)}`}
               />
               <div
                 className="h-full bg-[#D97706] transition-all duration-300"
                 style={{ width: `${champPct}%` }}
-                title={`0.35 × Champ: ${res.champContrib.toFixed(1)}`}
+                title={`0.075 × Champ: ${res.champContrib.toFixed(2)}`}
               />
               <div
                 className="h-full bg-[#4F46E5] transition-all duration-300"
                 style={{ width: `${academyPct}%` }}
-                title={`0.50 × Academy: ${res.academyContrib.toFixed(1)}`}
+                title={`0.075 × Active Academy: ${res.academyContrib.toFixed(2)}`}
               />
             </div>
             <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] font-semibold tabular-nums">
+              <span className="text-slate-600">Seed: 240.00</span>
               <span className="text-[#0284C7]">
-                Arenas: {res.arenaSum.toFixed(1)} ({arenaPct.toFixed(0)}%)
+                RMS: +{res.rmsComponent.toFixed(2)} ({arenaPct.toFixed(0)}%)
               </span>
               <span className="text-[#D97706]">
-                0.35×Champ: +{res.champContrib.toFixed(1)} ({champPct.toFixed(0)}%)
+                0.075×Champ: +{res.champContrib.toFixed(2)}
               </span>
               <span className="text-[#4F46E5]">
-                0.50×Acad: +{res.academyContrib.toFixed(1)} ({academyPct.toFixed(0)}%)
+                0.075×Acad: +{res.academyContrib.toFixed(2)}
               </span>
             </div>
           </div>
 
           <div className="rounded-lg border border-indigo-200 bg-indigo-50/70 px-3.5 py-2.5 font-mono text-xs font-semibold text-indigo-950 tabular-nums">
-            {res.arenaSum.toFixed(1)} + (0.35 × {champ} = {res.champContrib.toFixed(1)}) + (0.50 ×{' '}
-            {academy} = {res.academyContrib.toFixed(1)}) = {res.overallAllRounder.toFixed(1)}
+            240.00 + {res.rmsComponent.toFixed(2)} + (0.075 × {champ} = {res.champContrib.toFixed(2)}) + (0.075 ×{' '}
+            {academyActive ? academy : 0} = {res.academyContrib.toFixed(2)}) = {res.overallAllRounder.toFixed(2)}
           </div>
         </div>
 
@@ -228,13 +238,13 @@ export function AllRounderCalculator() {
         <div className="flex flex-col gap-2.5 rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-colors hover:border-sky-300">
           <TelemetrySlider
             id="ar-champ-num"
-            label="Championship ELO (Track #17 · × 0.35)"
+            label="Championship ELO (Track #17 · × 0.075)"
             value={champ}
             min={0}
             max={2000}
             maxInput={5000}
             step={10}
-            badgeText={`+${res.champContrib.toFixed(1)}`}
+            badgeText={`+${res.champContrib.toFixed(2)}`}
             valueAccentClass="text-[#D97706]"
             onChange={setChamp}
           />
@@ -244,16 +254,31 @@ export function AllRounderCalculator() {
         <div className="flex flex-col gap-2.5 rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-colors hover:border-sky-300">
           <TelemetrySlider
             id="ar-acad-num"
-            label="Member Academy ELO (Track #20 · × 0.50)"
+            label="Member Academy ELO (Track #20 · × 0.075 active)"
             value={academy}
             min={0}
             max={2000}
             maxInput={5000}
             step={10}
-            badgeText={`+${res.academyContrib.toFixed(1)}`}
+            badgeText={academyActive ? `+${res.academyContrib.toFixed(2)}` : 'Frozen (+0.00)'}
             valueAccentClass="text-[#4F46E5]"
             onChange={setAcademy}
           />
+          <div className="flex items-center justify-between gap-2 pt-1 font-mono text-[11px]">
+            <span className="text-slate-500">Contributes 0.075× ONLY while active</span>
+            <button
+              type="button"
+              onClick={() => setAcademyActive((v) => !v)}
+              aria-pressed={academyActive}
+              className={`rounded-md border px-2 py-0.5 font-semibold cursor-pointer ${
+                academyActive
+                  ? 'border-emerald-300 bg-emerald-50 text-emerald-700'
+                  : 'border-amber-300 bg-amber-50 text-amber-800'
+              }`}
+            >
+              {academyActive ? 'Active' : 'Left / Removed (Frozen)'}
+            </button>
+          </div>
         </div>
 
         {/* Consecutive Clean Matches */}
@@ -311,13 +336,13 @@ export function AllRounderCalculator() {
                   Competitor Handle
                 </th>
                 <th className="border-b border-slate-700 bg-slate-900 px-4 py-3 text-right whitespace-nowrap">
-                  5 Arenas Sum
+                  5-Arena RMS Gain
                 </th>
                 <th className="border-b border-slate-700 bg-slate-900 px-4 py-3 text-right whitespace-nowrap">
-                  0.35×Champ
+                  0.075×Champ
                 </th>
                 <th className="border-b border-slate-700 bg-slate-900 px-4 py-3 text-right whitespace-nowrap">
-                  0.50×Academy
+                  0.075×Acad
                 </th>
                 <th className="border-b border-slate-700 bg-slate-900 px-4 py-3 text-right whitespace-nowrap">
                   Track #16 Total
@@ -377,20 +402,20 @@ export function AllRounderCalculator() {
 
                         <div className="grid grid-cols-2 gap-2 rounded-lg border border-slate-200/80 bg-white/80 p-3 font-mono text-xs tabular-nums">
                           <div className="flex flex-col">
-                            <span className="text-[10px] uppercase text-slate-500">5 Arenas Sum</span>
-                            <strong className="text-[#475569]">{row.arenas.toFixed(1)}</strong>
+                            <span className="text-[10px] uppercase text-slate-500">5-Arena RMS Gain</span>
+                            <strong className="text-[#475569]">{row.arenas.toFixed(2)}</strong>
                           </div>
                           <div className="flex flex-col text-right">
                             <span className="text-[10px] uppercase text-slate-500">Track #16 Total</span>
-                            <strong className="text-[#0284C7]">{row.total.toFixed(1)}</strong>
+                            <strong className="text-[#0284C7]">{row.total.toFixed(2)}</strong>
                           </div>
                           <div className="flex flex-col">
-                            <span className="text-[10px] uppercase text-slate-500">0.35×Champ</span>
-                            <strong className="text-[#D97706]">+{row.champFeed.toFixed(1)}</strong>
+                            <span className="text-[10px] uppercase text-slate-500">0.075×Champ</span>
+                            <strong className="text-[#D97706]">+{row.champFeed.toFixed(2)}</strong>
                           </div>
                           <div className="flex flex-col text-right">
-                            <span className="text-[10px] uppercase text-slate-500">0.50×Academy</span>
-                            <strong className="text-[#4F46E5]">+{row.academyFeed.toFixed(1)}</strong>
+                            <span className="text-[10px] uppercase text-slate-500">0.075×Acad</span>
+                            <strong className="text-[#4F46E5]">+{row.academyFeed.toFixed(2)}</strong>
                           </div>
                         </div>
                       </div>
@@ -410,16 +435,16 @@ export function AllRounderCalculator() {
                       )}
                     </td>
                     <td className="hidden md:table-cell border-b border-slate-100 px-4 py-3 text-right font-mono tabular-nums text-[#475569]">
-                      {row.arenas.toFixed(1)}
+                      {row.arenas.toFixed(2)}
                     </td>
                     <td className="hidden md:table-cell border-b border-slate-100 px-4 py-3 text-right font-mono tabular-nums text-[#D97706]">
-                      +{row.champFeed.toFixed(1)}
+                      +{row.champFeed.toFixed(2)}
                     </td>
                     <td className="hidden md:table-cell border-b border-slate-100 px-4 py-3 text-right font-mono tabular-nums text-[#4F46E5]">
-                      +{row.academyFeed.toFixed(1)}
+                      +{row.academyFeed.toFixed(2)}
                     </td>
                     <td className="hidden md:table-cell border-b border-slate-100 px-4 py-3 text-right font-mono font-bold tabular-nums text-[#0284C7]">
-                      {row.total.toFixed(1)}
+                      {row.total.toFixed(2)}
                     </td>
                     <td className="hidden md:table-cell border-b border-slate-100 px-4 py-3 text-right whitespace-nowrap">
                       <span

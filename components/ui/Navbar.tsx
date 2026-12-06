@@ -98,29 +98,29 @@ export function Navbar() {
       })),
       {
         kind: 'Formula',
-        title: 'Domain Arena ELO = (0.70 × Expert ELO) + (0.30 × General ELO)',
-        subtitle: 'Tracks #11–#15 · Initial State: (0.70 × 0) + (0.30 × 200) = 60',
+        title: 'Domain Arena Weighted (70/30) = Math.round((0.70 × Expert ELO) + (0.30 × General ELO))',
+        subtitle: 'Tracks #11–#15 · Initial State: round(0.70 × 0 + 0.30 × 200) = 60',
         href: '/core-arenas#three-tier-breakdown',
       },
       {
         kind: 'Formula',
         title:
-          'Overall All-Rounder ELO = Sum(5 Arenas) + (0.35 × Championship) + (0.50 × Member Academy)',
+          'TRK-16 = round(240 + RMS(Arena_ELO_i - 60) + 0.075 × (Championship + Active Member Academy), 2)',
         subtitle:
-          'Track #16 · Starts at 300 · Portal #10 (1500+ & 6 clean matches) & Top 128 World Cup',
+          'Track #16 · Starts at 240.00 · Portal #10 (1500+ & 6 clean matches) & Top 128 World Cup',
         href: '/all-rounder#all-rounder-calculator',
       },
       {
         kind: 'Formula',
         title: 'Group Academy ELO = Avg(Top 50% Roster) + Group Clash + Top 3 Members',
         subtitle:
-          'Track #20 · Rising Guild (<=5,499), Premier League (<=8,999), Sovereign Citadel (Unlimited)',
+          'Track #20 (Non-Monotonic) · Active Member Academy feeds 0.075× to TRK-16 (freezes on exit)',
         href: '/academy-elo#group-academy-layer',
       },
       {
         kind: 'Rule',
-        title: '500-Seed Championship Calibration Curve',
-        subtitle: `Frontend 0 vs Invisible 500 Seed · ${CHAMPIONSHIP_CALIBRATION_CURVE.map(
+        title: 'Championship ELO Seed 0 · 500-Baseline First 6 Contests',
+        subtitle: `Actual Seed 0 w/ 500-Baseline 6-Contest Calibration · ${CHAMPIONSHIP_CALIBRATION_CURVE.map(
           (p) => `${p.label}: ${p.displayElo}`,
         ).join(' → ')}`,
         href: '/championship-elo#calibration-curve',
@@ -164,7 +164,7 @@ export function Navbar() {
       ...CORE_ARENA_RANK_BANDS.map((band) => ({
         kind: `Arena ${band.band}`,
         title: `${band.nt} · ${band.alg} · ${band.geo} · ${band.comb} · ${band.mixed}`,
-        subtitle: `Arena Rank ELO = (0.70 × Expert) + (0.30 × General) · ${band.significance}`,
+        subtitle: `Arena Weighted (70/30) = Math.round((0.70 × Expert) + (0.30 × General)) · ${band.significance}`,
         href: '/tiers-and-ranks#core-arenas-ranks',
       })),
       ...ALL_ROUNDER_RANK_TIERS.map((tier) => ({
@@ -480,7 +480,7 @@ export function Navbar() {
                   aria-activedescendant={
                     filteredItems[activeIndex] ? `palette-item-${activeIndex}` : undefined
                   }
-                  placeholder="Filter 6 routes & 20 tracks (TRK-01..TRK-20, formulas, domains)..."
+                  placeholder="Filter 7 routes & 20 tracks (TRK-01..TRK-20, formulas, domains)..."
                   className="w-full bg-transparent text-sm text-white placeholder:text-slate-400 focus:outline-none"
                 />
                 <button
@@ -540,7 +540,7 @@ export function Navbar() {
 
               <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-[#0F172A] px-4 py-2 font-mono text-[11px] text-slate-400">
                 <span>↑/↓ Navigate · Enter Open · Esc Close</span>
-                <span>20 Tracks · 6 Routes · 12 Shadow Bots</span>
+                <span>20 Tracks · 7 Routes · 12 Shadow Bots</span>
               </div>
             </div>
           </div>,

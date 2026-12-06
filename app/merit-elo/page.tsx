@@ -108,8 +108,8 @@ export default function MeritEloPage() {
         />
         <SectionHeading
           id="contribution-elo"
-          title="Track #18 · Contribution ELO (Starts at 0)"
-          lead="Measures academic and community contributions by non-HQ solvers across blogging, study guide authoring, problem creation, and academy participation."
+          title="Track #18 · Contribution ELO (General Members Only · Non-Monotonic · Seed 0)"
+          lead="General-members-only academic and community merit (mutually exclusive with Track #19 HQ Staff). Non-monotonic: during contests/hack phases 'Find the Flaw' hacks affect contest points, and post-contest outcomes increase TRK-18 on valid hacks and decrease it on failed hacks without triggering Blackhole flags."
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -163,10 +163,9 @@ export default function MeritEloPage() {
             <p className="text-sm leading-relaxed text-[#475569]">
               Launching <strong className="text-[#0F172A]">Dec 20, 2026</strong> alongside Mixed
               Expert Mode (TRK-10) ahead of major contests: submitting approved &amp; audited
-              5-pillar problems to Portal #10 (Arithmo Forge) awards dynamic Contribution ELO scaled
-              by difficulty. If Gemini invalidates a submitted problem during the Sunday Mega{' '}
-              <span className="font-mono font-semibold text-[#D97706]">Total + 1</span> audit, a
-              minor Contribution ELO deduction is applied.
+              5-pillar problems to Portal #10 (Arithmo Forge) awards dynamic Contribution ELO.
+              Find-the-Flaw hacks alter contest points during contests and shift TRK-18 post-contest
+              (+ on valid hacks, − on failed hacks) without triggering Blackhole flags.
             </p>
           </div>
 
@@ -320,44 +319,48 @@ export default function MeritEloPage() {
         <TelemetrySectionBanner
           imageKey="championship"
           eyebrow="SECTION 03 · TRACK #19 HQ GOVERNANCE"
-          caption="Strict Freeze Protocol & 5-Tier Officer Merit Ladder (100+ to 1000+ Prime Sovereign)"
+          caption="Mutual Exclusion Protocol (TRK-18 vs TRK-19) & 5-Tier Dynamic HQ Ladder (100+ to 1000+)"
         />
         <SectionHeading
           id="hq-merit-ladder"
-          title="Track #19 · HQ ELO & The 5-Tier Merit Ladder (Starts at 100 Post-Induction)"
-          lead="Strict Separation & Positional Chronology: Upon induction into HQ, a solver's Contribution ELO freezes permanently and a completely isolated HQ ELO starts at 100. Earned through problem authoring, blind test-solving, auditing, and appeal adjudication."
+          title="Track #19 · HQ Merit ELO &amp; The 5-Tier Merit Ladder (HQ Staff Only · Seed 100)"
+          lead="Mutual Exclusion & Dynamic HQ Governance: Regular members hold ONLY TRK-18, while HQ staff hold ONLY TRK-19 (no TRK-18; HQ contributions credit TRK-19 directly). Non-monotonic: system slashes apply for poor problem-setting or abuse of power, while ONLY the Prime Sovereign promotes, demotes, or expels HQ members."
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           <div className="flex flex-col gap-2.5 rounded-xl border border-slate-200 bg-slate-50/75 p-5 transition-colors hover:border-indigo-300">
             <div className="flex items-center justify-between gap-2">
               <div className="font-mono text-xs font-semibold tracking-wider text-[#4F46E5]">
-                FREEZE &amp; ISOLATION PROTOCOL
+                MUTUAL EXCLUSION · TRK-18 vs TRK-19
               </div>
               <CardSparkVisual variant="layers" accent="indigo" />
             </div>
             <div className="font-mono text-3xl font-bold text-[#4F46E5]">Starts at 100</div>
             <h3 className="font-display text-lg font-bold text-[#0F172A]">
-              Isolated Post-Induction Track
+              HQ Staff Hold TRK-19 Only
             </h3>
             <p className="text-sm leading-relaxed text-[#475569]">
-              Upon HQ induction, Track #18 Contribution ELO freezes permanently and Track #19 HQ ELO
-              initializes at <span className="font-mono font-semibold text-[#4F46E5]">100</span>.
+              HQ staff do not hold Track #18—HQ contributions credit Track #19 directly starting at{' '}
+              <span className="font-mono font-semibold text-[#4F46E5]">100</span> with zero backdated
+              HQ ELO.
             </p>
           </div>
 
           <div className="flex flex-col gap-2.5 rounded-xl border border-slate-200 bg-slate-50/75 p-5 transition-colors hover:border-amber-300">
             <div className="flex items-center justify-between gap-2">
               <div className="font-mono text-xs font-semibold tracking-wider text-[#D97706]">
-                STRICT POSITIONAL CHRONOLOGY
+                NON-MONOTONIC HQ GOVERNANCE
               </div>
               <CardSparkVisual variant="shield" accent="amber" />
             </div>
-            <div className="font-mono text-3xl font-bold text-[#D97706]">Zero Backdated ELO</div>
-            <h3 className="font-display text-lg font-bold text-[#0F172A]">No Backdated ELO Rule</h3>
+            <div className="font-mono text-3xl font-bold text-[#D97706]">Prime Sovereign Only</div>
+            <h3 className="font-display text-lg font-bold text-[#0F172A]">
+              System Slashes &amp; Sovereign Authority
+            </h3>
             <p className="text-sm leading-relaxed text-[#475569]">
-              Zero backdated ELO is ever awarded for prior non-HQ contributions. All HQ progression
-              begins strictly post-induction.
+              The system can slash TRK-19 HQ Merit ELO for poor problem-setting or abuse of power,
+              while ONLY the <strong className="text-[#0F172A]">Prime Sovereign</strong> holds
+              authority to promote, demote, or expel HQ members.
             </p>
           </div>
         </div>
@@ -455,13 +458,13 @@ export default function MeritEloPage() {
       >
         <TelemetrySectionBanner
           imageKey="academy"
-          eyebrow="SECTION 05 · TRACK #18 → TRACK #19 INDUCTION PIPELINE"
-          caption="Contribution ELO Permanent Freeze, 100 Seed Initialization & Officer Progression"
+          eyebrow="SECTION 05 · TRK-18 ↔ TRK-19 MUTUAL EXCLUSION PIPELINE"
+          caption="Direct TRK-19 Role Transition, Dynamic System Slashes & Sovereign Approval"
         />
         <SectionHeading
           id="hq-audit-pipeline"
           title="HQ Induction Readiness & Prime Sovereign Audit Simulator"
-          lead="Evaluate eligibility across the +200 Contribution ELO gate, 6 consecutive clean matches, and Prime Sovereign approval to preview Contribution freeze behavior and Track #19 HQ rank progression."
+          lead="Evaluate eligibility across the +200 Contribution ELO gate, 6 consecutive clean matches, and Prime Sovereign approval to simulate role transition from TRK-18 (General Only) exclusively into non-monotonic TRK-19 (HQ Staff Only)."
         />
         <HqAuditPipelineSimulator />
       </section>

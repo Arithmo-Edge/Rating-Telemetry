@@ -38,7 +38,7 @@ const EXPECTATION_VARIABLES = [
     label: 'Overall All-Rounder ELO',
     accent: 'border-[#059669] bg-emerald-50 text-[#059669]',
     description:
-      'Supplies global macro context (Track #16) across all 5 arenas, Championship (0.35×), and Member Academy (0.50×) to calibrate cross-tier pairings.',
+      'Supplies global macro context (Track #16, Seed 240.00) via 5-Arena RMS above 60 plus 0.075 × (Championship + Active Member Academy) to calibrate cross-tier pairings.',
   },
   {
     id: 'championship',
@@ -140,7 +140,7 @@ export function CoreArenasWorkspace() {
         <SectionHeading
           id="arena-simulator"
           title="Interactive 15-Track Matrix & Arena ELO Simulator"
-          lead="Select any of the 5 Arenas (#01 to #05), enter or slide hypothetical General ELO (default 200) and Expert ELO (default 0), and compute live Domain Arena ELO using (0.70 × Expert ELO) + (0.30 × General ELO) alongside independent Segment Rating Caps."
+          lead="Select any of the 5 Arenas (#01 to #05), enter or slide hypothetical General ELO (default 200) and Expert ELO (default 0), and compute live Weighted (70/30) Arena ELO using round((0.70 × Expert ELO) + (0.30 × General ELO)) alongside independent Segment Rating Caps."
         />
 
         <div className="flex flex-col gap-6">
@@ -213,10 +213,10 @@ export function CoreArenasWorkspace() {
                 <CardSparkVisual variant="spark" accent="emerald" />
               </div>
               <div className="font-mono text-4xl font-bold text-[#059669] tabular-nums">
-                {arenaAvg.toFixed(1)}
+                {arenaAvg}
               </div>
               <div className="rounded-lg border border-emerald-200 bg-emerald-50/70 px-3.5 py-2.5 font-mono text-sm font-semibold text-emerald-800 tabular-nums">
-                (0.70 × {expElo}) + (0.30 × {genElo}) = {arenaAvg.toFixed(1)}
+                round((0.70 × {expElo}) + (0.30 × {genElo})) = {arenaAvg}
               </div>
 
               <div className="flex flex-col gap-2 border-t border-slate-200 pt-3 font-mono text-xs">
@@ -244,7 +244,7 @@ export function CoreArenasWorkspace() {
                     href="/tiers-and-ranks#core-arenas-ranks"
                     className="font-mono text-xs font-semibold text-[#0284C7] hover:underline whitespace-nowrap"
                   >
-                    View Full 95+ Rank Matrix →
+                    View Full 100-Rank Matrix →
                   </Link>
                 </div>
               </div>
@@ -453,24 +453,24 @@ export function CoreArenasWorkspace() {
           <div className="flex flex-col justify-between gap-4 rounded-xl border border-slate-200 bg-slate-50/70 p-5">
             <div className="flex flex-col gap-3">
               <div className="font-mono text-xs font-semibold tracking-wider text-[#D97706]">
-                PROVISIONAL CALIBRATION VOLATILITY
+                PROVISIONAL BOOST · ANTI-SMURFING PROTECTED
               </div>
               <div className="font-mono text-2xl font-bold text-[#D97706]">
-                First 5–6 Contests
+                First 3–4 Contests
               </div>
               <h3 className="font-display text-lg font-bold text-[#0F172A]">
                 Rapid Convergence to True Skill
               </h3>
               <p className="text-sm leading-relaxed text-[#475569]">
-                High provisional calibration volatility applies during a solver&apos;s first 5–6
-                rated contests to rapidly converge to true skill.
+                Codeforces-style provisional boost applies during a solver&apos;s first 3–4 rated
+                contests with strict anti-smurfing protections before settling into standard deltas.
               </p>
             </div>
 
             <div className="flex flex-col gap-2 rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
               <div className="flex items-center justify-between font-mono text-[11px] text-[#475569]">
-                <span>6-STEP VOLATILITY DECAY</span>
-                <span className="font-semibold text-[#D97706]">High K → Stabilized</span>
+                <span>PROVISIONAL → STANDARD K DECAY</span>
+                <span className="font-semibold text-[#D97706]">Contests #1–#4 → Standard</span>
               </div>
               <div className="grid grid-cols-6 items-end gap-2 h-24 pt-2">
                 {VOLATILITY_STEPS.map((st, idx) => (
@@ -492,8 +492,8 @@ export function CoreArenasWorkspace() {
                 ))}
               </div>
               <div className="flex items-center justify-between font-mono text-[10px] text-slate-500">
-                <span>Peak calibration swing</span>
-                <span>True-skill lock at #6</span>
+                <span>Provisional boost (#1–#4)</span>
+                <span>Standard delta from #5+</span>
               </div>
             </div>
           </div>
@@ -504,7 +504,7 @@ export function CoreArenasWorkspace() {
                 SEGMENT RATING CAPS (GENERAL MODE &amp; EXPERT MODE INDEPENDENTLY)
               </div>
               <span className="font-mono text-[11px] font-semibold text-[#059669] tabular-nums">
-                Arena ELO: {arenaAvg.toFixed(1)} ({arenaSeg.name})
+                Weighted (70/30): {arenaAvg} ({arenaSeg.name})
               </span>
             </div>
             <h3 className="font-display text-lg font-bold text-[#0F172A]">

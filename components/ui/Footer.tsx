@@ -182,7 +182,7 @@ export function Footer() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 text-xs text-slate-400">
             <span>© 2026 Olympiad Edge. Zero Pay-to-Win Deterministic ELO Standard.</span>
             <span className="inline-flex items-center rounded-full border border-white/10 bg-[#111827] px-3 py-1 font-mono text-[11px] text-emerald-400 whitespace-nowrap">
-              Canonical v2.0 • V1.0 Launch Dec 16, 2026
+              v1.0 Core • V1.0 Launch Dec 16, 2026
             </span>
           </div>
         </div>

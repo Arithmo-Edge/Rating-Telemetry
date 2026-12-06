@@ -28,7 +28,7 @@ export default function AllRounderPage() {
     name: '03. Overall All-Rounder ELO & World Cup (Track #16)',
     url: `${SITE_META.canonicalBase}all-rounder/`,
     description:
-      'Track #16 Overall All-Rounder ELO starts at 300 (5 × 60 + 0 + 0) from the 5 Olympiad-weighted Arena ELOs (70% Expert / 30% General), plus 0.35 × Championship ELO and 0.50 × Member Academy ELO. Governs Portal #10 Arithmo Forge (launching Dec 20, 2026 for 5-pillar problem authoring) and Top 128 Annual World Cup.',
+      'Track #16 Overall All-Rounder ELO (non-monotonic) starts at 240.00 via RMS(Arena_ELO_i - 60) across all 5 Weighted (70/30) Arena ELOs plus 0.075 × (Championship ELO + Active Member Academy ELO). Governs Portal #10 Arithmo Forge (launching Dec 20, 2026) and Top 128 Annual World Cup qualification.',
   };
 
   return (
@@ -72,7 +72,7 @@ export default function AllRounderPage() {
                 href="/championship-elo"
                 className="inline-flex h-11 max-[480px]:w-full items-center justify-center rounded-lg border border-indigo-400/50 bg-[#4F46E5]/25 px-4 text-sm font-semibold text-white transition-colors hover:border-indigo-300 hover:bg-[#4F46E5]/40 whitespace-nowrap"
               >
-                04. Championship &amp; 500-Seed →
+                04. Championship &amp; 500-Baseline →
               </Link>
             </div>
           </div>
@@ -82,8 +82,8 @@ export default function AllRounderPage() {
               imageKey="hero"
               badge="UNIFIED GLOBAL STANDING"
               metricLabel="TRACK #16 INITIAL SEED"
-              title="Overall All-Rounder Composite"
-              metricValue="300.0"
+              title="Overall All-Rounder RMS Composite"
+              metricValue="240.00"
               caption="Public Standings (#07) V1.0 Dec 16 · Portal #10 Forge Dec 20 (1500+)"
             />
           </div>
@@ -93,40 +93,44 @@ export default function AllRounderPage() {
           <div className="flex flex-col gap-2.5 rounded-xl border border-white/12 bg-white/[0.05] p-5 transition-colors hover:border-cyan-400/50">
             <div className="flex items-center justify-between gap-2">
               <div className="font-mono text-xs font-semibold tracking-wider text-cyan-400">
-                INITIALIZATION VALUE
+                INITIALIZATION BASELINE (SEED 240.00)
               </div>
               <CardSparkVisual variant="orbit" accent="cyan" />
             </div>
             <div
               data-gsap="counter"
-              data-target="300"
-              data-final="300"
+              data-target="240"
+              data-decimals="2"
+              data-final="240.00"
               className="font-mono text-3xl font-bold text-cyan-300 tabular-nums"
             >
-              300
+              240.00
             </div>
             <p className="text-sm leading-relaxed text-slate-300">
-              Computed at initialization as{' '}
-              <span className="font-mono text-cyan-300">5 × 60 + 0 + 0 = 300</span> across the 5
-              starting weighted Arena ELOs (70% Expert / 30% General), initial Championship ELO
-              (0), and Member Academy ELO (0).
+              Computed as{' '}
+              <span className="font-mono text-cyan-300">
+                round(240 + sqrt(Σ(max(0, Arena_ELOᵢ − 60)²) / 5) + 0.075 × (Champ + Active Acad), 2)
+              </span>
+              , initializing at <span className="font-mono text-cyan-300">240.00</span> when all 5
+              Weighted (70/30) Arenas sit at 60.
             </p>
           </div>
           <div className="flex flex-col gap-2.5 rounded-xl border border-white/12 bg-white/[0.05] p-5 transition-colors hover:border-indigo-400/50">
             <div className="flex items-center justify-between gap-2">
               <div className="font-mono text-xs font-semibold tracking-wider text-indigo-300">
-                CROSS-TRACK WEIGHTS
+                CROSS-TRACK MULTIPLIERS
               </div>
               <CardSparkVisual variant="spark" accent="indigo" />
             </div>
             <div className="font-mono text-3xl font-bold text-indigo-300 tabular-nums">
-              0.35 · 0.50
+              0.075 · 0.075
             </div>
             <p className="text-sm leading-relaxed text-slate-300">
-              Combines 100% of all 5 Domain Arena ELOs with{' '}
-              <span className="font-mono text-amber-300">0.35 × Championship ELO</span> (Track #17)
-              and <span className="font-mono text-emerald-300">0.50 × Member Academy ELO</span>{' '}
-              (Track #20).
+              Blends Root Mean Square arena mastery above 60 with{' '}
+              <span className="font-mono text-amber-300">0.075 × Championship ELO</span> (Track #17)
+              and{' '}
+              <span className="font-mono text-emerald-300">0.075 × Active Member Academy ELO</span>{' '}
+              (Track #20, freezes on exit/removal).
             </p>
           </div>
         </div>
@@ -140,12 +144,12 @@ export default function AllRounderPage() {
         <TelemetrySectionBanner
           imageKey="expectation"
           eyebrow="SECTION 02 · COMPOSITE TELEMETRY SIMULATOR"
-          caption="Overall All-Rounder Formula, Weight Contributions & Top 128 Cut-Off"
+          caption="RMS Overall All-Rounder Formula, Active Academy Toggle & Top 128 Cut-Off"
         />
         <SectionHeading
           id="all-rounder-calculator"
-          title="Canonical Master Formula & All-Rounder Telemetry Calculator"
-          lead="Adjust the 5 Domain Arena ELOs, Championship ELO, Member Academy ELO, and consecutive clean match streak to evaluate live Overall All-Rounder ELO and Forge/World Cup status."
+          title="Canonical RMS Formula & All-Rounder Telemetry Calculator"
+          lead="Adjust the 5 Domain Arena ELOs, Championship ELO, Active Member Academy ELO, and consecutive clean match streak to evaluate live Track #16 ELO and Forge/World Cup status."
         />
         <AllRounderCalculator />
       </section>
@@ -208,12 +212,12 @@ export default function AllRounderPage() {
         <TelemetrySectionBanner
           imageKey="academy"
           eyebrow="SECTION 04 · TRACK #16 CROSS-FEED ARCHITECTURE"
-          caption="Interactive Node Graph: 5 Arenas + 35% Champ + 50% Academy → World Cup"
+          caption="Interactive Node Graph: RMS(Arenas − 60) + 0.075× Champ + 0.075× Active Acad → World Cup"
         />
         <SectionHeading
           id="all-rounder-flow-map"
           title="Visual Telemetry Data Flow & Cross-Feed Architecture Map"
-          lead="Click any upstream or downstream node to inspect how Track #16 aggregates every Arena, Championship, and Member Academy stream into World Cup and Portal #10 gates."
+          lead="Click any upstream or downstream node to inspect how Track #16 aggregates RMS arena scores, 0.075× Championship, and 0.075× Active Member Academy streams into World Cup and Portal #10 gates."
         />
         <TelemetryFlowMap />
       </section>

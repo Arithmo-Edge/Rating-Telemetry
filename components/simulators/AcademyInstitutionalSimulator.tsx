@@ -15,6 +15,7 @@ export function AcademyInstitutionalSimulator() {
   const [top2Elo, setTop2Elo] = useState<number>(1040);
   const [top3Elo, setTop3Elo] = useState<number>(960);
   const [memberElo, setMemberElo] = useState<number>(400);
+  const [academyActive, setAcademyActive] = useState<boolean>(true);
   const [activePreset, setActivePreset] = useState<string>('rising');
 
   const res = useMemo(
@@ -174,18 +175,36 @@ export function AcademyInstitutionalSimulator() {
             }}
           />
 
+          <div className="flex items-center justify-between gap-2">
+            <span className="font-mono text-[11px] text-[#475569]">
+              0.075× bonus applies ONLY while membership is active
+            </span>
+            <button
+              type="button"
+              onClick={() => setAcademyActive((v) => !v)}
+              aria-pressed={academyActive}
+              className={`rounded-md border px-2.5 py-1 font-mono text-[11px] font-semibold cursor-pointer ${
+                academyActive
+                  ? 'border-emerald-300 bg-emerald-50 text-emerald-700'
+                  : 'border-amber-300 bg-amber-50 text-amber-800'
+              }`}
+            >
+              {academyActive ? 'Membership Active' : 'Left / Removed (Frozen)'}
+            </button>
+          </div>
+
           <div className="mt-auto grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
             <div className="rounded-lg border border-sky-200 bg-sky-50/70 p-3">
               <div className="font-mono text-[11px] font-semibold text-[#475569]">
-                TRACK #16 (+50%)
+                TRACK #16 (0.075× ACTIVE)
               </div>
               <div className="mt-1 font-mono text-xl font-bold text-[#0284C7] tabular-nums">
-                +{(memberElo * 0.5).toFixed(1)}
+                {academyActive ? `+${(memberElo * 0.075).toFixed(2)}` : '+0.00 (Frozen)'}
               </div>
             </div>
             <div className="rounded-lg border border-emerald-200 bg-emerald-50/70 p-3">
               <div className="font-mono text-[11px] font-semibold text-[#475569]">
-                TRACK #18 (+10%)
+                TRACK #18 (+10% NON-HQ)
               </div>
               <div className="mt-1 font-mono text-xl font-bold text-[#059669] tabular-nums">
                 +{(memberElo * 0.1).toFixed(1)}

@@ -112,7 +112,7 @@ export function CoreArenasRankDeepDive() {
       <SectionHeading
         id="core-arenas-ranks"
         title="Modules 01–05 · Core 5 Olympiad Arenas (10 Deep-Dive Sub-Sections)"
-        lead="Filter individual domains or preview your exact canonical title dynamically using Arena Rank ELO = (0.70 × Expert ELO) + (0.30 × General ELO). Every arena enforces Strict No-Mixed isolation across all 12 rating tiers."
+        lead="Filter individual domains or preview your exact canonical title dynamically using Weighted (70/30) Arena Rank ELO = round((0.70 × Expert ELO) + (0.30 × General ELO)). Every arena enforces Strict No-Mixed isolation across all 12 rating tiers."
       />
 
       {/* Interactive Arena Quick-Filter Bar */}
@@ -157,7 +157,7 @@ export function CoreArenasRankDeepDive() {
                 LIVE &quot;TEST YOUR ARENA TITLE&quot; MINI-CALCULATOR
               </div>
               <h3 className="font-display text-lg font-bold text-[#0F172A]">
-                Compute (0.70 × Expert) + (0.30 × General) &amp; Preview Canonical Rank
+                Compute Weighted (70/30) = round(0.70 × Expert + 0.30 × General) &amp; Preview Rank
               </h3>
             </div>
             <button
@@ -228,7 +228,7 @@ export function CoreArenasRankDeepDive() {
               EARNED ARENA TITLE · BAND {matchedBand.band}
             </span>
             <span className="inline-flex items-center gap-1 rounded-full border border-cyan-400/40 bg-cyan-500/15 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-cyan-300 tabular-nums">
-              Arena: {arenaAverage.toFixed(1)} ELO
+              Weighted (70/30): {arenaAverage} ELO
             </span>
           </div>
 
@@ -242,7 +242,7 @@ export function CoreArenasRankDeepDive() {
 
           <div className="flex flex-col gap-2 border-t border-white/10 pt-3 font-mono text-xs">
             <div className="text-cyan-300 tabular-nums">
-              (0.70 × {expElo}) + (0.30 × {genElo}) = {arenaAverage.toFixed(1)} ELO
+              round((0.70 × {expElo}) + (0.30 × {genElo})) = {arenaAverage} ELO
             </div>
             <div
               className={`inline-flex w-fit items-center gap-1.5 rounded-md border px-2.5 py-1 text-[11px] font-semibold ${
@@ -255,7 +255,7 @@ export function CoreArenasRankDeepDive() {
               <span>
                 {arenaAverage >= 1600
                   ? 'Unlocked: 1600+ Arithmo Forge Problemsetting (with 6 clean matches)'
-                  : `${(1600 - arenaAverage).toFixed(1)} Arena ELO remaining to reach 1600+ Strategist Forge gate`}
+                  : `${1600 - arenaAverage} Arena ELO remaining to reach 1600+ Strategist Forge gate`}
               </span>
             </div>
           </div>

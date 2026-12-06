@@ -40,13 +40,13 @@ export function ContributionWalletEstimator() {
             INTERACTIVE TRACK #18 CONTRIBUTION &amp; WALLET ESTIMATOR
           </div>
           <p className="text-xs text-[#475569]">
-            Simulate Blog-to-Lab (+5), KaTeX Study Guidebooks (+2), Dynamic Forge, and 10% Member
-            Academy feeds
+            General Members Only (Mutually Exclusive with TRK-19) · Non-monotonic +5 Blog, +2
+            Guidebook, Dynamic Forge, 10% Active Academy, and +/- Find-the-Flaw post-contest outcomes
           </p>
         </div>
         <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 font-mono text-[11px] font-semibold text-emerald-700">
           <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Anti-Farm Floor Shield Active</span>
+          <span>Non-Monotonic · No Blackhole on Failed Hacks</span>
         </span>
       </div>
 
@@ -62,7 +62,7 @@ export function ContributionWalletEstimator() {
           <div className="font-mono text-[11px] text-[#475569] tabular-nums">
             +{summary.blogPts} Blogs · +{summary.guidePts} Guides · +{forgeElo} Forge · +
             {summary.academyFeed} Acad
-            {auditDeduction > 0 ? ` · -${auditDeduction} Audit` : ''}
+            {auditDeduction > 0 ? ` · -${auditDeduction} Hack/Audit` : ''}
           </div>
         </div>
 
@@ -110,13 +110,13 @@ export function ContributionWalletEstimator() {
             }`}
           >
             {summary.hqEligible
-              ? 'Eligible (Pending Sovereign Approval)'
+              ? 'Eligible (Transitions to TRK-19)'
               : !summary.hqEloMet
                 ? `${(200 - summary.total).toFixed(1)} ELO to +200`
                 : `${6 - cleanMatches} Clean Matches Needed`}
           </div>
           <div className="font-mono text-[11px] text-[#475569]">
-            Clean Streak: {cleanMatches}/6 · Requires +200 + Prime Sovereign approval
+            Clean Streak: {cleanMatches}/6 · HQ staff hold TRK-19 only (mutually exclusive)
           </div>
         </div>
       </div>
@@ -154,7 +154,7 @@ export function ContributionWalletEstimator() {
         <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
           <TelemetrySlider
             id="cw-forge"
-            label="Approved Forge Dynamic ELO"
+            label="Approved Forge & Valid Hack ELO"
             value={forgeElo}
             min={0}
             max={300}
@@ -168,7 +168,7 @@ export function ContributionWalletEstimator() {
         <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
           <TelemetrySlider
             id="cw-academy"
-            label="Member Academy ELO (10% Feed)"
+            label="Active Member Academy ELO (10% Feed)"
             value={memberAcademyElo}
             min={0}
             max={2000}
@@ -182,7 +182,7 @@ export function ContributionWalletEstimator() {
         <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
           <TelemetrySlider
             id="cw-audit"
-            label="Sunday Mega Total + 1 Deduction"
+            label="Failed 'Find the Flaw' Hacks & Audit Loss"
             value={auditDeduction}
             min={0}
             max={50}

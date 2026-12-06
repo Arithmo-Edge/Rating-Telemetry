@@ -58,7 +58,7 @@ export default function HomePage() {
         '@id': `${SITE_META.canonicalBase}#dataset`,
         name: 'Arithmo-Edge 20-ELO Rating Telemetry Specification (Tracks #01–#20)',
         description:
-          'Complete deterministic 20-track Olympiad rating specification covering Core 15 Arena ELOs (#01–#15, with Tracks #11–#15 computed via the Olympiad-prioritized weighted 70% Expert / 30% General formula at Seed 60), Track #16 Overall All-Rounder (300 seed), Track #17 500-Seed Championship ELO (December 2026 Mixed-only & Dec 21–22 BdMO Special Warm-Up), Track #18 Contribution ELO, Track #19 HQ ELO 5-Tier Merit Ladder, and Track #20 Dual-Layer Academy ELO.',
+          'Complete deterministic non-monotonic 20-track Olympiad rating specification covering Core 15 Arena ELOs (#01–#15, with Tracks #11–#15 computed via Weighted (70/30) round(0.70 × Expert + 0.30 × General) at Seed 60), Track #16 Overall All-Rounder RMS (Seed 240.00), Track #17 Championship ELO (Seed 0 with 500-baseline 6-contest calibration), Track #18 Contribution ELO (General only), Track #19 HQ Merit (HQ staff only), and Track #20 Dual-Layer Academy ELO across 100 Canonical Ranks.',
         url: SITE_META.canonicalBase,
       },
       {
@@ -70,9 +70,9 @@ export default function HomePage() {
         url: SITE_META.canonicalBase,
         featureList: [
           'Staged Rollout Phase 1 (Dec 16–19, 2026): V1.0 launches Core Portal (#00), Public Standings (#07), Mixed Olympiad (#05) General Mode (TRK-05, Seed 200), 2–10p Arena Duels (1–120m), 15-min URL Direct Rival, and 12 Shadow Bots',
-          'Staged Rollout Phase 2 (Dec 20, 2026): Expert Mode (TRK-10, Seed 0) activates full (0.70 × Expert) + (0.30 × General) weighted Arena ELO alongside Arithmo Forge (Portal #10) 5-pillar problem authoring',
+          'Staged Rollout Phase 2 (Dec 20, 2026): Expert Mode (TRK-10, Seed 0) activates full Math.round(0.70 × Expert + 0.30 × General) Weighted (70/30) Arena ELO alongside Arithmo Forge (Portal #10) 5-pillar problem authoring',
           'December 2026 Mixed (#05) & custom seasonal contests only including the Dec 21–22 BdMO Special Warm-Up Championship; Mid-Jan – Mar 2027 sequential unlock of Subject Arenas #01–#04',
-          'Track #16 Overall All-Rounder Composite (Seed 300): Sum of 5 Weighted Arenas (Seed 60 each) + 0.35 × Championship (500 Backend Seed) + 0.50 × Member Academy',
+          'Track #16 Overall All-Rounder RMS Composite (Seed 240.00): 240 + RMS(Arena_ELO_i - 60) + 0.075 × (Championship + Active Member Academy)',
         ],
       },
       {
@@ -84,7 +84,7 @@ export default function HomePage() {
             name: 'How are Core Domain Arena ELOs (Tracks #11–#15) calculated?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Every Core Domain Arena ELO uses the Olympiad-prioritized weighted 70/30 formula: Arena ELO = (0.70 × Expert ELO) + (0.30 × General ELO). With General ELO initialized at 200 and Expert ELO at 0, every Domain Arena starts at (0.70 × 0) + (0.30 × 200) = 60, yielding a Track #16 Overall All-Rounder starting baseline of 300.',
+              text: 'Every Core Domain Arena ELO uses the Olympiad-prioritized Weighted (70/30) formula: Arena ELO = Math.round((0.70 × Expert ELO) + (0.30 × General ELO)). With General ELO initialized at 200 and Expert ELO at 0, every Domain Arena starts at 60, yielding a Track #16 Overall All-Rounder RMS baseline of 240.00. All 20 tracks are non-monotonic.',
             },
           },
           {
@@ -92,7 +92,7 @@ export default function HomePage() {
             name: 'What is the Arithmo-Edge staged rollout timeline from December 2026 to March 2027?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Dec 16–19, 2026 (V1.0) launches Core Portal (#00), Public Standings (#07), and Mixed Olympiad (#05) General Mode (TRK-05, Seed 200) alongside 2–10p Duels (1–120m), 15-min URL Direct Rival, and 12 Shadow Bots. On Dec 20, 2026, Expert Mode (TRK-10, Seed 0) unlocks to activate the full 70/30 Arena ELO alongside Arithmo Forge (Portal #10) for 5-pillar problem authoring. Throughout December 2026 (including the Dec 21–22 BdMO Special Warm-Up Championship), only Mixed Olympiad (#05) and custom seasonal contests operate. Starting Mid-January – March 2027, Subject Arenas #01–#04 unlock sequentially one by one over a 2-month window.',
+              text: 'Dec 16–19, 2026 (V1.0) launches Core Portal (#00), Public Standings (#07), and Mixed Olympiad (#05) General Mode (TRK-05, Seed 200) alongside 2–10p Duels (1–120m), 15-min URL Direct Rival, and 12 Shadow Bots. On Dec 20, 2026, Expert Mode (TRK-10, Seed 0) unlocks to activate the full Weighted (70/30) Arena ELO alongside Arithmo Forge (Portal #10) for 5-pillar problem authoring. Throughout December 2026 (including the Dec 21–22 BdMO Special Warm-Up Championship), only Mixed Olympiad (#05) and custom seasonal contests operate. Starting Mid-January – March 2027, Subject Arenas #01–#04 unlock sequentially one by one over a 2-month window.',
             },
           },
         ],
@@ -115,16 +115,17 @@ export default function HomePage() {
         <div className="grid grid-cols-1 lg:grid-cols-[1.12fr_0.88fr] items-stretch gap-8">
           <div className="flex flex-col justify-center gap-5">
             <div className="font-mono text-xs tracking-wider text-cyan-400">
-              OLYMPIAD EDGE · RAYAANTASNIM/RATING-TELEMETRY · CANONICAL TELEMETRY HUB
+              OLYMPIAD EDGE · ARITHMO-EDGE.GITHUB.IO/RATING-TELEMETRY · CANONICAL TELEMETRY HUB
             </div>
             <h1 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-bold leading-[1.14] tracking-tight text-white [text-wrap:balance]">
               Arithmo-Edge: 20-ELO Rating Telemetry Hub
             </h1>
             <p className="max-w-[70ch] text-sm sm:text-base leading-relaxed text-slate-300">
-              Enterprise rating architecture engineered for deterministic Olympiad competition.
-              Tracks 20 synchronized ELO signals across 5 General tracks, 5 Expert tracks, 5
-              Weighted Arena ELOs (70% Expert / 30% General), Overall All-Rounder, 500-Seed
-              Championship, Contribution Wallet, 5-Tier HQ Merit, and Dual-Layer Academy ELO.
+              Enterprise non-monotonic rating architecture engineered for deterministic Olympiad
+              competition. Tracks 20 dynamic ELO signals across 5 General tracks, 5 Expert tracks,
+              5 Weighted (70/30) Arena ELOs, RMS Overall All-Rounder (240.00), Championship
+              (Seed 0 w/ 500-baseline 6-contest calibration), Contribution Wallet, 5-Tier HQ Merit,
+              and Dual-Layer Academy ELO across 100 Canonical Ranks.
             </p>
             <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-slate-300">
               <span className="text-cyan-400">V1.0 Dec 16–19: #05 Mixed General + #00/#07</span>
@@ -195,7 +196,7 @@ export default function HomePage() {
         <SectionHeading
           id="taxonomy-matrix"
           title="02. Complete 20-Track Taxonomy Matrix"
-          lead="Every competitor carries 20 independently calibrated ratings: Tracks #01–#05 General (seeded at 200), Tracks #06–#10 Expert (seeded at 0), Tracks #11–#15 Weighted Arena ELOs (seeded at 60 via 0.70 × Expert + 0.30 × General), Track #16 Overall All-Rounder (300 seed), Track #17 Championship (500 invisible seed), Track #18 Contribution Wallet, Track #19 HQ Merit (100 seed), and Track #20 Dual-Layer Academy ELO."
+          lead="Every rating across TRK-01–TRK-20 is non-monotonic and can both increase and decrease: Tracks #01–#05 General (Seed 200), Tracks #06–#10 Expert (Seed 0), Tracks #11–#15 Weighted (70/30) Arena ELOs (Seed 60 via Math.round(0.70 × Expert + 0.30 × General)), Track #16 Overall All-Rounder RMS (Seed 240.00), Track #17 Championship (Seed 0 w/ 500-baseline first 6 contests), Track #18 Contribution (General only), Track #19 HQ Merit (HQ staff only), and Track #20 Dual-Layer Academy ELO."
         />
         <TaxonomyMatrixTable />
       </section>
@@ -213,7 +214,7 @@ export default function HomePage() {
         <SectionHeading
           id="master-simulator"
           title="03. Interactive Master 20-ELO Composite Simulator"
-          lead="Adjust all 5 General ELOs, 5 Expert ELOs, Championship ELO (35% weight), and Member Academy ELO (50% weight) to compute live 70/30 Weighted Arena ELOs, Overall All-Rounder ELO, 1500+ Forge eligibility, and Top 128 World Cup readiness."
+          lead="Adjust all 5 General ELOs, 5 Expert ELOs, Championship ELO (0.075× weight), and Active Member Academy ELO (0.075× weight) to compute live Weighted (70/30) Arena ELOs, RMS Overall All-Rounder ELO (Seed 240.00), 1500+ Forge eligibility, and Top 128 World Cup readiness."
         />
         <MasterCompositeSimulator />
       </section>
@@ -269,13 +270,13 @@ export default function HomePage() {
       >
         <TelemetrySectionBanner
           imageKey="championship"
-          eyebrow="SECTION 05 · STAGED ROLLOUT & PORTAL NETWORK"
-          caption="Dec 2026 – Mar 2027 Rollout Roadmap, Portal Status Badges & 6-Module Directory"
+          eyebrow="SECTION 05 · STAGED ROLLOUT & FEDERATED ARCHITECTURE"
+          caption="Dec 2026 – Mar 2027 Rollout Roadmap, Edge Stack & 14 Federated Portals (1 Core + 13 Subsites)"
         />
         <SectionHeading
           id="portal-directory"
-          title="05. Staged Rollout Roadmap, 6-Portal Directory & Ecosystem Links"
-          lead="Follow our four-phase deployment from V1.0 Pure General + Mixed Olympiad (#05) on Dec 16–19, to Expert Mode (TRK-10) & Arithmo Forge (Portal #10) on Dec 20, December Mixed-only seasonal contests (Dec 21–22 BdMO Special Warm-Up), and Mid-Jan – March 2027 sequential unlock of Subject Arenas #01–#04."
+          title="05. Staged Rollout Roadmap, 14 Federated Portals &amp; Telemetry Directory"
+          lead="Running on GitHub Pages + Cloudflare Workers + Firebase with Zero GitHub Actions in Live Flow, Cloudflare Worker Secret Vault, and a 98% Firestore Read-Shield across 14 Federated Portals (1 Core + 13 Subsites). Track our rollout from Dec 16–19 V1.0 to Mid-Jan – March 2027."
         />
 
         {/* Staged Rollout Roadmap (4 Phases) */}
@@ -445,7 +446,7 @@ export default function HomePage() {
         <SectionHeading
           id="h2h-calculator"
           title="06. Head-to-Head ELO Delta & K-Factor Match Calculator"
-          lead="Test expected win probability, General vs Expert K-factor volatility, provisional 2× calibration boosts (first 5–6 contests), and exact rating delta updates before entering rated duels or weekly rounds."
+          lead="Test expected win probability, General vs Expert K-factor volatility, Codeforces-style Provisional Boost during the first 3–4 contests (with strict anti-smurfing protections), and exact rating delta updates before entering rated duels or weekly rounds."
         />
         <HeadToHeadEloCalculator />
       </section>
@@ -458,12 +459,12 @@ export default function HomePage() {
         <TelemetrySectionBanner
           imageKey="academy"
           eyebrow="SECTION 07 · CROSS-TRACK PROPAGATION ARCHITECTURE"
-          caption="Visual Telemetry Data Flow & Cross-Feed Map (5 Arenas + 35% Champ + 50% Academy)"
+          caption="Visual Telemetry Data Flow & Cross-Feed Map (RMS Seed 240.00 + 0.075× Champ + 0.075× Active Acad)"
         />
         <SectionHeading
           id="telemetry-flow-map"
           title="07. Visual Telemetry Data Flow & Cross-Feed Architecture Map"
-          lead="Inspect how Tracks #01–#15, Championship (#17), and Academy (#20) propagate through weighted links into Track #16 All-Rounder, Track #18 Contribution, Portal #10 Arithmo Forge, Top 128 World Cup, and Track #19 HQ."
+          lead="Inspect how Tracks #01–#15, Championship (#17), and Active Academy (#20) propagate through weighted links into Track #16 All-Rounder, Track #18 Contribution, Portal #10 Arithmo Forge, Top 128 World Cup, and Track #19 HQ."
         />
         <TelemetryFlowMap />
       </section>
@@ -475,13 +476,13 @@ export default function HomePage() {
       >
         <TelemetrySectionBanner
           imageKey="expectation"
-          eyebrow="SECTION 08 · SETTLEMENT, ROLLOUT & ARBITRATION CLOCKS"
-          caption="V1.0 General (Dec 16–19), Expert TRK-10 & Forge (Dec 20), Dec 21–22 BdMO & Mid-Jan–Mar 2027"
+          eyebrow="SECTION 08 · SETTLEMENT, CADENCE & ARBITRATION CLOCKS"
+          caption="Mon–Thu Daily, Fri Flagship, Sat Special & Periodic Sunday Mega · T-30s Pre-Match Contract Lock"
         />
         <SectionHeading
           id="settlement-timeline"
           title="08. Contest Settlement Windows & Staged Rollout Explorer"
-          lead="Trace exact post-contest timelines across Weekly General Mode answer-key appeals (live Dec 16–19 in #05 Mixed), Expert Mode 6-hour Find-the-Flaw + 6-hour arbitration (TRK-10 unlocking Dec 20 alongside Portal #10 Arithmo Forge), December Mixed-only Championships (Dec 21–22 BdMO Special Warm-Up), and Mid-Jan–Mar 2027 subject arena unlocks."
+          lead="Trace exact pre-match contracts (T-30s Pre-Match Contract Lock & 5-Min Contract) and post-contest timelines across Mon–Thu Daily Arena Rounds, Fri Flagship Rounds, Sat Special Windows, and Periodic Sunday Mega Arena Contests."
         />
         <SettlementTimelineExplorer />
       </section>

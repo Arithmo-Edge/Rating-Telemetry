@@ -58,32 +58,36 @@ const SCENARIOS: Record<
 
 const FAQS = [
   {
-    q: 'How are Core Arena ELOs (Tracks #11–#15) calculated using the 70/30 weighted formula?',
-    a: 'Every Domain Arena ELO (Tracks #11–#15) uses the Olympiad-prioritized weighted formula (0.70 × Expert ELO) + (0.30 × General ELO). With initial General Seed 200 and Expert Seed 0, each Arena ELO initializes at (0.70 × 0) + (0.30 × 200) = 60, and Track #16 Overall All-Rounder ELO starts at 300 (5 × 60 + 0 + 0).',
+    q: 'How are Core Arena ELOs (#11–#15) and Overall All-Rounder ELO (#16) calculated?',
+    a: 'Every Domain Arena ELO (Tracks #11–#15) uses Weighted (70/30): Math.round((0.70 × Expert ELO) + (0.30 × General ELO)), initializing at 60 from General Seed 200 and Expert Seed 0 (with a 3–4 contest Provisional Boost and strict anti-smurfing protections). Track #16 Overall All-Rounder ELO uses the RMS composite starting at 240.00: round(240 + sqrt(sum(max(0, Arena_ELO_i - 60)^2 for i in 1..5) / 5) + 0.075 * (Championship_ELO + Active_Member_Academy_ELO), 2).',
   },
   {
-    q: 'Why does Championship ELO display 0 on my public profile when the backend seed is 500?',
-    a: 'Track #17 prevents artificial day-one rating spikes by showing 0 visibly on your public profile before your first championship while calibrating match outcomes against an invisible 500 System Expectation Seed over your opening 6 championships (0 → 118 → 245 → 362 → 448 → 510 → 564).',
+    q: 'Are any ratings across TRK-01 to TRK-20 monotonic, or can every track decrease?',
+    a: 'NO rating across TRK-01 to TRK-20 is monotonic. Every track is dynamic and can both increase and decrease based on match performance, post-contest Find-the-Flaw hack outcomes (without triggering Blackhole flags on TRK-18), or HQ system slashes (TRK-19).',
   },
   {
-    q: 'How does Dual-Handle Isolation (@username-academyname vs @username) work?',
-    a: 'Track #20 separates institutional competition (@username-academyname) from personal ranked play (@username) so academy roster transfers or inter-academy clashes never corrupt individual matchmaking telemetry, while still feeding 50% of Member Academy ELO into Track #16 and 10% into Track #18.',
+    q: 'How does Championship ELO (Track #17) calibrate starting at Seed 0?',
+    a: 'Championship ELO has an actual starting seed of 0, while the backend applies a Codeforces-style 500-baseline provisional calibration for the first 6 contests—reverting to standard rating deltas once the user crosses 500+ or completes 6 contests—and feeds 0.075× into Track #16.',
+  },
+  {
+    q: 'How does Dual-Handle Isolation (@username-academyname vs @username) work on Track #20?',
+    a: 'Track #20 separates institutional competition (@username-academyname) from personal ranked play (@username). Member Academy ELO is non-monotonic and contributes its 0.075 bonus to Track #16 ONLY while academy membership is active, freezing immediately upon leaving or removal (while non-HQ members also receive 10% into Track #18).',
   },
   {
     q: 'Can any paid Arithmo subscription or wallet credit increase my ELO?',
-    a: 'Never. Under the Zero Pay-to-Win Guarantee, Plus, Pro, Singularity, and Pay-As-You-Go tokens can never purchase, boost, or shield ELO. Instead, non-HQ academic merit earns Contribution ELO (Track #18) which unlocks free Arithmo Wallet credits at +50, +100, +250, and +500.',
+    a: 'Never. Under the Zero Pay-to-Win Guarantee, Plus, Pro, Singularity, and Pay-As-You-Go tokens can never purchase, boost, or shield ELO. Instead, general members earn non-monotonic Contribution ELO (Track #18) which unlocks free Arithmo Wallet credits at +50, +100, +250, and +500.',
   },
   {
-    q: 'What happens to my Contribution ELO when I enter Headquarters (HQ)?',
-    a: 'Upon meeting +200 Contribution ELO, 6 consecutive clean matches, and Prime Sovereign approval, your Track #18 Contribution ELO freezes permanently and your isolated Track #19 HQ ELO starts strictly at 100 with zero backdated ELO.',
+    q: 'How does Mutual Exclusion work between Track #18 (Contribution) and Track #19 (HQ Merit)?',
+    a: 'Tracks #18 and #19 are mutually exclusive: regular members ONLY have TRK-18 (where Find-the-Flaw hacks alter contest points live and +/- TRK-18 post-contest without Blackhole flags). HQ staff ONLY have TRK-19 (no TRK-18; HQ contributions credit TRK-19 directly starting at 100). System slashes can reduce TRK-19 for poor problem-setting or abuse of power, while ONLY the Prime Sovereign promotes, demotes, or expels HQ members.',
   },
   {
-    q: 'Why are General Mode and Expert Mode ratings settled on different clocks?',
-    a: 'General Mode (#01–#05) settles gradually between T+30m and T+3h to allow a 3-hour Answer-Key appeal window, whereas Expert Mode (#06–#10) uses a 0–7 proof rubric and settles at T+12h after a 6-hour "Find the Flaw" room hacking phase plus 6-hour server & appeal arbitration.',
+    q: 'How are contest schedules, Pre-Match Contracts, and settlement clocks structured?',
+    a: 'Arithmo-Edge runs Mon–Thu Daily Arena Rounds, Fri Flagship Rounds, Sat Special Windows, and Periodic Sunday Mega Arena Contests protected by a T-30s Pre-Match Contract Lock (and 5-Min Contract). General Mode (#01–#05) settles T+30m–T+3h; Expert Mode (#06–#10) settles T+12h after a 6-hour Find-the-Flaw hacking window plus 6-hour server/HQ arbitration.',
   },
   {
-    q: 'How does the Staged Rollout Architecture (Dec 2026 – March 2027) unlock arenas and portals?',
-    a: 'Dec 16–19, 2026 (V1.0) launches Core Portal (#00), Public Standings (#07), and #05 Mixed Mathematical Olympiad in General Mode only (TRK-05, Seed 200) alongside 2–10p Arena Duels (1–120m), 15-min URL Direct Rival challenges, and 12 Shadow Bots. On Dec 20, 2026, Mixed Expert Mode (TRK-10, Seed 0) activates the full 70/30 Arena ELO alongside Arithmo Forge (Portal #10) for 5-pillar problem authoring. Throughout December 2026 (including the Dec 21–22 BdMO Special Warm-Up Championship), only Mixed (#05) and custom seasonal contests operate. Starting Mid-January – March 2027, Arenas #01–#04 (#01 Number Theory, #02 Algebra, #03 Geometry, #04 Combinatorics) unlock one by one over a 2-month rollout window.',
+    q: 'How do the 14 Federated Portals, Edge Stack, and Dec 2026 – March 2027 Rollout operate?',
+    a: 'The 14 Federated Portals (1 Core + 13 Subsites) run on GitHub Pages + Cloudflare Workers + Firebase with Zero GitHub Actions in Live Flow, a Cloudflare Worker Secret Vault, and a 98% Firestore Read-Shield (GitHub Actions run only offline CI and Zero-PII data lake archival). Dec 16–19, 2026 (V1.0) launches Core Portal (#00), Public Standings (#07), and #05 Mixed General Mode (TRK-05, Seed 200); Dec 20 unlocks Mixed Expert (TRK-10, Seed 0) & Arithmo Forge (#10); Mid-Jan – Mar 2027 unlocks Arenas #01–#04 sequentially.',
   },
 ];
 

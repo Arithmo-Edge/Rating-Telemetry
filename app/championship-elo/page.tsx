@@ -14,7 +14,7 @@ import {
 } from '@/components/ui/TelemetryVisuals';
 
 export const metadata: Metadata = {
-  title: '04. Championship ELO & 500-Seed Calibration (Track #17)',
+  title: '04. Championship ELO & 500-Baseline Calibration (Track #17)',
   description: ROUTES[3].description,
   alternates: {
     canonical: `${SITE_META.canonicalBase}championship-elo/`,
@@ -25,7 +25,7 @@ export default function ChampionshipEloPage() {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
-    name: '04. Championship ELO & 500-Seed Calibration (Track #17)',
+    name: '04. Championship ELO & 500-Baseline Calibration (Track #17)',
     url: `${SITE_META.canonicalBase}championship-elo/`,
     description: ROUTES[3].description,
     mainEntity: {
@@ -60,11 +60,11 @@ export default function ChampionshipEloPage() {
               ROUTE 04 · TRACK #17 · FLAGSHIP TOURNAMENT TELEMETRY
             </div>
             <h1 className="font-display text-3xl sm:text-4xl font-bold leading-tight tracking-tight text-white [text-wrap:balance]">
-              04. Championship ELO &amp; 500-Seed Calibration (Track #17)
+              04. Championship ELO &amp; 500-Baseline Calibration (Track #17)
             </h1>
             <p className="max-w-[70ch] text-sm sm:text-base leading-relaxed text-slate-300">
-              High-stakes flagship tournament telemetry for Saturday National/Seasonal Championships
-              and periodic Sunday Mega Contests.
+              Non-monotonic tournament telemetry for Saturday Special Windows, Seasonal
+              Championships, and Periodic Sunday Mega Arena Contests starting at Seed 0.
             </p>
 
             <div className="flex flex-wrap sm:flex-nowrap items-center gap-3 pt-1">
@@ -72,7 +72,7 @@ export default function ChampionshipEloPage() {
                 href="#calibration-curve"
                 className="inline-flex h-11 max-[480px]:w-full items-center justify-center rounded-lg bg-[#06B6D4] px-4 text-sm font-semibold text-[#0B1120] transition-colors hover:bg-cyan-300 whitespace-nowrap"
               >
-                Inspect 500-Seed Calibration Curve
+                Inspect 500-Baseline Curve
               </a>
               <Link
                 href="/all-rounder"
@@ -92,11 +92,11 @@ export default function ChampionshipEloPage() {
           <div className="flex items-center">
             <SubpageHeroShowcase
               imageKey="championship"
-              badge="500-SEED CALIBRATION ENGINE"
-              metricLabel="CONTESTS #1 TO #6"
-              title="Championship Tournament Window"
+              badge="500-BASELINE CALIBRATION ENGINE"
+              metricLabel="FIRST 6 CONTESTS · SEED 0"
+              title="Championship Calibration Window"
               metricValue="0 → 564"
-              caption="Frontend starts at 0 · Invisible 500 System Expectation Seed"
+              caption="Actual Seed 0 · Backend 500-baseline calibration (first 6 contests)"
             />
           </div>
         </div>
@@ -110,12 +110,12 @@ export default function ChampionshipEloPage() {
               <CardSparkVisual variant="layers" accent="amber" />
             </div>
             <h3 className="font-display text-lg font-bold text-white">
-              December Mixed &amp; Custom Seasonal Championships + Sunday Mega
+              Sat Special Windows &amp; Periodic Sunday Mega Arena Contests
             </h3>
             <p className="text-sm leading-relaxed text-slate-300">
-              Governs Saturday National &amp; Seasonal Championships (including the{' '}
+              Governs Saturday Special Windows &amp; Seasonal Championships (including the{' '}
               <strong className="text-white">Dec 21–22, 2026 BdMO Special Warm-Up Championship</strong>)
-              and periodic Sunday Mega Contests (<strong className="text-white">The Infinite Gauntlet</strong>).
+              and Periodic Sunday Mega Arena Contests (<strong className="text-white">The Infinite Gauntlet</strong>).
               Throughout December 2026, only{' '}
               <strong className="text-cyan-300">Mixed Olympiad (#05)</strong> and custom seasonal
               contests operate, powered ahead of major contests by{' '}
@@ -129,17 +129,11 @@ export default function ChampionshipEloPage() {
               </div>
               <CardSparkVisual variant="spark" accent="amber" />
             </div>
-            <div
-              data-gsap="counter"
-              data-target="35"
-              data-suffix="% Weight"
-              data-final="35% Weight"
-              className="font-mono text-3xl font-bold text-amber-300 tabular-nums"
-            >
-              35% Weight
+            <div className="font-mono text-3xl font-bold text-amber-300 tabular-nums">
+              0.075× Weight
             </div>
             <p className="text-sm leading-relaxed text-slate-300">
-              Exactly <span className="font-mono text-amber-300">35% (0.35 × Championship ELO)</span>{' '}
+              Exactly <span className="font-mono text-amber-300">0.075 × Championship ELO</span>{' '}
               feeds directly into{' '}
               <Link href="/all-rounder" className="text-cyan-300 underline hover:text-cyan-200">
                 Track #16 (Overall All-Rounder ELO)
@@ -150,7 +144,7 @@ export default function ChampionshipEloPage() {
         </div>
       </section>
 
-      {/* 2. THE 500-SEED BACKEND CALIBRATION CURVE */}
+      {/* 2. THE 500-BASELINE BACKEND CALIBRATION CURVE */}
       <section
         id="calibration-curve"
         className="scroll-mt-24 flex flex-col gap-6 rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-8 shadow-sm"
@@ -158,45 +152,44 @@ export default function ChampionshipEloPage() {
         <TelemetrySectionBanner
           imageKey="championship"
           eyebrow="SECTION 02 · TRACK #17 CALIBRATION ENGINE"
-          caption="500-Seed Invisible Backend Anchor & Multi-Profile Calibration Curve"
+          caption="Seed 0 Public Start & Backend 500-Baseline Calibration (First 6 Contests)"
         />
         <SectionHeading
           id="calibration-curve"
-          title="The 500-Seed Backend Calibration Curve"
-          lead="Track #17 separates public display initialization from backend mathematical expectation across a solver's opening 6 flagship championships."
+          title="The 500-Baseline Backend Calibration Curve"
+          lead="Track #17 initializes visibly at Seed 0 while applying a Codeforces-style 500-baseline provisional calibration for the first 6 contests."
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           <div className="flex flex-col gap-2.5 rounded-xl border border-slate-200 bg-slate-50/75 p-5 transition-colors hover:border-sky-300">
             <div className="flex items-center justify-between gap-2">
               <div className="font-mono text-xs font-semibold tracking-wider text-[#0284C7]">
-                FRONTEND DISPLAY
+                ACTUAL STARTING SEED
               </div>
               <CardSparkVisual variant="spark" accent="cyan" />
             </div>
             <div className="font-mono text-3xl font-bold text-[#0284C7]">Starts at 0</div>
             <p className="text-sm leading-relaxed text-[#475569]">
-              Starts visibly at <span className="font-mono font-semibold text-[#0284C7]">0</span> on
-              a solver&apos;s public profile before their first championship round.
+              Actual Championship ELO starting seed is{' '}
+              <span className="font-mono font-semibold text-[#0284C7]">0</span> prior to entering
+              their opening championship round.
             </p>
           </div>
           <div className="flex flex-col gap-2.5 rounded-xl border border-slate-200 bg-slate-50/75 p-5 transition-colors hover:border-indigo-300">
             <div className="flex items-center justify-between gap-2">
               <div className="font-mono text-xs font-semibold tracking-wider text-[#4F46E5]">
-                BACKEND CALIBRATION ENGINE
+                BACKEND PROVISIONAL ENGINE
               </div>
               <CardSparkVisual variant="orbit" accent="indigo" />
             </div>
-            <div className="font-mono text-3xl font-bold text-[#4F46E5]">500 Invisible Seed</div>
+            <div className="font-mono text-3xl font-bold text-[#4F46E5]">500-Baseline (6 Events)</div>
             <p className="text-sm leading-relaxed text-[#475569]">
-              Calibrates the solver across their first{' '}
-              <span className="font-mono font-semibold text-[#4F46E5]">6 championships</span> against
-              an invisible{' '}
+              Backend applies a Codeforces-style{' '}
               <span className="font-mono font-semibold text-[#4F46E5]">
-                500 System Expectation Seed
-              </span>{' '}
-              to prevent artificial rating spikes while converging rapidly to true championship
-              strength.
+                500-baseline provisional calibration for the first 6 contests
+              </span>
+              , reverting to standard rating deltas once the user crosses 500+ or completes 6
+              contests.
             </p>
           </div>
         </div>
@@ -212,12 +205,12 @@ export default function ChampionshipEloPage() {
         <TelemetrySectionBanner
           imageKey="hero"
           eyebrow="SECTION 03 · NATIONAL & SUNDAY MEGA SIMULATOR"
-          caption="Dec 21–22 BdMO Special Warm-Up Championship (Mixed #05), Infinite Gauntlet & 0.35× Feed"
+          caption="Dec 21–22 BdMO Special Warm-Up Championship (Mixed #05), Infinite Gauntlet & 0.075× Feed"
         />
         <SectionHeading
           id="championship-formats"
           title="National Championship & Sunday Mega Format Simulator"
-          lead="Compare Saturday National & Seasonal Championships (December Mixed #05 & custom seasonal rounds including the Dec 21–22 BdMO Special Warm-Up Championship) against Sunday Mega Contests and Dec 20 Portal #10 Arithmo Forge authoring audits."
+          lead="Compare Saturday Special Windows & Seasonal Championships (including the Dec 21–22 BdMO Special Warm-Up Championship) against Periodic Sunday Mega Arena Contests and Dec 20 Portal #10 Arithmo Forge authoring audits."
         />
         <ChampionshipFormatExplorer />
       </section>

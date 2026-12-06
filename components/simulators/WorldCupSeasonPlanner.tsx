@@ -13,26 +13,29 @@ const TARGET_BANDS = [
 
 export function WorldCupSeasonPlanner() {
   const [targetId, setTargetId] = useState<(typeof TARGET_BANDS)[number]['id']>('cutoff');
-  const [currentArenasSum, setCurrentArenasSum] = useState<number>(1420);
+  const [arenaLevel, setArenaLevel] = useState<number>(1400);
   const [currentChamp, setCurrentChamp] = useState<number>(480);
   const [currentAcademy, setCurrentAcademy] = useState<number>(440);
+  const [academyActive, setAcademyActive] = useState<boolean>(true);
   const [cleanStreak, setCleanStreak] = useState<number>(6);
 
   const selectedTarget = TARGET_BANDS.find((t) => t.id === targetId) || TARGET_BANDS[1];
 
   const metrics = useMemo(() => {
-    const champFeed = 0.35 * currentChamp;
-    const academyFeed = 0.5 * currentAcademy;
-    const currentTotal = currentArenasSum + champFeed + academyFeed;
-    const gap = Math.max(0, selectedTarget.target - currentTotal);
+    const rmsGain = Math.max(0, arenaLevel - 60);
+    const champFeed = 0.075 * currentChamp;
+    const academyFeed = academyActive ? 0.075 * currentAcademy : 0;
+    const currentTotal = Number((240 + rmsGain + champFeed + academyFeed).toFixed(2));
+    const gap = Math.max(0, Number((selectedTarget.target - currentTotal).toFixed(2)));
     const progressPct = Math.min(100, (currentTotal / selectedTarget.target) * 100);
 
     // Equivalent ways to close the gap cleanly via single sources
-    const perArenaNeeded = gap > 0 ? Math.ceil(gap / 5) : 0;
-    const champNeeded = gap > 0 ? Math.ceil(gap / 0.35) : 0;
-    const academyNeeded = gap > 0 ? Math.ceil(gap / 0.5) : 0;
+    const perArenaNeeded = gap > 0 ? Math.ceil(gap) : 0;
+    const champNeeded = gap > 0 ? Math.ceil(gap / 0.075) : 0;
+    const academyNeeded = gap > 0 ? Math.ceil(gap / 0.075) : 0;
 
     return {
+      rmsGain,
       champFeed,
       academyFeed,
       currentTotal,
@@ -43,7 +46,7 @@ export function WorldCupSeasonPlanner() {
       academyNeeded,
       forgeUnlocked: currentTotal >= 1500 && cleanStreak >= 6,
     };
-  }, [currentArenasSum, currentChamp, currentAcademy, selectedTarget, cleanStreak]);
+  }, [arenaLevel, currentChamp, currentAcademy, academyActive, selectedTarget, cleanStreak]);
 
   return (
     <div className="flex flex-col gap-6">
@@ -71,39 +74,57 @@ export function WorldCupSeasonPlanner() {
         <div className="flex flex-col gap-4 rounded-xl border border-slate-200 bg-slate-50/75 p-5">
           <TelemetrySlider
             id="wc-arenas-sum"
-            label="Combined 5 Domain Arenas Sum (#11–#15)"
-            value={currentArenasSum}
-            min={300}
-            max={3500}
-            maxInput={5000}
-            step={20}
+            label="5-Arena Weighted Rating Level (#11–#15 · Seed 60)"
+            value={arenaLevel}
+            min={60}
+            max={3000}
+            maxInput={4000}
+            step={10}
+            badgeText={`RMS +${metrics.rmsGain}`}
             valueAccentClass="text-[#0284C7]"
-            onChange={setCurrentArenasSum}
+            onChange={setArenaLevel}
           />
           <TelemetrySlider
             id="wc-champ-val"
-            label="Championship ELO (#17 · × 0.35)"
+            label="Championship ELO (#17 · × 0.075)"
             value={currentChamp}
             min={0}
-            max={1500}
-            maxInput={3000}
+            max={2000}
+            maxInput={3500}
             step={10}
-            badgeText={`+${metrics.champFeed.toFixed(1)}`}
+            badgeText={`+${metrics.champFeed.toFixed(2)}`}
             valueAccentClass="text-[#D97706]"
             onChange={setCurrentChamp}
           />
-          <TelemetrySlider
-            id="wc-acad-val"
-            label="Member Academy ELO (#20 · × 0.50)"
-            value={currentAcademy}
-            min={0}
-            max={1500}
-            maxInput={3000}
-            step={10}
-            badgeText={`+${metrics.academyFeed.toFixed(1)}`}
-            valueAccentClass="text-[#4F46E5]"
-            onChange={setCurrentAcademy}
-          />
+          <div className="flex flex-col gap-2">
+            <TelemetrySlider
+              id="wc-acad-val"
+              label="Member Academy ELO (#20 · × 0.075 active)"
+              value={currentAcademy}
+              min={0}
+              max={2000}
+              maxInput={3500}
+              step={10}
+              badgeText={academyActive ? `+${metrics.academyFeed.toFixed(2)}` : 'Frozen (+0.00)'}
+              valueAccentClass="text-[#4F46E5]"
+              onChange={setCurrentAcademy}
+            />
+            <div className="flex items-center justify-between gap-2 font-mono text-[11px]">
+              <span className="text-slate-500">Applies ONLY while academy membership is active</span>
+              <button
+                type="button"
+                onClick={() => setAcademyActive((v) => !v)}
+                aria-pressed={academyActive}
+                className={`rounded-md border px-2 py-0.5 font-semibold cursor-pointer ${
+                  academyActive
+                    ? 'border-emerald-300 bg-emerald-50 text-emerald-700'
+                    : 'border-amber-300 bg-amber-50 text-amber-800'
+                }`}
+              >
+                {academyActive ? 'Active' : 'Left / Removed (Frozen)'}
+              </button>
+            </div>
+          </div>
           <TelemetrySlider
             id="wc-clean-streak"
             label="Consecutive Clean Matches (Portal #10 Gate: 6)"
@@ -128,7 +149,7 @@ export function WorldCupSeasonPlanner() {
             </div>
             <div className="flex items-baseline justify-between gap-2">
               <span className="font-mono text-3xl font-bold text-white tabular-nums">
-                {metrics.currentTotal.toFixed(1)}
+                {metrics.currentTotal.toFixed(2)}
               </span>
               <span className="font-mono text-sm text-cyan-300 tabular-nums">
                 / {selectedTarget.target} Target
@@ -148,7 +169,7 @@ export function WorldCupSeasonPlanner() {
             <p className="text-xs text-slate-300">{selectedTarget.desc}</p>
             <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-2.5 font-mono text-xs">
               <span className={metrics.gap === 0 ? 'text-emerald-300 font-bold' : 'text-amber-300 font-bold'}>
-                {metrics.gap === 0 ? 'Target Achieved!' : `${metrics.gap.toFixed(1)} ELO Remaining`}
+                {metrics.gap === 0 ? 'Target Achieved!' : `${metrics.gap.toFixed(2)} ELO Remaining`}
               </span>
               <span className="flex items-center gap-1 text-slate-300">
                 <CheckCircle2 className={`h-3.5 w-3.5 ${metrics.forgeUnlocked ? 'text-emerald-400' : 'text-slate-500'}`} aria-hidden="true" />
@@ -160,13 +181,13 @@ export function WorldCupSeasonPlanner() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div className="flex flex-col gap-1 rounded-xl border border-sky-200 bg-sky-50/75 p-4">
               <div className="flex items-center justify-between font-mono text-[10px] font-bold text-[#0284C7]">
-                <span>VIA 5 ARENAS</span>
+                <span>VIA 5 ARENAS (RMS)</span>
                 <Compass className="h-3.5 w-3.5" aria-hidden="true" />
               </div>
               <div className="font-mono text-xl font-bold text-[#0F172A] tabular-nums">
                 +{metrics.perArenaNeeded}
               </div>
-              <span className="text-[11px] text-slate-600">Weighted gain per domain (#11–#15)</span>
+              <span className="text-[11px] text-slate-600">Uniform gain across #11–#15</span>
             </div>
 
             <div className="flex flex-col gap-1 rounded-xl border border-amber-200 bg-amber-50/75 p-4">
@@ -177,7 +198,7 @@ export function WorldCupSeasonPlanner() {
               <div className="font-mono text-xl font-bold text-[#0F172A] tabular-nums">
                 +{metrics.champNeeded}
               </div>
-              <span className="text-[11px] text-slate-600">Track #17 gain (at 0.35× weight)</span>
+              <span className="text-[11px] text-slate-600">Track #17 gain (at 0.075× weight)</span>
             </div>
 
             <div className="flex flex-col gap-1 rounded-xl border border-indigo-200 bg-indigo-50/75 p-4">
@@ -188,7 +209,7 @@ export function WorldCupSeasonPlanner() {
               <div className="font-mono text-xl font-bold text-[#0F172A] tabular-nums">
                 +{metrics.academyNeeded}
               </div>
-              <span className="text-[11px] text-slate-600">Member Academy (at 0.50× weight)</span>
+              <span className="text-[11px] text-slate-600">Active Member Academy (at 0.075×)</span>
             </div>
           </div>
         </div>

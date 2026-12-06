@@ -33,7 +33,7 @@ export default function CoreArenasPage() {
     name: '02. Core 15 Arena ELOs (5 Arenas × 3 Tiers)',
     url: `${SITE_META.canonicalBase}core-arenas/`,
     description:
-      'Core 15 Domain Arena ELO architecture governed by the Olympiad-prioritized weighted formula Arena ELO = (0.70 × Expert ELO) + (0.30 × General ELO) initialized at Seed 60. Staged Rollout: V1.0 (Dec 16–19, 2026) launches #05 Mixed General Mode (TRK-05, Seed 200); Dec 20 unlocks Expert Mode (TRK-10, Seed 0) & Arithmo Forge (#10); Mid-Jan – Mar 2027 sequentially unlocks #01–#04.',
+      'Core 15 non-monotonic Domain Arena ELO architecture governed by Weighted (70/30) Arena ELO = Math.round((0.70 × Expert ELO) + (0.30 × General ELO)) initialized at Seed 60, with a 3–4 contest Provisional Boost and anti-smurfing protections. Staged Rollout: V1.0 (Dec 16–19, 2026) launches #05 Mixed General Mode (TRK-05, Seed 200); Dec 20 unlocks Expert Mode (TRK-10, Seed 0) & Arithmo Forge (#10); Mid-Jan – Mar 2027 sequentially unlocks #01–#04.',
     mainEntity: {
       '@type': 'FAQPage',
       mainEntity: [
@@ -42,7 +42,7 @@ export default function CoreArenasPage() {
           name: 'What is the canonical weighted formula for Tracks #11–#15 Domain Arena ELOs?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Domain Arena ELO is computed as (0.70 × Expert ELO) + (0.30 × General ELO), prioritizing Olympiad deductive proof mastery (70%) alongside calculation speed (30%) for a baseline seed of (0.70 × 0) + (0.30 × 200) = 60.',
+            text: 'Domain Arena ELO is Weighted (70/30): Math.round((0.70 × Expert ELO) + (0.30 × General ELO)), prioritizing Olympiad deductive proof mastery (70%) alongside calculation speed (30%) for a baseline seed of 60.',
           },
         },
         {
@@ -121,7 +121,7 @@ export default function CoreArenasPage() {
               metricLabel="TRACKS #01 TO #15"
               title="5 Canonical Arenas × 3 Tiers"
               metricValue="200 / 0 / 60"
-              caption="General (#01–#05) · Expert (#06–#10) · Weighted 70/30 Arena ELO (#11–#15)"
+              caption="General (#01–#05) · Expert (#06–#10) · Weighted (70/30) Arena ELO (#11–#15)"
             />
           </div>
         </div>
@@ -258,16 +258,19 @@ export default function CoreArenasPage() {
 
         <div className="flex flex-col gap-4 rounded-xl border border-emerald-200 bg-emerald-50/40 p-5">
           <div className="font-mono text-xs font-semibold tracking-wider text-[#059669]">
-            LAYER C · TRACKS #11–#15 · DOMAIN ARENA ELO (70% EXPERT / 30% GENERAL · STARTS AT 60)
+            LAYER C · TRACKS #11–#15 · WEIGHTED (70/30) ARENA ELO (NON-MONOTONIC · STARTS AT 60)
           </div>
           <FormulaBox
-            formula="Arena ELO = (0.70 × Expert ELO) + (0.30 × General ELO)"
+            formula="Arena ELO = Math.round((0.70 × Expert ELO) + (0.30 × General ELO))"
             copyLabel="Copied to clipboard"
             accent="emerald"
           >
             <div className="flex flex-wrap items-center gap-2.5 text-sm sm:text-base font-bold">
-              <span>Arena ELO</span>
+              <span>Arena Weighted (70/30)</span>
               <span>=</span>
+              <span className="rounded-md border border-emerald-400/40 bg-emerald-500/10 px-2.5 py-1 text-emerald-300">
+                round(
+              </span>
               <span className="rounded-md border border-indigo-400/40 bg-indigo-500/10 px-2.5 py-1 text-indigo-300">
                 (0.70 × Expert ELO)
               </span>
@@ -275,17 +278,24 @@ export default function CoreArenasPage() {
               <span className="rounded-md border border-cyan-400/40 bg-cyan-500/10 px-2.5 py-1 text-cyan-300">
                 (0.30 × General ELO)
               </span>
+              <span className="rounded-md border border-emerald-400/40 bg-emerald-500/10 px-2.5 py-1 text-emerald-300">
+                )
+              </span>
             </div>
           </FormulaBox>
           <p className="text-sm leading-relaxed text-[#475569]">
-            <strong className="text-[#0F172A]">Initial State:</strong> Since{' '}
+            <strong className="text-[#0F172A]">Initial State &amp; Provisional Boost:</strong> Since{' '}
             <span className="font-mono font-semibold text-[#0284C7]">General ELO = 200</span> and{' '}
             <span className="font-mono font-semibold text-[#4F46E5]">Expert ELO = 0</span> at
-            initialization, every Olympiad-weighted Domain Arena ELO starts at{' '}
+            initialization, every Weighted (70/30) Domain Arena ELO starts at{' '}
             <span className="font-mono font-semibold text-[#059669]">
-              (0.70 × 0) + (0.30 × 200) = 60
+              round((0.70 × 0) + (0.30 × 200)) = 60
             </span>
-            .
+            . Arena tracks are non-monotonic and apply a Codeforces-style{' '}
+            <strong className="text-[#0F172A]">
+              Provisional Boost during the first 3–4 contests
+            </strong>{' '}
+            with strict anti-smurfing protections.
           </p>
         </div>
       </section>

@@ -33,7 +33,7 @@ function ArenaRadarPentagon({
   const cx = w / 2;
   const cy = 134;
   const maxR = 82;
-  const scaleMax = 1500;
+  const scaleMax = 3000;
   const levels = [0.25, 0.5, 0.75, 1];
 
   const pointAt = (idx: number, ratio: number) => {
@@ -57,7 +57,7 @@ function ArenaRadarPentagon({
     <div className="flex flex-col items-center justify-center rounded-xl border border-slate-200 bg-slate-50 p-3.5">
       <div className="mb-1 flex w-full items-center justify-between font-mono text-[10px] uppercase tracking-wider text-slate-500">
         <span>5-Arena Radar · #11–#15</span>
-        <span className="font-semibold text-[#0284C7] tabular-nums">Scale 0–1500</span>
+        <span className="font-semibold text-[#0284C7] tabular-nums">Scale 0–3000</span>
       </div>
       <svg
         viewBox={`0 0 ${w} ${h}`}
@@ -170,8 +170,9 @@ export function MasterCompositeSimulator() {
       exp: a.expDefault,
     })),
   );
-  const [champ, setChamp] = useState(500);
-  const [academy, setAcademy] = useState(340);
+  const [champ, setChamp] = useState(0);
+  const [academy, setAcademy] = useState(0);
+  const [academyActive, setAcademyActive] = useState(true);
   const [activePreset, setActivePreset] = useState<string>('baseline');
 
   const arenaElos = useMemo(
@@ -185,8 +186,9 @@ export function MasterCompositeSimulator() {
         arenaElos,
         championshipElo: champ,
         memberAcademyElo: academy,
+        academyActive,
       }),
-    [arenaElos, champ, academy],
+    [arenaElos, champ, academy, academyActive],
   );
 
   const arenaByKey = useMemo(() => {
@@ -283,18 +285,18 @@ export function MasterCompositeSimulator() {
               </div>
               <div className="flex flex-wrap items-baseline gap-3">
                 <div className="font-mono text-4xl font-bold text-[#0284C7] tabular-nums">
-                  {result.overallAllRounder.toFixed(1)}
+                  {result.overallAllRounder.toFixed(2)}
                 </div>
                 <span className="font-mono text-xs text-[#475569] tabular-nums">
-                  = {result.arenaSum.toFixed(1)} + {result.champContrib.toFixed(1)} +{' '}
-                  {result.academyContrib.toFixed(1)}
+                  = 240.00 + {result.rmsComponent.toFixed(2)} + {result.champContrib.toFixed(2)} +{' '}
+                  {result.academyContrib.toFixed(2)}
                 </span>
               </div>
             </div>
 
               <FormulaBox
-              formula="Overall All-Rounder = Σ(5 Arenas) + 0.35×Champ + 0.50×Academy"
-              copyText="Overall All-Rounder ELO = Sum(i=1 to 5)[Arena ELO_i] + (0.35 * Championship ELO) + (0.50 * Member Academy ELO)"
+              formula="TRK-16 = round(240 + sqrt(sum(max(0, Arena_ELO_i - 60)^2)/5) + 0.075 × (Champ + Active Acad), 2)"
+              copyText="TRK-16 = round(240 + sqrt(sum(max(0, Arena_ELO_i - 60)^2 for i in 1..5) / 5) + 0.075 * (Championship_ELO + Active_Member_Academy_ELO), 2)"
               copyLabel="Copied to clipboard"
               accent="cyan"
             />
@@ -309,7 +311,7 @@ export function MasterCompositeSimulator() {
                 href="/tiers-and-ranks"
                 className="font-mono text-xs font-semibold text-[#0284C7] hover:underline whitespace-nowrap"
               >
-                View Full 95+ Rank Matrix →
+                View Full 100-Rank Matrix →
               </Link>
             </div>
           </div>
@@ -317,19 +319,19 @@ export function MasterCompositeSimulator() {
           <ArenaRadarPentagon axes={radarAxes} />
         </div>
 
-        {/* Tracks #11-#15 Sum */}
+        {/* Tracks #11-#15 RMS Gain */}
         <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-colors hover:border-sky-300">
           <div className="flex items-center justify-between gap-2">
             <div className="font-mono text-xs font-semibold tracking-wider text-[#4F46E5]">
-              TRACKS #11–#15 SUM
+              5-ARENA RMS GAIN ABOVE 60
             </div>
             <CardSparkVisual variant="spark" accent="indigo" />
           </div>
           <div className="font-mono text-3xl font-bold text-[#4F46E5] tabular-nums">
-            {result.arenaSum.toFixed(1)}
+            +{result.rmsComponent.toFixed(2)}
           </div>
           <p className="text-sm leading-relaxed text-[#475569]">
-            Combined sum of Algebra, Combinatorics, Geometry, Number Theory &amp; Mixed 70/30 weighted Arena ELOs
+            Root Mean Square deviation across all 5 Weighted (70/30) Arena ELOs above 60, added to the 240.00 starting seed
           </p>
         </div>
 
@@ -388,16 +390,16 @@ export function MasterCompositeSimulator() {
               />
             </div>
             <div className="flex items-center justify-between font-mono text-[11px] text-[#475569] tabular-nums">
-              <span>0 ELO</span>
-              <span>{forgePct.toFixed(1)}% toward 1500.0 Gate</span>
+              <span>240 Seed</span>
+              <span>{forgePct.toFixed(1)}% toward 1500.00 Gate</span>
               <span>1500+</span>
             </div>
           </div>
 
           <p className="text-sm leading-relaxed text-[#475569]">
             {result.forgeEligible
-              ? `Cleared 1500+ Forge gate by +${(result.overallAllRounder - 1500).toFixed(1)} ELO`
-              : `${(1500 - result.overallAllRounder).toFixed(1)} ELO remaining to unlock 1500+ Forge`}
+              ? `Cleared 1500+ Forge gate by +${(result.overallAllRounder - 1500).toFixed(2)} ELO`
+              : `${(1500 - result.overallAllRounder).toFixed(2)} ELO remaining to unlock 1500+ Forge`}
           </p>
         </div>
 
@@ -463,7 +465,7 @@ export function MasterCompositeSimulator() {
                   </h3>
                 </div>
                 <span className="rounded-full border border-sky-200 bg-sky-50 px-2.5 py-0.5 font-mono text-xs font-bold text-[#0284C7] tabular-nums">
-                  Arena: {weightedArenaElo.toFixed(1)}
+                  Weighted (70/30): {weightedArenaElo}
                 </span>
               </div>
 
@@ -473,7 +475,7 @@ export function MasterCompositeSimulator() {
                   label={`Track ${arena.genTrack} General (Seed 200)`}
                   value={arena.gen}
                   min={0}
-                  max={1500}
+                  max={2800}
                   maxInput={3500}
                   step={10}
                   valueAccentClass="text-[#0284C7]"
@@ -485,7 +487,7 @@ export function MasterCompositeSimulator() {
                   label={`Track ${arena.expTrack} Expert (Seed 0)`}
                   value={arena.exp}
                   min={0}
-                  max={1500}
+                  max={2800}
                   maxInput={3500}
                   step={10}
                   valueAccentClass="text-[#4F46E5]"
@@ -502,26 +504,26 @@ export function MasterCompositeSimulator() {
         <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-colors hover:border-sky-300">
           <TelemetrySlider
             id="home-sim-champ"
-            label="Track #17 · Championship ELO (35% weight)"
+            label="Track #17 · Championship ELO (0.075× weight)"
             value={champ}
             min={0}
-            max={1500}
+            max={2000}
             maxInput={3500}
             step={10}
             valueAccentClass="text-[#D97706]"
-            badgeText={`+${result.champContrib.toFixed(1)}`}
+            badgeText={`+${result.champContrib.toFixed(2)}`}
             onChange={(val) => {
               setActivePreset('');
               setChamp(val);
             }}
           />
           <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-[#475569]">
-            <span>500-Seed Contests #1–#6</span>
+            <span>Seed 0 · 500-Baseline (6 Contests)</span>
             <span aria-hidden="true">·</span>
             <span>
               Contribution:{' '}
               <strong className="text-[#D97706] tabular-nums">
-                +{result.champContrib.toFixed(1)}
+                +{result.champContrib.toFixed(2)}
               </strong>
             </span>
           </div>
@@ -530,28 +532,38 @@ export function MasterCompositeSimulator() {
         <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-colors hover:border-sky-300">
           <TelemetrySlider
             id="home-sim-academy"
-            label="Track #20 · Member Academy ELO (50% weight)"
+            label="Track #20 · Member Academy ELO (0.075× active)"
             value={academy}
             min={0}
-            max={1500}
+            max={2000}
             maxInput={3500}
             step={10}
             valueAccentClass="text-[#059669]"
-            badgeText={`+${result.academyContrib.toFixed(1)}`}
+            badgeText={academyActive ? `+${result.academyContrib.toFixed(2)}` : 'Frozen (+0.00)'}
             onChange={(val) => {
               setActivePreset('');
               setAcademy(val);
             }}
           />
-          <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-[#475569]">
-            <span>Dual-Layer Cohort Telemetry</span>
-            <span aria-hidden="true">·</span>
+          <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-[#475569]">
             <span>
               Contribution:{' '}
               <strong className="text-[#059669] tabular-nums">
-                +{result.academyContrib.toFixed(1)}
+                +{result.academyContrib.toFixed(2)}
               </strong>
             </span>
+            <button
+              type="button"
+              onClick={() => setAcademyActive((v) => !v)}
+              aria-pressed={academyActive}
+              className={`rounded-md border px-2.5 py-1 text-[11px] font-semibold transition-colors cursor-pointer ${
+                academyActive
+                  ? 'border-emerald-300 bg-emerald-50 text-emerald-800'
+                  : 'border-amber-300 bg-amber-50 text-amber-800'
+              }`}
+            >
+              {academyActive ? 'Membership Active (0.075×)' : 'Left / Removed (Frozen)'}
+            </button>
           </div>
         </div>
       </div>

@@ -192,7 +192,7 @@ export function ChampionshipCalibrationChart() {
               fontSize="10.5"
               fontWeight="700"
             >
-              Invisible Backend Seed: 500
+              500-Baseline (First 6 Contests)
             </text>
 
             <path d={areaPath} fill="url(#champCurveFillLight)" />
@@ -271,13 +271,13 @@ export function ChampionshipCalibrationChart() {
           </div>
           <div className="flex flex-col justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 p-4 font-mono text-xs">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[#475569]">Backend Calibration Anchor:</span>
-              <strong className="text-[#4F46E5]">500 System Expectation Seed</strong>
+              <span className="text-[#475569]">Calibration Rule:</span>
+              <strong className="text-[#4F46E5]">Seed 0 · 500-Baseline (First 6 Contests / &lt;500)</strong>
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[#475569]">Track #16 Cross-Feed (0.35 × ELO):</span>
+              <span className="text-[#475569]">Track #16 Cross-Feed (0.075 × ELO):</span>
               <strong className="text-[#D97706] tabular-nums">
-                +{(selectedPt.displayElo * 0.35).toFixed(1)} All-Rounder ELO
+                +{(selectedPt.displayElo * 0.075).toFixed(2)} All-Rounder ELO
               </strong>
             </div>
             <div className="flex flex-wrap items-center gap-2">
@@ -307,7 +307,7 @@ export function ChampionshipCalibrationChart() {
                 Backend Seed
               </th>
               <th className="border-b border-slate-700 bg-slate-900 px-4 py-3.5 text-right whitespace-nowrap">
-                0.35 × All-Rounder Feed
+                0.075 × All-Rounder Feed
               </th>
               <th className="border-b border-slate-700 bg-slate-900 px-4 py-3.5 min-w-[160px] whitespace-nowrap">
                 500-Seed Convergence
@@ -362,8 +362,8 @@ export function ChampionshipCalibrationChart() {
                           <strong className="text-[#4F46E5]">{pt.backendSeed}</strong>
                         </div>
                         <div className="flex items-center justify-between">
-                          <span className="text-slate-500">0.35 × All-Rounder Feed</span>
-                          <strong className="text-[#D97706]">+{(pt.displayElo * 0.35).toFixed(1)}</strong>
+                          <span className="text-slate-500">0.075 × All-Rounder Feed</span>
+                          <strong className="text-[#D97706]">+{(pt.displayElo * 0.075).toFixed(2)}</strong>
                         </div>
                         <div className="flex items-center justify-between gap-3 pt-1 border-t border-slate-200">
                           <span className="text-slate-500 shrink-0">500-Seed Convergence</span>
@@ -395,7 +395,7 @@ export function ChampionshipCalibrationChart() {
                     {pt.backendSeed}
                   </td>
                   <td className="hidden md:table-cell border-b border-slate-100 px-4 py-3.5 text-right font-mono text-xs font-semibold text-[#D97706] tabular-nums whitespace-nowrap">
-                    +{(pt.displayElo * 0.35).toFixed(1)}
+                    +{(pt.displayElo * 0.075).toFixed(2)}
                   </td>
                   <td className="hidden md:table-cell border-b border-slate-100 px-4 py-3.5">
                     <div className="flex items-center gap-2">

@@ -280,7 +280,7 @@ export function ArenaDomainDeepDive() {
                   {step.delta} ELO
                 </span>
                 <span className="text-[#475569]">
-                  Arena: <strong className="text-[#0284C7]">{step.arenaElo.toFixed(1)}</strong>
+                  Arena: <strong className="text-[#0284C7]">{step.arenaElo}</strong>
                 </span>
                 <span className="rounded border border-slate-200 bg-white px-2 py-0.5 text-[10px] font-semibold text-[#4F46E5]">
                   {step.segment.name}
@@ -292,7 +292,7 @@ export function ArenaDomainDeepDive() {
           <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-2.5 font-mono text-xs">
             <span className="flex items-center gap-1.5 text-[#059669] font-semibold">
               <Award className="h-4 w-4" aria-hidden="true" />
-              <span>Projected Arena ELO ({activeDomain.arenaTrackNum}): {finalStep.arenaElo.toFixed(1)}</span>
+              <span>Projected Arena ELO ({activeDomain.arenaTrackNum}): {finalStep.arenaElo}</span>
             </span>
             <span className="text-slate-500">Gen {finalStep.genElo} · Exp {finalStep.expElo}</span>
           </div>

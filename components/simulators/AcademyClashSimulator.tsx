@@ -12,6 +12,7 @@ export function AcademyClashSimulator() {
   const [top3Combined, setTop3Combined] = useState<number>(4760);
   const [clashOutcome, setClashOutcome] = useState<'win' | 'draw' | 'loss'>('win');
   const [memberEarn, setMemberEarn] = useState<number>(600);
+  const [membershipActive, setMembershipActive] = useState<boolean>(true);
 
   const sim = useMemo(() => {
     const clashDelta = clashOutcome === 'win' ? 140 : clashOutcome === 'draw' ? 30 : -95;
@@ -40,7 +41,7 @@ export function AcademyClashSimulator() {
       after,
       promoted,
       newMember,
-      feedAllRounder: Number((newMember * 0.5).toFixed(1)),
+      feedAllRounder: membershipActive ? Number((newMember * 0.075).toFixed(2)) : 0,
       feedContribution: Number((newMember * 0.1).toFixed(1)),
       safeSlug:
         academyHandle
@@ -48,7 +49,7 @@ export function AcademyClashSimulator() {
           .toLowerCase()
           .replace(/[^a-z0-9-]/g, '') || 'olympiad-edge',
     };
-  }, [academyHandle, top50Avg, groupClashBase, top3Combined, clashOutcome, memberEarn]);
+  }, [academyHandle, top50Avg, groupClashBase, top3Combined, clashOutcome, memberEarn, membershipActive]);
 
   return (
     <div className="flex flex-col gap-6">
@@ -177,13 +178,31 @@ export function AcademyClashSimulator() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="flex flex-col gap-1.5 rounded-xl border border-sky-200 bg-sky-50/75 p-4">
-              <span className="font-mono text-[11px] font-bold text-[#0284C7]">
-                50% ALL-ROUNDER FEED (#16)
-              </span>
-              <div className="font-mono text-2xl font-bold text-[#0F172A] tabular-nums">
-                +{sim.feedAllRounder.toFixed(1)}
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono text-[11px] font-bold text-[#0284C7]">
+                  0.075× ALL-ROUNDER FEED (#16)
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setMembershipActive((v) => !v)}
+                  aria-pressed={membershipActive}
+                  className={`rounded border px-1.5 py-0.5 font-mono text-[10px] font-semibold cursor-pointer ${
+                    membershipActive
+                      ? 'border-emerald-300 bg-emerald-50 text-emerald-700'
+                      : 'border-amber-300 bg-amber-50 text-amber-800'
+                  }`}
+                >
+                  {membershipActive ? 'Active' : 'Frozen'}
+                </button>
               </div>
-              <span className="text-xs text-[#475569]">0.50 × {sim.newMember} Member Academy ELO</span>
+              <div className="font-mono text-2xl font-bold text-[#0F172A] tabular-nums">
+                +{sim.feedAllRounder.toFixed(2)}
+              </div>
+              <span className="text-xs text-[#475569]">
+                {membershipActive
+                  ? `0.075 × ${sim.newMember} Member Academy ELO (active only)`
+                  : 'Bonus freezes immediately upon leaving or removal'}
+              </span>
             </div>
 
             <div className="flex flex-col gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50/75 p-4">
@@ -193,7 +212,7 @@ export function AcademyClashSimulator() {
               <div className="font-mono text-2xl font-bold text-[#0F172A] tabular-nums">
                 +{sim.feedContribution.toFixed(1)}
               </div>
-              <span className="text-xs text-[#475569]">0.10 × {sim.newMember} Member Academy ELO</span>
+              <span className="text-xs text-[#475569]">0.10 × {sim.newMember} regular member feed</span>
             </div>
           </div>
 

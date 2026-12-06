@@ -26,7 +26,7 @@ export const SITE_META: SiteMeta = {
   brand: 'Arithmo-Edge',
   hubTitle: 'Arithmo-Edge: 20-ELO Rating Telemetry Hub',
   poweredBy: 'Olympiad Edge',
-  canonicalBase: 'https://rayaantasnim.github.io/Rating-Telemetry/',
+  canonicalBase: 'https://arithmo-edge.github.io/Rating-Telemetry/',
   sourceRepo: 'https://github.com/rayaantasnim/Rating-Telemetry',
   founders: [
     { name: 'Rayaan Tasnim', handle: '@rayaantasnim', role: 'Co-Founder & Core System Architect' },
@@ -35,12 +35,12 @@ export const SITE_META: SiteMeta = {
   sisterPortals: [
     {
       name: 'Contest-Portal',
-      url: 'https://rayaantasnim.github.io/Contest-Portal/',
+      url: 'https://arithmo-edge.github.io/Contest-Portal/',
       role: 'Live Arena Matchmaking & Timed Olympiad Rounds',
     },
     {
       name: 'Arithmo-Version',
-      url: 'https://rayaantasnim.github.io/Arithmo-Version/',
+      url: 'https://arithmo-edge.github.io/Arithmo-Version/',
       role: 'Release Telemetry, SDK Versioning & Changelog Ledger',
     },
   ],
@@ -54,7 +54,7 @@ export const ROUTES: TelemetryRoute[] = [
     href: '/',
     fullTitle: '01. Home — Master 20-ELO Telemetry Hub',
     description:
-      'Official Arithmo-Edge 20-ELO Rating Telemetry Hub powered by Olympiad Edge. Staged Rollout: V1.0 (Dec 16–19, 2026) launches Core Portal (#00), Public Standings (#07), and Mixed Olympiad (#05) General Mode (TRK-05, Seed 200); Dec 20 unlocks Expert Mode (TRK-10, Seed 0) & Arithmo Forge (#10); Dec 21–22 BdMO Special Warm-Up runs Mixed-only; Mid-Jan – Mar 2027 unlocks Arenas #01–#04 sequentially alongside 70/30 Arena ELO (Seed 60) and Track #16 (Seed 300).',
+      'Official Arithmo-Edge 20-ELO Rating Telemetry Hub powered by Olympiad Edge (all 20 tracks dynamic/non-monotonic). Staged Rollout: V1.0 (Dec 16–19, 2026) launches Core Portal (#00), Public Standings (#07), and Mixed Olympiad (#05) General Mode (TRK-05, Seed 200); Dec 20 unlocks Expert Mode (TRK-10, Seed 0) & Arithmo Forge (#10); Dec 21–22 BdMO Special Warm-Up runs Mixed-only; Mid-Jan – Mar 2027 unlocks Arenas #01–#04 sequentially alongside Weighted (70/30) Arena ELO (Seed 60) and RMS Track #16 (Seed 240.00).',
     accent: 'cyan',
   },
   {
@@ -64,7 +64,7 @@ export const ROUTES: TelemetryRoute[] = [
     href: '/core-arenas',
     fullTitle: '02. Core 15 Arena ELOs (General, Expert & Weighted 70/30 Arenas)',
     description:
-      'Deterministic domain-isolated rating architecture across 5 core Olympiad disciplines with 70% Expert / 30% General weighted Arena ELOs (Seed 60). V1.0 launches #05 Mixed Olympiad General Mode (TRK-05, Dec 16–19), unlocks Expert Mode (TRK-10, Dec 20), and sequentially unlocks Arenas #01–#04 one by one from Mid-January to March 2027.',
+      'Deterministic domain-isolated rating architecture across 5 core Olympiad disciplines with Weighted (70/30) Arena ELOs = round(0.70 × Expert + 0.30 × General) (Seed 60) and Provisional Boost during the first 3–4 contests with anti-smurfing protections. V1.0 launches #05 Mixed Olympiad General Mode (TRK-05, Dec 16–19), unlocks Expert Mode (TRK-10, Dec 20), and sequentially unlocks Arenas #01–#04 from Mid-January to March 2027.',
     accent: 'cyan',
   },
   {
@@ -74,7 +74,7 @@ export const ROUTES: TelemetryRoute[] = [
     href: '/all-rounder',
     fullTitle: '03. All-Rounder Composite & Top 128 World Cup',
     description:
-      'Global unified solver index (Track #16) starting at 300, aggregating all 5 Weighted Domain Arenas (70% Expert / 30% General, Seed 60), 0.35 × Championship ELO, and 0.50 × Member Academy ELO for Portal #10 Arithmo Forge (launching Dec 20, 2026 for 5-pillar problem authoring) and Annual World Cup Top 128 qualification.',
+      'Global unified solver index (Track #16) starting at 240.00 via RMS aggregation across all 5 Weighted (70/30) Domain Arenas above 60, plus 0.075 × (Championship ELO + Active Member Academy ELO), governing Portal #10 Arithmo Forge (Dec 20, 2026 launch) and Annual World Cup Top 128 qualification.',
     accent: 'emerald',
   },
   {
@@ -82,9 +82,9 @@ export const ROUTES: TelemetryRoute[] = [
     label: '04. Championship & 500-Seed',
     path: 'championship-elo/',
     href: '/championship-elo',
-    fullTitle: '04. Championship ELO & 500-Seed Calibration',
+    fullTitle: '04. Championship ELO & 500-Baseline Calibration',
     description:
-      'High-stakes flagship tournament telemetry (Track #17) for December 2026 Mixed (#05) & custom seasonal contests—including the Dec 21–22, 2026 BdMO Special Warm-Up Championship—and Sunday Mega Contests, calibrating Frontend 0 against an invisible 500 System Expectation Seed over 6 championships.',
+      'High-stakes flagship tournament telemetry (Track #17, non-monotonic) for December 2026 Mixed (#05) & custom seasonal contests—including the Dec 21–22, 2026 BdMO Special Warm-Up Championship—and Sunday Mega Contests. Actual starting seed is 0 with Codeforces-style 500-baseline provisional calibration for the first 6 contests (reverting once crossing 500+ or completing 6 contests).',
     accent: 'amber',
   },
   {
@@ -94,7 +94,7 @@ export const ROUTES: TelemetryRoute[] = [
     href: '/academy-elo',
     fullTitle: '05. 20th Academy ELO (Dual-Layer Group & Member)',
     description:
-      'Two-tier institutional and member rating telemetry (Track #20) governed by strict dual-handle isolation (@username-academyname vs @username), 3 Group Academy Divisions (Rising Guild, Premier League, Sovereign Citadel), and 50%/10% cross-track feeds.',
+      'Two-tier institutional and member rating telemetry (Track #20, non-monotonic) governed by strict dual-handle isolation (@username-academyname vs @username), 3 Group Academy Divisions (Rising Guild, Premier League, Sovereign Citadel), active-only 0.075× Track #16 contribution (freezing immediately upon leaving or removal), and 10% Track #18 feed for regular members.',
     accent: 'violet',
   },
   {
@@ -104,7 +104,7 @@ export const ROUTES: TelemetryRoute[] = [
     href: '/merit-elo',
     fullTitle: '06. Contribution Wallet, HQ Ladder & Anti-Farm Shield',
     description:
-      'Academic merit governance (Tracks #18 & #19): Contribution ELO (+5 Blog-to-Lab, +2 KaTeX Study Guidebook, Portal #10 Arithmo Forge 5-pillar authoring launching Dec 20, 2026, +50/+100/+250/+500 wallet milestones, +200 HQ gate), 5-Tier HQ Merit Ladder (100+ to 1000+ Prime Sovereign), 12 Shadow Bots (380-3140), and Zero Pay-to-Win Guarantee.',
+      'Non-monotonic merit governance with strict mutual exclusion between TRK-18 & TRK-19: Contribution ELO (regular members only; +5 Blog-to-Lab, +2 KaTeX Study Guidebook, Portal #10 Forge, Find-the-Flaw +/- post-contest outcomes without Blackhole flags, +50/+100/+250/+500 wallet milestones, +200 HQ gate), 5-Tier HQ Merit Ladder (HQ staff only, NO TRK-18; system slashes + Prime Sovereign-only promo/demotion/expulsion), 12 Shadow Bots (380–3140), and Zero Pay-to-Win Guarantee.',
     accent: 'emerald',
   },
   {
@@ -112,9 +112,9 @@ export const ROUTES: TelemetryRoute[] = [
     label: '07. ELO Tiers and Ranks',
     path: 'tiers-and-ranks/',
     href: '/tiers-and-ranks',
-    fullTitle: '07. ELO Tiers & Mathematical Rank Matrix',
+    fullTitle: '07. ELO Tiers & 100 Canonical Rank Matrix',
     description:
-      'Complete canonical 20-track rank taxonomy: 60 Core Olympiad Arena titles across 12 bands governed by Arena Rank ELO = (0.70 × Expert ELO) + (0.30 × General ELO) (Seed 60), Track #16 Overall All-Rounder (Seed 300), Portal #10 Forge (Dec 20 launch), and staged Dec 2026 – Mar 2027 Arena rollout.',
+      'Complete canonical 100-rank taxonomy across the 20-ELO ecosystem (60 Arena Tiers + 40 Non-Arena Tiers): Weighted (70/30) Arena Rank ELO = round((0.70 × Expert ELO) + (0.30 × General ELO)) (Seed 60), RMS Track #16 Overall All-Rounder (Seed 240.00), Portal #10 Forge (Dec 20 launch), and staged Dec 2026 – Mar 2027 Arena rollout.',
     accent: 'violet',
   },
 ];
@@ -453,7 +453,7 @@ export const TWENTY_ELO_TRACKS: TelemetryTrack[] = [
     name: 'Number Theory Arena ELO',
     domain: '#01 Number Theory',
     startSeed: 60,
-    formula: 'Arena ELO = (0.70 × Expert ELO) + (0.30 × General ELO) · Initial: (0.70 × 0) + (0.30 × 200) = 60',
+    formula: 'Weighted (70/30): round((0.70 × Expert ELO) + (0.30 × General ELO)) · Initial: 60 (Non-monotonic)',
     route: 'core-arenas/',
     href: '/core-arenas',
     tierAccent: 'emerald',
@@ -466,7 +466,7 @@ export const TWENTY_ELO_TRACKS: TelemetryTrack[] = [
     name: 'Algebra Arena ELO',
     domain: '#02 Algebra',
     startSeed: 60,
-    formula: 'Arena ELO = (0.70 × Expert ELO) + (0.30 × General ELO) · Initial: (0.70 × 0) + (0.30 × 200) = 60',
+    formula: 'Weighted (70/30): round((0.70 × Expert ELO) + (0.30 × General ELO)) · Initial: 60 (Non-monotonic)',
     route: 'core-arenas/',
     href: '/core-arenas',
     tierAccent: 'emerald',
@@ -479,7 +479,7 @@ export const TWENTY_ELO_TRACKS: TelemetryTrack[] = [
     name: 'Geometry Arena ELO',
     domain: '#03 Geometry',
     startSeed: 60,
-    formula: 'Arena ELO = (0.70 × Expert ELO) + (0.30 × General ELO) · Initial: (0.70 × 0) + (0.30 × 200) = 60',
+    formula: 'Weighted (70/30): round((0.70 × Expert ELO) + (0.30 × General ELO)) · Initial: 60 (Non-monotonic)',
     route: 'core-arenas/',
     href: '/core-arenas',
     tierAccent: 'emerald',
@@ -492,7 +492,7 @@ export const TWENTY_ELO_TRACKS: TelemetryTrack[] = [
     name: 'Combinatorics & Permutation Arena ELO',
     domain: '#04 Combinatorics & Permutation',
     startSeed: 60,
-    formula: 'Arena ELO = (0.70 × Expert ELO) + (0.30 × General ELO) · Initial: (0.70 × 0) + (0.30 × 200) = 60',
+    formula: 'Weighted (70/30): round((0.70 × Expert ELO) + (0.30 × General ELO)) · Initial: 60 (Non-monotonic)',
     route: 'core-arenas/',
     href: '/core-arenas',
     tierAccent: 'emerald',
@@ -505,7 +505,7 @@ export const TWENTY_ELO_TRACKS: TelemetryTrack[] = [
     name: 'Mixed Mathematical Olympiad Arena ELO',
     domain: '#05 Mixed Mathematical Olympiad',
     startSeed: 60,
-    formula: 'Arena ELO = (0.70 × Expert ELO) + (0.30 × General ELO) · Initial: (0.70 × 0) + (0.30 × 200) = 60 (Full 70/30 active Dec 20)',
+    formula: 'Weighted (70/30): round((0.70 × Expert ELO) + (0.30 × General ELO)) · Seed 60 (Full 70/30 active Dec 20)',
     route: 'core-arenas/',
     href: '/core-arenas',
     tierAccent: 'emerald',
@@ -517,8 +517,8 @@ export const TWENTY_ELO_TRACKS: TelemetryTrack[] = [
     category: 'Composite Macro',
     name: 'Overall All-Rounder ELO',
     domain: 'Global Standing',
-    startSeed: 300,
-    formula: 'Σ (i=1 to 5) [Arena ELO_i] + (0.35 × Championship ELO) + (0.50 × Member Academy ELO)',
+    startSeed: 240,
+    formula: 'round(240 + sqrt(sum(max(0, Arena_ELO_i - 60)^2)/5) + 0.075 × (Championship_ELO + Active_Member_Academy_ELO), 2)',
     route: 'all-rounder/',
     href: '/all-rounder',
     tierAccent: 'amber',
@@ -531,7 +531,7 @@ export const TWENTY_ELO_TRACKS: TelemetryTrack[] = [
     name: 'Championship ELO',
     domain: 'Contests #1–#6',
     startSeed: 0,
-    formula: 'Frontend starts at 0 · Calibrated vs invisible 500 seed · Dec 2026 Mixed (#05) & custom seasonal only (incl. Dec 21–22 BdMO)',
+    formula: 'Actual seed 0 · 500-baseline provisional calibration for first 6 contests (reverts at 500+ or 6 contests) · 0.075× to TRK-16',
     route: 'championship-elo/',
     href: '/championship-elo',
     tierAccent: 'amber',
@@ -542,9 +542,9 @@ export const TWENTY_ELO_TRACKS: TelemetryTrack[] = [
     code: 'TRK-18',
     category: 'Ecosystem Merit',
     name: 'Contribution ELO',
-    domain: 'Non-HQ Solvers',
+    domain: 'General Members Only',
     startSeed: 0,
-    formula: '+5 Blog-to-Lab · +2 KaTeX Guidebook · Dynamic Portal #10 Arithmo Forge (5-pillar authoring Dec 20) · 10% Academy · Wallet +50/+100/+250/+500',
+    formula: 'Non-monotonic (no TRK-19) · +5 Blog-to-Lab · +2 KaTeX · Forge #10 · Find-the-Flaw +/- post-contest (no Blackhole) · Wallet +50/+100/+250/+500',
     route: 'merit-elo/',
     href: '/merit-elo',
     tierAccent: 'amber',
@@ -554,10 +554,10 @@ export const TWENTY_ELO_TRACKS: TelemetryTrack[] = [
     id: 19,
     code: 'TRK-19',
     category: 'Ecosystem Merit',
-    name: 'HQ (High Quality) ELO',
-    domain: 'Headquarters Officers',
+    name: 'HQ Merit ELO',
+    domain: 'HQ Staff Only',
     startSeed: 100,
-    formula: 'Starts at 100 post-induction (No backdated ELO) · 5-Tier Merit Ladder (100+ to 1000+)',
+    formula: 'HQ staff only (no TRK-18) · Starts at 100 · Non-monotonic (system slashes for abuse/bad setting; ONLY Prime Sovereign promotes/demotes/expels)',
     route: 'merit-elo/',
     href: '/merit-elo',
     tierAccent: 'amber',
@@ -569,7 +569,7 @@ export const TWENTY_ELO_TRACKS: TelemetryTrack[] = [
     name: 'Academy ELO (Group + Member)',
     domain: 'Institutional & Member',
     startSeed: 0,
-    formula: 'Dual-Layer: Group Academy ELO + Member Academy ELO (50% All-Rounder + 10% Contribution)',
+    formula: 'Dual-Layer (Group + Member, non-monotonic) · 0.075× Member bonus to TRK-16 ONLY while active (freezes on leaving/removal) · 10% to TRK-18',
     route: 'academy-elo/',
     href: '/academy-elo',
     tierAccent: 'amber',
@@ -585,9 +585,9 @@ export const HOME_SIMULATOR_ARENAS = [
 ] as const;
 
 export const HOME_SIMULATOR_PRESETS = [
-  { id: 'baseline', label: 'Seed Baseline', gen: 200, exp: 0, champ: 500, academy: 340 },
-  { id: 'forge', label: '1500+ Forge Preset', gen: 360, exp: 160, champ: 620, academy: 460 },
-  { id: 'worldcup', label: 'Top 128 World Cup', gen: 520, exp: 400, champ: 880, academy: 640 },
+  { id: 'baseline', label: 'Seed Baseline (240.00)', gen: 200, exp: 0, champ: 0, academy: 0 },
+  { id: 'forge', label: '1500+ Forge Preset', gen: 1200, exp: 1320, champ: 600, academy: 400 },
+  { id: 'worldcup', label: 'Top 128 World Cup', gen: 1950, exp: 2050, champ: 1100, academy: 900 },
 ] as const;
 
 export const ALL_ROUNDER_ARENA_INPUTS = [
@@ -719,31 +719,39 @@ export const ACADEMY_PRESETS = [
 ] as const;
 
 export function computeWeightedArenaElo(generalElo: number, expertElo: number): number {
-  return Number((0.7 * Number(expertElo) + 0.3 * Number(generalElo)).toFixed(1));
+  return Math.round(0.7 * Number(expertElo) + 0.3 * Number(generalElo));
 }
 
 export function computeAllRounderComposite({
   arenaElos,
   championshipElo,
   memberAcademyElo,
+  academyActive = true,
   cleanMatches = 6,
 }: {
   arenaElos: number[];
   championshipElo: number;
   memberAcademyElo: number;
+  academyActive?: boolean;
   cleanMatches?: number;
 }): AllRounderCompositeResult {
-  const arenaSum = arenaElos.reduce((acc, v) => acc + Number(v), 0);
-  const champContrib = 0.35 * Number(championshipElo);
-  const academyContrib = 0.5 * Number(memberAcademyElo);
-  const total = arenaSum + champContrib + academyContrib;
-  const eloMet = total >= 1500;
+  const baseSeed = 240;
+  const meanSqDeviation =
+    arenaElos.reduce((acc, v) => acc + Math.pow(Math.max(0, Number(v) - 60), 2), 0) / 5;
+  const rmsComponent = Math.sqrt(meanSqDeviation);
+  const champContrib = 0.075 * Number(championshipElo);
+  const academyContrib = academyActive ? 0.075 * Number(memberAcademyElo) : 0;
+  const total = baseSeed + rmsComponent + champContrib + academyContrib;
+  const roundedTotal = Number(total.toFixed(2));
+  const eloMet = roundedTotal >= 1500;
   const cleanMet = Number(cleanMatches) >= 6;
   return {
-    arenaSum: Number(arenaSum.toFixed(1)),
-    champContrib: Number(champContrib.toFixed(1)),
-    academyContrib: Number(academyContrib.toFixed(1)),
-    overallAllRounder: Number(total.toFixed(1)),
+    baseSeed,
+    rmsComponent: Number(rmsComponent.toFixed(2)),
+    champContrib: Number(champContrib.toFixed(2)),
+    academyContrib: Number(academyContrib.toFixed(2)),
+    overallAllRounder: roundedTotal,
+    academyActive,
     forgeEloMet: eloMet,
     forgeCleanMet: cleanMet,
     forgeEligible: eloMet && cleanMet,
@@ -1589,12 +1597,12 @@ export const ALL_ROUNDER_RANK_TIERS: MacroRankTier[] = [
   {
     band: '0–599',
     title: 'Null-Set Neophyte',
-    significance: 'Foundational entry state encompassing the Track #16 start seed of 300 (5 × 60 + 0 + 0).',
+    significance: 'Foundational entry state starting at Seed 240.00 (240 + RMS(0) + 0.075 × (0 + 0)).',
   },
   {
     band: '600–899',
     title: 'Axiomatic Postulant',
-    significance: 'Initial cross-domain consolidation reinforced by early Championship and Academy feeds.',
+    significance: 'Initial cross-domain consolidation reinforced by early Championship and active Academy feeds.',
   },
   {
     band: '900–1199',
@@ -1631,7 +1639,7 @@ export const ALL_ROUNDER_RANK_TIERS: MacroRankTier[] = [
   {
     band: '2700–2999',
     title: 'Langlands Unifier',
-    significance: 'Grand unification across all Olympiad tracks combining five weighted Arena ELOs and flagship multipliers.',
+    significance: 'Grand unification across all Olympiad tracks combining RMS arena deviations above 60 and 0.075× flagship/active academy multipliers.',
   },
   {
     band: '3000+',
@@ -1646,24 +1654,24 @@ export const CHAMPIONSHIP_RANK_TIERS: MacroRankTier[] = [
   {
     band: 'Rounds 1–6',
     title: 'Stochastic Seed',
-    significance: 'Active 500-seed backend calibration phase where public profile initializes at 0 across opening 6 flagship contests.',
-    gateOrPerk: 'Invisible 500 Backend Calibration Window',
+    significance: 'Actual starting seed 0 with Codeforces-style 500-baseline provisional calibration for the first 6 contests (reverting once crossing 500+ or completing 6 contests).',
+    gateOrPerk: '500-Baseline Provisional Calibration (First 6 Contests)',
     highlight: true,
   },
   {
     band: '0–399',
     title: 'Asymptotic Contender',
-    significance: 'Post-calibration entry standing across Saturday National & Sunday Mega fields.',
+    significance: 'Post-calibration entry standing across Saturday Special Windows & Periodic Sunday Mega Arena Contests.',
   },
   {
     band: '400–699',
     title: 'Determinant Duelist',
-    significance: 'Established tournament competitor crossing the 500 expectation parity benchmark (35% feeds Track #16).',
+    significance: 'Established tournament competitor crossing the 500 calibration baseline (0.075× feeds Track #16).',
   },
   {
     band: '700–999',
     title: 'Eigenvalue Tactician',
-    significance: 'High-pressure championship stability generating substantial All-Rounder composite lift.',
+    significance: 'High-pressure championship stability generating steady All-Rounder composite lift (non-monotonic).',
   },
   {
     band: '1000–1299',
@@ -1673,7 +1681,7 @@ export const CHAMPIONSHIP_RANK_TIERS: MacroRankTier[] = [
   {
     band: '1300–1599',
     title: 'Cauchy Vanguard',
-    significance: 'Rapid convergence & elite tournament precision feeding +455 to +559 composite lift into Track #16.',
+    significance: 'Rapid convergence & elite tournament precision feeding +97.50 to +119.93 composite lift into Track #16 at 0.075×.',
   },
   {
     band: '1600–1899',
@@ -1693,7 +1701,7 @@ export const CONTRIBUTION_RANK_TIERS: MacroRankTier[] = [
   {
     band: '0–24',
     title: 'Margin Annotator',
-    significance: 'Initial non-HQ contributor rank from early Portal #11 Blog-to-Lab (+5) & KaTeX Guidebook (+2) notes.',
+    significance: 'Initial general-member contributor rank (no TRK-19; non-monotonic) from Portal #11 Blog-to-Lab (+5) & KaTeX Guidebook (+2) notes.',
   },
   {
     band: '25–74',
@@ -1704,7 +1712,7 @@ export const CONTRIBUTION_RANK_TIERS: MacroRankTier[] = [
   {
     band: '75–149',
     title: 'Proof Exegete',
-    significance: 'Verified technical writeups and Forge submissions clearing the +100 Wallet milestone.',
+    significance: 'Verified technical writeups and Find-the-Flaw post-contest outcomes clearing the +100 Wallet milestone (decreases on failed hacks without Blackhole flags).',
     gateOrPerk: 'Wallet Unlock at +100 Contribution ELO',
   },
   {
@@ -1728,7 +1736,7 @@ export const CONTRIBUTION_RANK_TIERS: MacroRankTier[] = [
   {
     band: '800+',
     title: 'Alexandrian Fellow',
-    significance: 'Highest non-HQ academic contributor distinction enhanced by 10% Member Academy feed.',
+    significance: 'Highest general-member contributor distinction enhanced by 10% Member Academy feed (mutually exclusive with TRK-19).',
   },
 ];
 
@@ -1736,7 +1744,7 @@ export const ACADEMY_MEMBER_RANK_TIERS: MacroRankTier[] = [
   {
     band: '0–99',
     title: 'Induction Cohort',
-    significance: 'Entry institutional roster standing under isolated @username-academyname handle.',
+    significance: 'Entry institutional roster standing under isolated @username-academyname handle (non-monotonic).',
   },
   {
     band: '100–249',
@@ -1746,7 +1754,7 @@ export const ACADEMY_MEMBER_RANK_TIERS: MacroRankTier[] = [
   {
     band: '250–449',
     title: 'Orthogonal Pillar',
-    significance: 'Dependable institutional scorer feeding 50% into Track #16 and 10% into Track #18.',
+    significance: 'Dependable institutional scorer feeding 0.075× into Track #16 ONLY while academy membership is active (freezes immediately upon leaving or removal) and 10% into Track #18.',
   },
   {
     band: '450–699',
@@ -1756,7 +1764,7 @@ export const ACADEMY_MEMBER_RANK_TIERS: MacroRankTier[] = [
   {
     band: '700–999',
     title: 'Topological Core',
-    significance: 'High-impact academy veteran delivering +350+ All-Rounder lift via 0.50× multiplier.',
+    significance: 'High-impact academy veteran delivering +52.50 to +74.93 active All-Rounder lift via 0.075× multiplier.',
   },
   {
     band: '1000–1399',
@@ -1777,7 +1785,7 @@ export const MACRO_MERIT_OVERVIEW_ROWS: MacroOverviewSummaryRow[] = [
     trackTitle: 'Overall All-Rounder ELO',
     tierCountLabel: '10 Tiers',
     rangeLabel: '0–599 → 3000+',
-    formulaAndSeed: 'Seed 300 · Σ(5 Weighted Arenas) + 0.35 × Championship + 0.50 × Member Academy',
+    formulaAndSeed: 'Seed 240.00 · 240 + sqrt(sum(max(0, Arena_i - 60)^2)/5) + 0.075 × (Champ + Active Acad)',
     keyHighlights: 'Null-Set Neophyte to Absolute Continuum · Forge Conjecturist (1500+ Forge Gate) & Top 128 World Cup',
     anchorId: 'all-rounder-ranks',
     accent: 'emerald',
@@ -1787,7 +1795,7 @@ export const MACRO_MERIT_OVERVIEW_ROWS: MacroOverviewSummaryRow[] = [
     trackTitle: 'Championship ELO',
     tierCountLabel: '8 Tiers',
     rangeLabel: 'Rounds 1–6 → 1900+',
-    formulaAndSeed: 'Display 0 vs 500 Invisible Backend Calibration Seed · 35% feeds Track #16',
+    formulaAndSeed: 'Actual Seed 0 · 500-Baseline Calibration (First 6 Contests) · 0.075× feeds Track #16',
     keyHighlights: 'Stochastic Seed (Rounds 1–6) through Omega Olympiad Apex (1900+)',
     anchorId: 'championship-ranks',
     accent: 'amber',
@@ -1797,7 +1805,7 @@ export const MACRO_MERIT_OVERVIEW_ROWS: MacroOverviewSummaryRow[] = [
     trackTitle: 'Contribution ELO',
     tierCountLabel: '7 Tiers',
     rangeLabel: '0–24 → 800+',
-    formulaAndSeed: 'Seed 0 · +5 Blog-to-Lab · +2 KaTeX Guidebook · Forge Authorship · 10% Academy Feed',
+    formulaAndSeed: 'General Members Only (No TRK-19) · Non-monotonic · Find-the-Flaw +/- post-contest (no Blackhole)',
     keyHighlights: 'Margin Annotator to Alexandrian Fellow · Wallet +50/+100/+250/+500 & +200 HQ Gate',
     anchorId: 'contribution-ranks',
     accent: 'cyan',
@@ -1807,7 +1815,7 @@ export const MACRO_MERIT_OVERVIEW_ROWS: MacroOverviewSummaryRow[] = [
     trackTitle: 'HQ Merit ELO',
     tierCountLabel: '5 Officer Tiers',
     rangeLabel: '100+ → 1000+',
-    formulaAndSeed: 'Post-Induction Seed 100 (Zero Backdated ELO) · Contribution Track Freezes Permanently',
+    formulaAndSeed: 'HQ Staff Only (No TRK-18) · Non-monotonic (system slashes; ONLY Prime Sovereign promotes/demotes/expels)',
     keyHighlights: 'Core Sentinel (100+) through Prime Sovereign (1000+ · Top 3 Officers Only)',
     anchorId: 'hq-merit-ranks',
     accent: 'indigo',
@@ -1817,7 +1825,7 @@ export const MACRO_MERIT_OVERVIEW_ROWS: MacroOverviewSummaryRow[] = [
     trackTitle: 'Dual-Layer Academy ELO',
     tierCountLabel: '3 Divisions + 7 Member',
     rangeLabel: '≤5,499–9,000+ / 0–1400+',
-    formulaAndSeed: 'Dual-Handle (@username-academyname vs @username) · 50% Track #16 + 10% Track #18',
+    formulaAndSeed: 'Non-monotonic Dual-Handle (@username-academyname vs @username) · 0.075× active-only Track #16 (freezes on exit/removal)',
     keyHighlights: 'Rising Guild / Premier League / Sovereign Citadel + Induction Cohort to Sovereign Prime',
     anchorId: 'academy-ranks',
     accent: 'violet',

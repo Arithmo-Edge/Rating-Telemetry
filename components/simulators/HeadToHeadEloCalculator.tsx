@@ -170,7 +170,7 @@ export function HeadToHeadEloCalculator() {
             </div>
 
             <div className="flex flex-col gap-2">
-              <span className="text-xs font-semibold text-[#0F172A]">Calibration Band</span>
+              <span className="text-xs font-semibold text-[#0F172A]">Calibration (First 3–4 Contests)</span>
               <button
                 type="button"
                 onClick={() => setProvisional((p) => !p)}
@@ -182,7 +182,7 @@ export function HeadToHeadEloCalculator() {
                 }`}
               >
                 <Flame className={`h-3.5 w-3.5 ${provisional ? 'text-amber-600' : 'text-slate-400'}`} aria-hidden="true" />
-                <span>{provisional ? 'Provisional 2× K' : 'Standard K'}</span>
+                <span>{provisional ? 'Provisional 2× K (#1–#4)' : 'Standard K'}</span>
               </button>
             </div>
           </div>

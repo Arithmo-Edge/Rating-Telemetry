@@ -63,14 +63,14 @@ export function TiersMasterOverviewTables() {
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#0284C7]">
               <Sparkles className="h-4 w-4" aria-hidden="true" />
-              CANONICAL ARENA RANK GOVERNANCE FORMULA
+              CANONICAL WEIGHTED (70/30) ARENA GOVERNANCE FORMULA
             </span>
             <span className="rounded-full border border-emerald-300 bg-emerald-50 px-3 py-0.5 font-mono text-[11px] font-semibold text-[#059669]">
-              60 Canonical Titles · 12 Bands × 5 Arenas
+              60 Arena Tiers · 12 Bands × 5 Arenas (100 Canonical Total w/ 40 Non-Arena)
             </span>
           </div>
           <FormulaBox
-            formula="Arena Rank ELO = (0.70 × Expert ELO) + (0.30 × General ELO)"
+            formula="Arena Weighted (70/30) ELO = Math.round((0.70 × Expert ELO) + (0.30 × General ELO))"
             copyLabel="Copied to clipboard"
             accent="cyan"
           />
@@ -78,9 +78,10 @@ export function TiersMasterOverviewTables() {
             At account initialization, every General track (#01–#05) starts at{' '}
             <strong className="font-mono text-[#0284C7]">200</strong> and every Expert track
             (#06–#10) starts at <strong className="font-mono text-[#4F46E5]">0</strong>, placing
-            all five Arena Rank ELO tracks (#11–#15) at{' '}
-            <strong className="font-mono text-[#059669]">(0.70 × 0) + (0.30 × 200) = 60</strong> inside the{' '}
-            <strong className="text-[#0F172A]">0–499 Initiate Band</strong>. Crossing{' '}
+            all five Weighted (70/30) Arena ELO tracks (#11–#15) at{' '}
+            <strong className="font-mono text-[#059669]">round(0.70 × 0 + 0.30 × 200) = 60</strong> inside the{' '}
+            <strong className="text-[#0F172A]">0–499 Initiate Band</strong>. All 20 tracks are
+            non-monotonic; crossing{' '}
             <strong className="font-mono text-[#059669]">1600–1799</strong> unlocks{' '}
             <strong className="text-[#059669]">
               1600+ Arithmo Forge Problemsetting with 6 consecutive clean matches

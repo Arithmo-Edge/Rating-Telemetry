@@ -34,7 +34,7 @@ export default function TiersAndRanksPage() {
     name: '07. ELO Tiers & Mathematical Rank Matrix',
     url: `${SITE_META.canonicalBase}tiers-and-ranks/`,
     description:
-      'Complete canonical 20-track rank taxonomy: 60 Core Olympiad Arena titles governed by Arena Rank ELO = (0.70 × Expert ELO) + (0.30 × General ELO) (Seed 60), Track #16 Overall All-Rounder (Seed 300), Portal #10 Arithmo Forge (Dec 20, 2026 launch), and staged rollout from Dec 16–19 #05 Mixed General to Mid-Jan – Mar 2027 sequential unlock of #01–#04.',
+      'Complete canonical non-monotonic 20-track rank taxonomy featuring 100 Canonical Ranks (60 Core Olympiad Arena tiers governed by Weighted (70/30) Math.round((0.70 × Expert) + (0.30 × General)) at Seed 60 + 40 Non-Arena tiers), RMS Track #16 Overall All-Rounder (Seed 240.00), Portal #10 Arithmo Forge (Dec 20, 2026 launch), and staged rollout from Dec 16–19 #05 Mixed General to Mid-Jan – Mar 2027 sequential unlock of #01–#04.',
   };
 
   return (
@@ -51,21 +51,23 @@ export default function TiersAndRanksPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] items-stretch gap-8">
           <div className="flex flex-col justify-center gap-4">
             <div className="font-mono text-xs tracking-wider text-cyan-400">
-              ROUTE 07 • COMPLETE 20-TRACK RANK TAXONOMY
+              ROUTE 07 • 100 CANONICAL RANKS ACROSS 20-ELO ECOSYSTEM
             </div>
             <h1 className="font-display text-3xl sm:text-4xl font-bold leading-tight tracking-tight text-white [text-wrap:balance]">
               07. ELO Tiers &amp; Mathematical Rank Matrix
             </h1>
             <p className="max-w-[70ch] text-sm sm:text-base leading-relaxed text-slate-300">
-              Encyclopedic canonical rank directory governing every rating band across Arithmo-Edge.
-              All 60 Olympiad Arena titles derive strictly from{' '}
+              Encyclopedic canonical rank directory governing all{' '}
+              <strong className="text-white">100 Canonical ELO Ranks &amp; Divisions</strong>{' '}
+              across Arithmo-Edge (all 20 tracks non-monotonic). The{' '}
+              <strong className="text-cyan-300">60 Core Olympiad Arena titles</strong> derive from{' '}
               <strong className="font-mono text-cyan-300">
-                Arena Rank ELO = (0.70 × Expert ELO) + (0.30 × General ELO)
+                Weighted (70/30) = Math.round((0.70 × Expert) + (0.30 × General))
               </strong>{' '}
-              (Tracks #11–#15 from #01–#10), unified alongside Track #16 All-Rounder (10 tiers),
-              Track #17 Championship (8 tiers), Track #18 Contribution (7 tiers), Track #19 HQ
-              Officer Merit (5 tiers), and Track #20 Dual-Layer Academy (3 Divisions + 7 Member
-              Ranks).
+              (Tracks #11–#15 from #01–#10), unified alongside{' '}
+              <strong className="text-emerald-300">40 Non-Arena tiers</strong>: Track #16
+              All-Rounder (10), Track #17 Championship (8), Track #18 Contribution (7), Track #19
+              HQ Merit (5), and Track #20 Dual-Layer Academy (3 Divisions + 7 Member Ranks).
             </p>
 
             <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-slate-300">
@@ -115,10 +117,10 @@ export default function TiersAndRanksPage() {
             <SubpageHeroShowcase
               imageKey="core-arenas"
               badge="20-TRACK CANONICAL RANK SPEC"
-              metricLabel="60 ARENA + 35 MACRO/MERIT RANKS"
-              title="Complete Mathematical Rank Lattice"
-              metricValue="95+ Titles"
-              caption="(0.70 × Expert) + (0.30 × General) · 12 Bands × 5 Arenas · Tracks #16–#20"
+              metricLabel="60 ARENA + 40 NON-ARENA TIERS"
+              title="100 Canonical Ranks & Divisions"
+              metricValue="100 Ranks"
+              caption="Weighted (70/30) Arena ELO · 12 Bands × 5 Arenas + 40 Non-Arena (#16–#20)"
             />
           </div>
         </div>

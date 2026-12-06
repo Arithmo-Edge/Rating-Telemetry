@@ -15,13 +15,12 @@ export function HqAuditPipelineSimulator() {
     const contribMet = contribElo >= 200;
     const cleanMet = cleanStreak >= 6;
     const inducted = contribMet && cleanMet && sovereignApproved;
-    const postFreezeContrib = contribElo; // Freezes permanently upon induction
     const hqProjected = inducted ? 100 + auditsCompleted * 18 - auditInvalidations * 25 : 0;
-    const clampedHq = Math.max(inducted ? 100 : 0, hqProjected);
+    const clampedHq = Math.max(0, hqProjected);
 
     const hqRank =
       !inducted
-        ? 'Not Inducted (Pre-HQ)'
+        ? 'General Member (TRK-18 Active · No TRK-19)'
         : clampedHq >= 1000
           ? 'Tier 05 · Prime Sovereign (Top 3 Officers)'
           : clampedHq >= 750
@@ -36,7 +35,6 @@ export function HqAuditPipelineSimulator() {
       contribMet,
       cleanMet,
       inducted,
-      postFreezeContrib,
       hqElo: clampedHq,
       hqRank,
     };
@@ -91,7 +89,7 @@ export function HqAuditPipelineSimulator() {
 
           <TelemetrySlider
             id="hq-pipe-audits"
-            label="Post-Induction Authoring & Blind Test-Solving Actions"
+            label="HQ Contributions, Authoring & Blind Test-Solving Actions"
             value={auditsCompleted}
             min={0}
             max={60}
@@ -102,13 +100,13 @@ export function HqAuditPipelineSimulator() {
           />
           <TelemetrySlider
             id="hq-pipe-penalty"
-            label="Negligence / Bias Arbitration Deductions"
+            label="Non-Monotonic System Slashes (Poor Setting / Abuse)"
             value={auditInvalidations}
             min={0}
-            max={5}
+            max={10}
             maxInput={20}
             step={1}
-            valueAccentClass="text-[#D97706]"
+            valueAccentClass="text-rose-600"
             onChange={setAuditInvalidations}
           />
         </div>
@@ -117,7 +115,7 @@ export function HqAuditPipelineSimulator() {
           <div className="flex flex-col gap-3 rounded-xl border border-slate-800 bg-[#0B1120] p-5 text-white shadow-md">
             <div className="flex items-center justify-between">
               <span className="font-mono text-xs font-semibold text-indigo-300">
-                TRACK #19 HQ INDUCTION &amp; FREEZE STATUS
+                TRACK #19 HQ MERIT STATUS · MUTUAL EXCLUSION
               </span>
               {pipeline.inducted ? (
                 <Crown className="h-4 w-4 text-amber-300" aria-hidden="true" />
@@ -127,7 +125,7 @@ export function HqAuditPipelineSimulator() {
             </div>
             <div className="flex items-baseline justify-between gap-2">
               <span className="font-mono text-4xl font-bold text-white tabular-nums">
-                {pipeline.inducted ? pipeline.hqElo : '0 (Locked)'}
+                {pipeline.inducted ? pipeline.hqElo : 'N/A (TRK-18)'}
               </span>
               <span
                 className={`rounded-full border px-3 py-1 font-mono text-xs font-semibold ${
@@ -136,14 +134,14 @@ export function HqAuditPipelineSimulator() {
                     : 'border-amber-400/40 bg-amber-500/15 text-amber-300'
                 }`}
               >
-                {pipeline.inducted ? 'HQ Inducted (100 Seed)' : 'Pre-Induction'}
+                {pipeline.inducted ? 'HQ Inducted (TRK-19 Only)' : 'General Member Only'}
               </span>
             </div>
             <div className="font-display text-base font-bold text-cyan-300">{pipeline.hqRank}</div>
             <p className="text-xs leading-relaxed text-slate-300">
               {pipeline.inducted
-                ? `Strict Positional Chronology active: Track #18 Contribution ELO permanently frozen at ${pipeline.postFreezeContrib}. Zero backdated HQ ELO awarded; progression started strictly at 100.`
-                : 'Complete +200 Contribution ELO, 6 consecutive clean matches, and Prime Sovereign approval to trigger HQ induction.'}
+                ? 'Mutual Exclusion active: HQ Staff hold Track #19 only (no Track #18), and all HQ contributions credit TRK-19 directly starting at 100. Non-monotonic: system slashes apply for poor problem-setting or abuse of power.'
+                : 'General members hold Track #18 only. Complete +200 Contribution ELO, 6 consecutive clean matches, and Prime Sovereign approval to transition exclusively into Track #19.'}
             </p>
           </div>
 
@@ -190,9 +188,10 @@ export function HqAuditPipelineSimulator() {
               <ShieldAlert className="h-4 w-4 text-[#D97706] shrink-0 mt-0.5" aria-hidden="true" />
             )}
             <span>
-              <strong className="text-[#0F172A]">Disciplinary &amp; Separation Guard:</strong>{' '}
-              Prime Sovereign (1000+ HQ ELO · Top 3 Officers Only) holds final appeal authority and
-              may deduct HQ ELO, demote tiers, or permanently ban officers for bias or negligence.
+              <strong className="text-[#0F172A]">Sovereign &amp; Dynamic Governance Guard:</strong>{' '}
+              TRK-19 is non-monotonic (system can slash HQ Merit ELO for poor problem-setting or
+              abuse of power), while ONLY the Prime Sovereign holds authority to promote, demote,
+              or expel HQ members.
             </span>
           </div>
         </div>

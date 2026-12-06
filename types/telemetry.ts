@@ -167,10 +167,12 @@ export interface AcademyDivision {
 }
 
 export interface AllRounderCompositeResult {
-  arenaSum: number;
+  baseSeed: number;
+  rmsComponent: number;
   champContrib: number;
   academyContrib: number;
   overallAllRounder: number;
+  academyActive: boolean;
   forgeEloMet: boolean;
   forgeCleanMet: boolean;
   forgeEligible: boolean;

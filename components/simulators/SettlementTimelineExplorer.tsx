@@ -16,58 +16,58 @@ interface TimelineMode {
 const TIMELINE_MODES: TimelineMode[] = [
   {
     id: 'general',
-    label: 'Weekly General Mode',
-    tracks: 'Tracks #01–#05 · TRK-05 Live V1.0 Dec 16–19 · #01–#04 Mid-Jan–Mar 2027',
-    windowLabel: 'T+30m to T+3h Gradual Settlement',
+    label: 'Daily & Flagship General',
+    tracks: 'Mon–Thu Daily Arena & Fri Flagship Rounds · TRK-05 Live Dec 16–19',
+    windowLabel: 'T-30s Pre-Match Contract · T+30m–3h Settle',
     accent: 'text-[#0284C7]',
     badgeClass: 'border-sky-200 bg-sky-50 text-sky-800',
     steps: [
-      { time: 'T + 0m', title: 'Contest / Duel Closes', detail: 'Automated verification locks responses across 2–10p Arena Duels (1–120m), 15-min URL Direct Rival, or 12 Shadow Bots.' },
-      { time: 'T + 30m', title: 'Initial Telemetry Batch', detail: 'Provisional General ELO deltas stream as automated answer-key checksums settle (#05 Mixed live Dec 16–19; #01–#04 Mid-Jan–Mar 2027).' },
+      { time: 'T - 30s', title: 'Pre-Match Contract Lock', detail: 'T-30s Pre-Match Contract Lock (and 5-Min Contract in rapid duels) verifies lineup, segment caps (1200/1800/2400), and Bot Floor guards.' },
+      { time: 'T + 30m', title: 'Initial Telemetry Batch', detail: 'Provisional General ELO deltas (with 3–4 contest Provisional Boost & anti-smurfing) stream via Cloudflare Workers across Mon–Thu Daily & Fri Flagship rounds.' },
       { time: 'T + 0m → 3h', title: 'Answer-Key Appeal Window', detail: '3-hour live window handles boundary notation or answer-key edge appeals before final lock.' },
-      { time: 'T + 3h', title: 'Arena ELO & Segment Update', detail: 'Track #11–#15 Arena ELO recomputes (0.70 × Expert) + (0.30 × General) and checks segment caps (1200/1800/2400).' },
+      { time: 'T + 3h', title: 'Weighted (70/30) Lock', detail: 'Tracks #11–#15 recompute Math.round((0.70 × Expert) + (0.30 × General)) and update Track #16 RMS.' },
     ],
   },
   {
     id: 'expert',
-    label: 'Weekly Expert Mode',
+    label: 'Expert Proof Mode',
     tracks: 'Tracks #06–#10 · TRK-10 Unlocks Dec 20 · #06–#09 Mid-Jan–Mar 2027',
     windowLabel: 'T+12h Final Settlement',
     accent: 'text-[#4F46E5]',
     badgeClass: 'border-indigo-200 bg-indigo-50 text-indigo-800',
     steps: [
       { time: 'T + 0h', title: 'Proof Writing Lock', detail: 'Deductive Olympiad proofs finalize with 0–7 rubric weight and 2–5 attempt submission decay (TRK-10 unlocks Dec 20, 2026).' },
-      { time: 'T + 0h → 6h', title: 'Room-Based "Find the Flaw"', detail: '6-hour peer hacking window awards hacking bonuses/penalties for rigorous flaw detection.' },
-      { time: 'T + 6h → 12h', title: 'Server & HQ Arbitration', detail: '6-hour server audit and Chief Arbiter / Prime Sovereign appeal resolution finalizes scores.' },
-      { time: 'T + 12h', title: 'Expert Track Settled', detail: 'Final Expert ELO locks in, immediately propagating into Weighted Arena ELOs (#11–#15) and Track #16.' },
+      { time: 'T + 0h → 6h', title: 'Room-Based "Find the Flaw"', detail: '6-hour peer hacking window adjusts contest points live and shifts TRK-18 post-contest (+/-) without triggering Blackhole flags.' },
+      { time: 'T + 6h → 12h', title: 'Server & HQ Arbitration', detail: '6-hour server audit and Chief Arbiter / Prime Sovereign appeal resolution finalizes scores (HQ contributions credit TRK-19 directly).' },
+      { time: 'T + 12h', title: 'Expert Track Settled', detail: 'Final Expert ELO locks in, immediately propagating into Weighted (70/30) Arena ELOs (#11–#15) and Track #16.' },
     ],
   },
   {
     id: 'saturday',
-    label: 'Saturday Championships',
-    tracks: 'Track #17 · Dec 21–22 BdMO Special Warm-Up Championship (Mixed #05 Only)',
-    windowLabel: '0 Visible / 500 Backend Seed Calibration',
+    label: 'Sat Special Windows',
+    tracks: 'Track #17 · Sat Special Windows & Dec 21–22 BdMO Special Warm-Up',
+    windowLabel: 'Seed 0 · 500-Baseline First 6 Contests',
     accent: 'text-[#D97706]',
     badgeClass: 'border-amber-200 bg-amber-50 text-amber-800',
     steps: [
-      { time: 'Pre-Round', title: 'Invisible 500 Seed Engine', detail: 'All December 2026 events (incl. Dec 21–22 BdMO Special Warm-Up) run Mixed #05 & custom seasonal only; frontend shows 0 vs 500 backend seed.' },
-      { time: 'Contests #1–#3', title: 'Ramp-Up Convergence', detail: 'Consistent performance moves visible Championship ELO smoothly (0 → 118 → 245 → 362).' },
-      { time: 'Contests #4–#6', title: 'Full 500-Seed Parity', detail: 'Transition step 448 → 510 → 564 locks true flagship tournament calibration after 6 rounds.' },
-      { time: 'Continuous', title: '35% Track #16 Cross-Feed', detail: '0.35 × Championship ELO feeds continuously into Overall All-Rounder Standing (Public Standings #07).' },
+      { time: 'Pre-Round', title: 'Seed 0 + 500 Baseline', detail: 'All December 2026 events (incl. Dec 21–22 BdMO Special Warm-Up) run Mixed #05 & custom seasonal only; starting seed is 0 with a 500-baseline provisional calibration for the first 6 contests.' },
+      { time: 'Contests #1–#3', title: 'Ramp-Up Convergence', detail: 'Codeforces-style provisional calibration moves Championship ELO smoothly (0 → 118 → 245 → 362).' },
+      { time: 'Contests #4–#6', title: 'Provisional Graduation', detail: 'Reverts to standard rating deltas once the solver crosses 500+ or completes 6 contests.' },
+      { time: 'Continuous', title: '0.075× Track #16 Feed', detail: '0.075 × Championship ELO feeds continuously into Overall All-Rounder Standing (Public Standings #07).' },
     ],
   },
   {
     id: 'sunday-mega',
-    label: 'Sunday Mega Contests',
-    tracks: 'Track #17 & Track #18 · The Infinite Gauntlet · Portal #10 Dec 20',
-    windowLabel: 'Sunday Mega + Gemini Total + 1 Audit',
+    label: 'Periodic Sunday Mega',
+    tracks: 'Periodic Sunday Mega Arena Contests · Track #17 & #18 · Portal #10',
+    windowLabel: 'Sunday Mega + Zero-GH-Action Live Edge',
     accent: 'text-[#059669]',
     badgeClass: 'border-emerald-200 bg-emerald-50 text-emerald-800',
     steps: [
-      { time: 'Sunday Start', title: 'The Infinite Gauntlet Opens', detail: 'Periodic flagship Sunday Mega contest draws cross-segment competitors into unified Mixed (#05) & seasonal rooms.' },
-      { time: 'Audit Gate', title: 'Gemini Total + 1 Audit', detail: 'Portal #10 Arithmo Forge (launching Dec 20, 2026 for 5-pillar authoring) undergoes strict Total + 1 audit; invalid problems incur minor Track #18 deduction.' },
-      { time: 'T + 12h', title: 'Segment & Clean Streak Sync', detail: 'Verified clean finishes advance the 6 consecutive clean match counter for HQ and Forge gates.' },
-      { time: 'Post-Audit', title: 'Leaderboard Snapshots', detail: 'Top 128 Annual World Cup leaderboard and Track #16 composite reflect verified Mega results.' },
+      { time: 'Sunday Start', title: 'Sunday Mega Arena Opens', detail: 'Periodic Sunday Mega Arena Contests unify cross-segment competitors under T-30s Pre-Match Contract Lock.' },
+      { time: 'Audit Gate', title: 'Total + 1 Audit', detail: 'Portal #10 Arithmo Forge (launching Dec 20, 2026 for 5-pillar authoring) undergoes strict Total + 1 audit with non-monotonic adjustments.' },
+      { time: 'T + 12h', title: '98% Firestore Read-Shield', detail: 'Cloudflare Workers + Secret Vault commit verified standings with Zero GitHub Actions in Live Flow.' },
+      { time: 'Post-Audit', title: 'World Cup Snapshots', detail: 'Top 128 Annual World Cup leaderboard and Track #16 RMS composite update globally.' },
     ],
   },
 ];
@@ -145,6 +145,17 @@ export function SettlementTimelineExplorer() {
               </button>
             );
           })}
+        </div>
+
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 font-mono text-[11px] text-[#475569]">
+          <span>
+            <strong className="text-[#0F172A]">Edge Stack:</strong> GitHub Pages + Cloudflare Workers
+            + Firebase · Zero GitHub Actions in Live Flow
+          </span>
+          <span>
+            <strong className="text-[#0284C7]">Shield:</strong> Cloudflare Worker Secret Vault ·
+            98% Firestore Read-Shield
+          </span>
         </div>
       </div>
     </div>

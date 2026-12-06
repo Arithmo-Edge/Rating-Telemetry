@@ -49,14 +49,14 @@ export function MacroMeritRanksDeepDive() {
         <div className="flex flex-col gap-4 rounded-xl border border-slate-800 bg-[#0B1120] p-5 text-white shadow-md">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">
-              SUB-SECTION 6A · FORMULA &amp; GLOBAL AGGREGATION MECHANICS (SEED 300)
+              SUB-SECTION 6A · RMS FORMULA &amp; GLOBAL AGGREGATION MECHANICS (SEED 240.00)
             </span>
             <button
               type="button"
               onClick={() =>
                 copyFormula(
                   'track16',
-                  'Overall All-Rounder ELO = Sum(i=1 to 5)[Arena ELO_i] + (0.35 * Championship ELO) + (0.50 * Member Academy ELO)',
+                  'TRK-16 = round(240 + sqrt(sum(max(0, Arena_ELO_i - 60)^2 for i in 1..5) / 5) + 0.075 * (Championship_ELO + Active_Member_Academy_ELO), 2)',
                 )
               }
               className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 font-mono text-xs font-semibold transition-colors cursor-pointer ${
@@ -74,19 +74,19 @@ export function MacroMeritRanksDeepDive() {
             </button>
           </div>
 
-          <div className="rounded-lg border border-cyan-500/35 bg-[#111827] px-4 py-3 font-mono text-sm sm:text-base font-bold text-cyan-300">
-            Overall All-Rounder ELO = Σ(i=1 to 5) [Arena ELOᵢ] + (0.35 × Championship ELO) + (0.50 ×
-            Member Academy ELO)
+          <div className="rounded-lg border border-cyan-500/35 bg-[#111827] px-4 py-3 font-mono text-xs sm:text-sm font-bold text-cyan-300">
+            TRK-16 = round(240 + sqrt(Σ(max(0, Arena_ELOᵢ − 60)²) / 5) + 0.075 ×
+            (Championship_ELO + Active_Member_Academy_ELO), 2)
           </div>
 
           <p className="text-sm leading-relaxed text-slate-300">
-            Initializes at <strong className="font-mono text-emerald-300">300</strong> (
-            <span className="font-mono text-cyan-300">5 × 60 + 0 + 0</span>) across the 5 weighted
-            domain Arena ELOs (#11–#15). Unifies multi-arena technical breadth with high-stakes national
-            Championship standing (<span className="font-mono text-amber-300">0.35×</span>) and
-            institutional Academy performance (
-            <span className="font-mono text-violet-300">0.50×</span>). Every Annual World Cup round
-            feeds directly into Track #16.
+            Initializes at <strong className="font-mono text-emerald-300">240.00</strong> when all 5
+            Weighted (70/30) Arena ELOs (#11–#15) are at baseline{' '}
+            <span className="font-mono text-cyan-300">60</span>. Combines Root Mean Square mastery
+            above 60 with Championship ELO (<span className="font-mono text-amber-300">0.075×</span>)
+            and Active Member Academy ELO (
+            <span className="font-mono text-violet-300">0.075×</span>, freezes immediately on
+            leaving or removal). Non-monotonic; governs Top 128 World Cup qualification.
           </p>
         </div>
 
@@ -176,21 +176,21 @@ export function MacroMeritRanksDeepDive() {
         <SectionHeading
           id="championship-ranks"
           title="Module 07 · Championship ELO (Track #17 · 8 Tiers)"
-          lead="Flagship Saturday National & Seasonal Championships plus periodic Sunday Mega Contests calibrated over 6 championships against an invisible 500 System Expectation Seed."
+          lead="Saturday Special Windows, Seasonal Championships, and Periodic Sunday Mega Arena Contests starting at Seed 0 with a backend 500-baseline provisional calibration for the first 6 contests."
         />
 
         {/* Sub-Section 7A */}
         <div className="flex flex-col gap-4 rounded-xl border border-slate-800 bg-[#0B1120] p-5 text-white shadow-md">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="font-mono text-xs font-semibold uppercase tracking-wider text-amber-400">
-              SUB-SECTION 7A · FORMULA &amp; 500-SEED CALIBRATION MECHANICS
+              SUB-SECTION 7A · SEED 0 &amp; 500-BASELINE PROVISIONAL CALIBRATION
             </span>
             <button
               type="button"
               onClick={() =>
                 copyFormula(
                   'track17',
-                  'Championship ELO: Public Display 0 calibrated across 6 contests vs Invisible 500 Seed · Feeds 0.35 * Championship ELO into Track #16',
+                  'Championship ELO: Actual Starting Seed 0 · Backend 500-baseline provisional calibration for first 6 contests · Feeds 0.075 * Championship ELO into Track #16',
                 )
               }
               className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 font-mono text-xs font-semibold transition-colors cursor-pointer ${
@@ -209,17 +209,18 @@ export function MacroMeritRanksDeepDive() {
           </div>
 
           <div className="rounded-lg border border-amber-400/35 bg-[#111827] px-4 py-3 font-mono text-sm sm:text-base font-bold text-amber-300">
-            Frontend Display: 0 (Rounds 1–6 vs Invisible 500 Backend Seed) · All-Rounder Feed =
-            0.35 × Championship ELO
+            Actual Seed: 0 (Backend 500-Baseline First 6 Contests) · All-Rounder Feed = 0.075 ×
+            Championship ELO
           </div>
 
           <p className="text-sm leading-relaxed text-slate-300">
-            Public profiles start visibly at <strong className="font-mono text-cyan-300">0</strong>{' '}
-            while backend match expectation anchors against an{' '}
-            <strong className="font-mono text-amber-300">invisible 500 System Expectation Seed</strong>{' '}
-            across the opening <strong className="text-white">6 championships</strong> (Canonical
-            ramp: 0 → 118 → 245 → 362 → 448 → 510 → 564). Exactly{' '}
-            <strong className="font-mono text-emerald-300">35%</strong> feeds Track #16.
+            Non-monotonic Championship ELO starts at actual seed{' '}
+            <strong className="font-mono text-cyan-300">0</strong> while the backend applies a
+            Codeforces-style{' '}
+            <strong className="font-mono text-amber-300">500-baseline provisional calibration</strong>{' '}
+            for the opening <strong className="text-white">6 contests</strong>, reverting to standard
+            rating deltas once the solver crosses 500+ or completes 6 contests. Feeds{' '}
+            <strong className="font-mono text-emerald-300">0.075×</strong> into Track #16.
           </p>
         </div>
 
@@ -295,21 +296,21 @@ export function MacroMeritRanksDeepDive() {
         <SectionHeading
           id="contribution-ranks"
           title="Module 08 · Contribution ELO (Track #18 · 7 Tiers)"
-          lead="Academic community authorship merit for non-HQ solvers, linking Portal #11 Blog-to-Lab, Official KaTeX Study Guidebook, Portal #10 Arithmo Forge, and Wallet reward milestones."
+          lead="General-members-only non-monotonic track (mutually exclusive with Track #19), linking Portal #11 Blog-to-Lab, Official KaTeX Study Guidebook, Portal #10 Arithmo Forge, Find-the-Flaw post-contest outcomes, and Wallet rewards."
         />
 
         {/* Sub-Section 8A */}
         <div className="flex flex-col gap-4 rounded-xl border border-slate-800 bg-[#0B1120] p-5 text-white shadow-md">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="font-mono text-xs font-semibold uppercase tracking-wider text-cyan-400">
-              SUB-SECTION 8A · FORMULA &amp; ACADEMIC AUTHORSHIP MECHANICS (SEED 0)
+              SUB-SECTION 8A · GENERAL MEMBERS ONLY · NON-MONOTONIC MECHANICS (SEED 0)
             </span>
             <button
               type="button"
               onClick={() =>
                 copyFormula(
                   'track18',
-                  'Contribution ELO (Seed 0) = +5 Blog-to-Lab + 2 KaTeX Guidebook + Dynamic Forge + (0.10 * Member Academy ELO) · Wallet +50/+100/+250/+500',
+                  'Contribution ELO (General Members Only · Non-Monotonic, Seed 0) = +5 Blog + 2 Guide + Forge + +/- Find-the-Flaw Post-Contest (No Blackhole) + (0.10 * Active Academy ELO)',
                 )
               }
               className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 font-mono text-xs font-semibold transition-colors cursor-pointer ${
@@ -328,17 +329,17 @@ export function MacroMeritRanksDeepDive() {
           </div>
 
           <div className="rounded-lg border border-cyan-500/35 bg-[#111827] px-4 py-3 font-mono text-sm sm:text-base font-bold text-cyan-300">
-            Contribution ELO (Seed 0) = +5 Blog-to-Lab + 2 KaTeX Guidebook + Dynamic Forge
-            Authorship + (0.10 × Member Academy ELO)
+            TRK-18 (General Only · Excl. TRK-19) = +5 Blog + 2 Guidebook + Forge + +/- Find-the-Flaw
+            Hacks + (0.10 × Active Academy ELO)
           </div>
 
           <p className="text-sm leading-relaxed text-slate-300">
-            Starts at <strong className="font-mono text-cyan-300">0</strong> for non-HQ solvers and
-            unlocks Free Arithmo Wallet credits at{' '}
+            Starts at <strong className="font-mono text-cyan-300">0</strong> for general members
+            only (mutually exclusive with TRK-19) and unlocks Free Arithmo Wallet credits at{' '}
             <strong className="font-mono text-emerald-300">+50, +100, +250, and +500</strong>.
-            Reaching <strong className="font-mono text-amber-300">+200 Contribution ELO</strong>{' '}
-            combined with 6 consecutive clean matches and Prime Sovereign approval opens HQ
-            induction (freezing Track #18 permanently).
+            Non-monotonic: during contests &apos;Find the Flaw&apos; hacks affect contest points,
+            and post-contest outcomes increase TRK-18 on valid hacks and decrease it on failed hacks
+            without triggering Blackhole flags.
           </p>
         </div>
 
@@ -425,21 +426,21 @@ export function MacroMeritRanksDeepDive() {
         <SectionHeading
           id="hq-merit-ranks"
           title="Module 09 · HQ Merit ELO (Track #19 · 5 Officer Tiers)"
-          lead="Headquarters Officer governance track initializing strictly at 100 post-induction with zero backdated ELO, protected by the Anti-Farm Floor Shield and audited by Top 3 Prime Sovereigns."
+          lead="HQ staff-only dynamic non-monotonic governance track (mutually exclusive with Track #18; HQ contributions credit TRK-19 directly). System can slash TRK-19 for poor problem-setting or abuse of power; ONLY the Prime Sovereign promotes, demotes, or expels."
         />
 
         {/* Sub-Section 9A */}
         <div className="flex flex-col gap-4 rounded-xl border border-slate-800 bg-[#0B1120] p-5 text-white shadow-md">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="font-mono text-xs font-semibold uppercase tracking-wider text-indigo-300">
-              SUB-SECTION 9A · FORMULA &amp; GOVERNANCE SHIELD MECHANICS (POST-INDUCTION SEED 100)
+              SUB-SECTION 9A · MUTUAL EXCLUSION &amp; DYNAMIC HQ GOVERNANCE (SEED 100)
             </span>
             <button
               type="button"
               onClick={() =>
                 copyFormula(
                   'track19',
-                  'HQ Merit ELO: Starts strictly at 100 post-induction (No backdated ELO · Contribution ELO freezes permanently) · Anti-Farm Floor Shield active',
+                  'HQ Merit ELO (HQ Staff Only · Excl. TRK-18): Starts at 100 · HQ contributions credit TRK-19 directly · Non-monotonic system slashes · Prime Sovereign only promotes/demotes/expels',
                 )
               }
               className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 font-mono text-xs font-semibold transition-colors cursor-pointer ${
@@ -458,17 +459,17 @@ export function MacroMeritRanksDeepDive() {
           </div>
 
           <div className="rounded-lg border border-indigo-400/35 bg-[#111827] px-4 py-3 font-mono text-sm sm:text-base font-bold text-indigo-300">
-            Track #19 HQ ELO = 100 Post-Induction Seed (Zero Backdated ELO · Track #18 Frozen) ·
-            5-Tier Officer Ladder (100+ to 1000+)
+            Track #19 HQ Merit ELO (HQ Staff Only · No TRK-18) = 100 Seed + Direct HQ
+            Contributions − System Slashes · 5-Tier Ladder
           </div>
 
           <p className="text-sm leading-relaxed text-slate-300">
-            Upon passing <strong className="font-mono text-emerald-300">+200 Contribution</strong> +{' '}
-            <strong className="font-mono text-cyan-300">6 clean matches</strong> + Prime Sovereign
-            approval, Track #18 locks permanently and Track #19 starts at{' '}
-            <strong className="font-mono text-indigo-300">100</strong>. Verified officer service
-            governs all subscription perks, protected strictly by the Anti-Farm Floor Shield and Zero
-            Pay-to-Win rule.
+            Mutual Exclusion enforces strict role separation: HQ staff hold{' '}
+            <strong className="font-mono text-indigo-300">TRK-19</strong> only (no TRK-18; HQ
+            contributions credit TRK-19 directly starting at 100). Non-monotonic: the system can
+            slash TRK-19 for poor problem-setting or abuse of power, while ONLY the{' '}
+            <strong className="text-white">Prime Sovereign</strong> promotes, demotes, or expels HQ
+            members.
           </p>
         </div>
 
@@ -541,21 +542,21 @@ export function MacroMeritRanksDeepDive() {
         <SectionHeading
           id="academy-ranks"
           title="Module 10 · Dual-Layer Academy ELO (Track #20 · 3 Divisions + 7 Member Ranks)"
-          lead="Two-layer institutional and member taxonomy governed by strict Dual-Handle Isolation (@username-academyname vs personal @username), combining 3 Group Academy Divisions and 7 Member Academy Tiers."
+          lead="Non-monotonic institutional and member taxonomy governed by Dual-Handle Isolation (@username-academyname vs personal @username), combining 3 Group Academy Divisions and 7 Member Academy Tiers."
         />
 
         {/* Sub-Section 10A: Formula & Dual-Handle Isolation Mechanics */}
         <div className="flex flex-col gap-4 rounded-xl border border-slate-800 bg-[#0B1120] p-5 text-white shadow-md">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="font-mono text-xs font-semibold uppercase tracking-wider text-violet-300">
-              SUB-SECTION 10A · FORMULA &amp; DUAL-HANDLE ISOLATION MECHANICS
+              SUB-SECTION 10A · FORMULA &amp; ACTIVE MEMBERSHIP ISOLATION
             </span>
             <button
               type="button"
               onClick={() =>
                 copyFormula(
                   'track20',
-                  'Group Academy ELO = Avg(Top 50% Roster All-Rounder ELO) + Group Clash ELO + Sum(k=1 to 3)[Top 3 Members All-Rounder ELO] | Member Academy feeds 50% Track #16 & 10% Track #18',
+                  'Group Academy ELO = Avg(Top 50% Roster All-Rounder ELO) + Group Clash ELO + Sum(k=1 to 3)[Top 3 Members All-Rounder ELO] | Member Academy (non-monotonic) feeds 0.075x Track #16 ONLY while active & 0.10x Track #18',
                 )
               }
               className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 font-mono text-xs font-semibold transition-colors cursor-pointer ${
@@ -579,8 +580,8 @@ export function MacroMeritRanksDeepDive() {
               ELO + Σ(k=1 to 3)[Top 3 Members&apos; All-Rounder ELO]
             </div>
             <div className="rounded-lg border border-cyan-400/35 bg-[#111827] px-4 py-3 font-mono text-xs sm:text-sm font-bold text-cyan-300">
-              Layer 2 (Member): Earned in Inter-Academy Clashes &amp; Internal Contests · Feeds
-              0.50× to Track #16 &amp; 0.10× to Track #18
+              Layer 2 (Member, Non-Monotonic): Feeds 0.075× to Track #16 ONLY while membership is
+              active (freezes on leaving/removal) &amp; 0.10× to Track #18
             </div>
           </div>
 
@@ -590,11 +591,12 @@ export function MacroMeritRanksDeepDive() {
             <code className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-violet-300">
               @username-academyname
             </code>
-            , leaving personal individual standing{' '}
+            , leaving personal standing{' '}
             <code className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-cyan-300">
               @username
             </code>{' '}
-            completely shielded from institutional clash swings.
+            shielded while contributing the <span className="font-mono text-emerald-300">0.075×</span>{' '}
+            Track #16 bonus only while academy membership remains active.
           </p>
         </div>
 

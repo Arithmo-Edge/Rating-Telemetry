@@ -67,7 +67,7 @@ export default function AcademyEloPage() {
                 href="/championship-elo"
                 className="inline-flex h-11 max-[480px]:w-full items-center justify-center rounded-lg border border-white/15 bg-white/5 px-4 text-sm font-medium text-slate-100 transition-colors hover:border-cyan-400/60 hover:text-white whitespace-nowrap"
               >
-                ← 04. Championship &amp; 500-Seed
+                ← 04. Championship (Seed 0)
               </Link>
               <Link
                 href="/merit-elo"
@@ -84,8 +84,8 @@ export default function AcademyEloPage() {
               badge="DUAL-HANDLE ISOLATION PROTOCOL"
               metricLabel="TRACK #20 DUAL LAYER"
               title="Group & Member Institutional ELO"
-              metricValue="50% / 10%"
-              caption="Dual-Handle Isolation · @username-academyname vs @username"
+              metricValue="0.075× / 10%"
+              caption="Non-Monotonic · Active Membership 0.075× → Track #16 (Freezes on Exit)"
             />
           </div>
         </div>
@@ -204,40 +204,40 @@ export default function AcademyEloPage() {
         <SectionHeading
           id="member-academy-layer"
           title="Layer 2 — Member Academy ELO (Individual Institutional Merit)"
-          lead="Earned through official Inter-Academy Clashes and internal Academy Contests, with automated cross-track telemetry feeds propagating to Track #16 and Track #18."
+          lead="Non-monotonic rating earned through official Inter-Academy Clashes and internal Academy Contests; Track #16 bonus applies ONLY while academy membership is active."
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-slate-50/75 p-5 transition-colors hover:border-sky-300">
             <div className="flex items-center justify-between gap-2">
               <div className="font-mono text-xs font-semibold tracking-wider text-[#0284C7]">
-                CROSS-TRACK FEED 01 · TRACK #16
+                CROSS-TRACK FEED 01 · TRACK #16 (ACTIVE ONLY)
               </div>
               <CardSparkVisual variant="spark" accent="cyan" />
             </div>
-            <div className="font-mono text-3xl font-bold text-[#0284C7]">50% (0.50×)</div>
+            <div className="font-mono text-3xl font-bold text-[#0284C7]">0.075× (Active)</div>
             <h3 className="font-display text-lg font-bold text-[#0F172A]">
-              Direct Feed to Overall All-Rounder ELO
+              Active-Only Feed to Overall All-Rounder ELO
             </h3>
             <p className="text-sm leading-relaxed text-[#475569]">
-              Exactly{' '}
+              Member Academy ELO contributes{' '}
               <span className="font-mono font-semibold text-[#0284C7]">
-                50% (0.50 × Member Academy ELO)
+                0.075 × Active Member Academy ELO
               </span>{' '}
-              feeds directly into{' '}
+              to{' '}
               <Link
                 href="/all-rounder"
                 className="font-semibold text-[#0284C7] underline hover:text-sky-800"
               >
                 Track #16 (Overall All-Rounder ELO)
-              </Link>
-              .
+              </Link>{' '}
+              ONLY while academy membership is active, freezing immediately upon leaving or removal.
             </p>
           </div>
           <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-slate-50/75 p-5 transition-colors hover:border-emerald-300">
             <div className="flex items-center justify-between gap-2">
               <div className="font-mono text-xs font-semibold tracking-wider text-[#059669]">
-                CROSS-TRACK FEED 02 · TRACK #18
+                CROSS-TRACK FEED 02 · TRACK #18 (NON-HQ ONLY)
               </div>
               <CardSparkVisual variant="spark" accent="emerald" />
             </div>
@@ -250,14 +250,14 @@ export default function AcademyEloPage() {
               <span className="font-mono font-semibold text-[#059669]">
                 10% (0.10 × Member Academy ELO)
               </span>{' '}
-              feeds automatically into{' '}
+              feeds into{' '}
               <Link
                 href="/merit-elo"
                 className="font-semibold text-[#059669] underline hover:text-emerald-800"
               >
                 Track #18 (Contribution ELO)
-              </Link>
-              .
+              </Link>{' '}
+              for non-HQ general members (mutually exclusive with Track #19).
             </p>
           </div>
         </div>
@@ -284,12 +284,12 @@ export default function AcademyEloPage() {
         <TelemetrySectionBanner
           imageKey="hero"
           eyebrow="SECTION 05 · TRACK #20 DUAL-FEED ARCHITECTURE"
-          caption="Visual Telemetry Data Flow: 50% → All-Rounder (#16) & 10% → Contribution (#18)"
+          caption="Visual Telemetry Data Flow: 0.075× Active → All-Rounder (#16) & 10% → Contribution (#18)"
         />
         <SectionHeading
           id="academy-flow-map"
           title="Visual Telemetry Data Flow & Cross-Feed Architecture Map"
-          lead="Select the Academy ELO node or downstream targets to inspect how Member Academy ELO feeds 50% into Track #16 Overall All-Rounder and 10% into Track #18 Contribution Wallet."
+          lead="Select the Academy ELO node or downstream targets to inspect how Member Academy ELO contributes 0.075× to Track #16 while active (freezing upon leaving or removal) and 10% into Track #18."
         />
         <TelemetryFlowMap />
       </section>

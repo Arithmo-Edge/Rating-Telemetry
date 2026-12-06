@@ -10,7 +10,7 @@ export function ChampionshipFormatExplorer() {
   const [cleanSubmissions, setCleanSubmissions] = useState<number>(4);
 
   const stats = useMemo(() => {
-    const allRounderFeed = Number((champElo * 0.35).toFixed(1));
+    const allRounderFeed = Number((champElo * 0.075).toFixed(2));
     const seedDelta = champElo - 500;
     const isAboveSeed = seedDelta >= 0;
     return {
@@ -19,12 +19,12 @@ export function ChampionshipFormatExplorer() {
       isAboveSeed,
       eventTitle:
         eventMode === 'national'
-          ? 'Saturday National / Seasonal Championships (Dec 21–22 BdMO Special Warm-Up · Mixed #05 Only)'
-          : 'Sunday Mega Contests (The Infinite Gauntlet)',
+          ? 'Saturday Special Windows (Dec 21–22 BdMO Special Warm-Up · Mixed #05 Only)'
+          : 'Periodic Sunday Mega Arena Contests (The Infinite Gauntlet)',
       auditSummary:
         eventMode === 'national'
-          ? 'Throughout December 2026 only Mixed (#05) and custom seasonal contests operate; calibrates Frontend 0 against the invisible 500 System Expectation Seed over a solver’s first 6 championships.'
-          : 'High-volume Sunday Mega gauntlet paired with Gemini Total + 1 audits for Portal #10 Arithmo Forge (launching Dec 20, 2026 for 5-pillar problem authoring ahead of major contests).',
+          ? 'Actual starting seed is 0, while the backend applies a Codeforces-style 500-baseline provisional calibration for the first 6 contests (reverting to standard rating deltas once crossing 500+ or completing 6 contests).'
+          : 'Periodic Sunday Mega gauntlet paired with Gemini Total + 1 audits for Portal #10 Arithmo Forge (launching Dec 20, 2026 for 5-pillar problem authoring ahead of major contests).',
     };
   }, [champElo, eventMode]);
 
@@ -92,10 +92,10 @@ export function ChampionshipFormatExplorer() {
               <Trophy className="h-4 w-4 text-[#D97706]" aria-hidden="true" />
             </div>
             <div className="font-mono text-3xl font-bold text-[#0F172A] tabular-nums">
-              +{stats.allRounderFeed.toFixed(1)}
+              +{stats.allRounderFeed.toFixed(2)}
             </div>
             <p className="text-xs text-[#475569]">
-              Exact 35% contribution (<span className="font-mono font-semibold">0.35 × {champElo}</span>) propagating directly into Track #16 Overall All-Rounder ELO.
+              Exact 0.075× multiplier (<span className="font-mono font-semibold">0.075 × {champElo}</span>) propagating directly into Track #16 Overall All-Rounder ELO.
             </p>
           </div>
 

@@ -251,7 +251,7 @@ export function TelemetryCoreGlobe() {
         <div className="hidden sm:flex items-center gap-2.5 rounded-full border border-white/10 bg-[#090D16]/90 px-3 py-1 font-mono text-[10px] text-slate-300">
           <span className="text-cyan-400">● Gen</span>
           <span className="text-violet-400">● Exp</span>
-          <span className="text-emerald-400">● Avg</span>
+          <span className="text-emerald-400">● Weighted</span>
           <span className="text-amber-400">● Macro</span>
         </div>
       </div>
