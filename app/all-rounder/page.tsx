@@ -7,28 +7,92 @@ import { TelemetryFlowMap } from '@/components/simulators/TelemetryFlowMap';
 import { WorldCupSeasonPlanner } from '@/components/simulators/WorldCupSeasonPlanner';
 import { GovernanceAndFaqSection } from '@/components/simulators/GovernanceAndFaqSection';
 import { SectionHeading } from '@/components/ui/SectionHeading';
+import { buildCoreSchemaNodes, buildPageMetadata } from '@/data/seo-metadata';
 import {
   CardSparkVisual,
   SubpageHeroShowcase,
   TelemetrySectionBanner,
 } from '@/components/ui/TelemetryVisuals';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: '03. Overall All-Rounder ELO & World Cup (Track #16)',
   description: ROUTES[2].description,
-  alternates: {
-    canonical: `${SITE_META.canonicalBase}all-rounder/`,
-  },
-};
+  path: 'all-rounder/',
+  image: 'expectation-wave.jpg',
+  imageAlt: 'Arithmo-Edge Track #16 Overall All-Rounder RMS Composite & Annual World Cup',
+  keywords: [
+    'Track #16',
+    'Overall All-Rounder ELO',
+    'RMS Composite Formula',
+    'Seed 240.00',
+    'Annual World Cup Top 128',
+    'Portal #10 Arithmo Forge 1500+ Gate',
+  ],
+});
 
 export default function AllRounderPage() {
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    name: '03. Overall All-Rounder ELO & World Cup (Track #16)',
-    url: `${SITE_META.canonicalBase}all-rounder/`,
+  const core = buildCoreSchemaNodes({
+    pageTitle: '03. Overall All-Rounder ELO & World Cup (Track #16)',
     description:
       'Track #16 Overall All-Rounder ELO (non-monotonic) starts at 240.00 via RMS(Arena_ELO_i - 60) across all 5 Weighted (70/30) Arena ELOs plus 0.075 × (Championship ELO + Active Member Academy ELO). Governs Portal #10 Arithmo Forge (launching Dec 20, 2026) and Top 128 Annual World Cup qualification.',
+    path: 'all-rounder/',
+    image: 'expectation-wave.jpg',
+    imageCaption: 'Track #16 Overall All-Rounder RMS aggregation curve and World Cup qualification',
+    mainEntityId: `${SITE_META.canonicalBase}all-rounder/#webapp`,
+  });
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      ...core.nodes,
+      {
+        '@type': 'WebApplication',
+        '@id': `${core.pageUrl}#webapp`,
+        name: 'Track #16 Overall All-Rounder RMS Calculator & World Cup Planner',
+        applicationCategory: 'EducationalApplication',
+        operatingSystem: 'Any',
+        url: core.pageUrl,
+        description: ROUTES[2].description,
+        creator: { '@id': core.orgId },
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'USD',
+        },
+      },
+      {
+        '@type': 'TechArticle',
+        '@id': `${core.pageUrl}#article`,
+        headline: 'Track #16 Overall All-Rounder RMS Composite & Top 128 Annual World Cup',
+        description: ROUTES[2].description,
+        author: { '@id': core.orgId },
+        publisher: { '@id': core.orgId },
+        image: { '@id': core.imageId },
+        mainEntityOfPage: { '@id': core.pageId },
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${core.pageUrl}#faq`,
+        mainEntity: [
+          {
+            '@type': 'Question',
+            name: 'How is Track #16 Overall All-Rounder ELO computed?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Track #16 equals round(240 + sqrt(sum(max(0, Arena_ELO_i - 60)^2 for i in 1..5) / 5) + 0.075 * (Championship_ELO + Active_Member_Academy_ELO), 2), initializing at 240.00 when all 5 Weighted (70/30) Domain Arenas sit at Seed 60.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'What unlocks Portal #10 Arithmo Forge and the Annual World Cup?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Reaching 1500+ Overall All-Rounder ELO with 6 consecutive clean matches unlocks 5-pillar original problem authoring on Arithmo Forge (Portal #10, launching Dec 20, 2026). The year-end Top 128 solvers on Track #16 qualify directly for the Annual World Cup.',
+            },
+          },
+        ],
+      },
+    ],
   };
 
   return (

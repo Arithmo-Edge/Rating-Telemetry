@@ -8,15 +8,23 @@ import {
 import { TiersMasterOverviewTables } from '@/components/simulators/TiersMasterOverviewTables';
 import { CoreArenasRankDeepDive } from '@/components/simulators/CoreArenasRankDeepDive';
 import { MacroMeritRanksDeepDive } from '@/components/simulators/MacroMeritRanksDeepDive';
+import { buildCoreSchemaNodes, buildPageMetadata } from '@/data/seo-metadata';
 import { SubpageHeroShowcase } from '@/components/ui/TelemetryVisuals';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: '07. ELO Tiers & Mathematical Rank Matrix',
   description: ROUTES[6].description,
-  alternates: {
-    canonical: `${SITE_META.canonicalBase}tiers-and-ranks/`,
-  },
-};
+  path: 'tiers-and-ranks/',
+  image: 'core-arenas.jpg',
+  imageAlt: 'Arithmo-Edge 100 Canonical ELO Ranks & Mathematical Rank Matrix',
+  keywords: [
+    '100 Canonical Ranks',
+    '60 Core Arena Titles',
+    '40 Non-Arena Tiers',
+    'Mathematical Rank Matrix',
+    'Singularity & Continuum 3000+',
+  ],
+});
 
 const QUICK_JUMP_PILLS = [
   { href: '#core-arenas-ranks', label: '#01–#15 Core Arenas (60 Titles)' },
@@ -28,13 +36,89 @@ const QUICK_JUMP_PILLS = [
 ];
 
 export default function TiersAndRanksPage() {
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    name: '07. ELO Tiers & Mathematical Rank Matrix',
-    url: `${SITE_META.canonicalBase}tiers-and-ranks/`,
+  const core = buildCoreSchemaNodes({
+    pageTitle: '07. ELO Tiers & Mathematical Rank Matrix',
     description:
       'Complete canonical non-monotonic 20-track rank taxonomy featuring 100 Canonical Ranks (60 Core Olympiad Arena tiers governed by Weighted (70/30) Math.round((0.70 × Expert) + (0.30 × General)) at Seed 60 + 40 Non-Arena tiers), RMS Track #16 Overall All-Rounder (Seed 240.00), Portal #10 Arithmo Forge (Dec 20, 2026 launch), and staged rollout from Dec 16–19 #05 Mixed General to Mid-Jan – Mar 2027 sequential unlock of #01–#04.',
+    path: 'tiers-and-ranks/',
+    image: 'core-arenas.jpg',
+    imageCaption: 'Complete 100 Canonical ELO Ranks & Divisions across Tracks #01–#20',
+    pageType: 'CollectionPage',
+    mainEntityId: `${SITE_META.canonicalBase}tiers-and-ranks/#dataset`,
+  });
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      ...core.nodes,
+      {
+        '@type': 'Dataset',
+        '@id': `${core.pageUrl}#dataset`,
+        name: 'Arithmo-Edge 100 Canonical ELO Ranks & Divisions Matrix',
+        description: ROUTES[6].description,
+        url: core.pageUrl,
+        inLanguage: 'en-US',
+        creator: { '@id': core.orgId },
+        publisher: { '@id': core.orgId },
+        keywords: [
+          '60 Core Arena Ranks',
+          '40 Non-Arena Ranks',
+          '100 Canonical Ranks',
+          'Tracks #01–#20',
+        ],
+      },
+      {
+        '@type': 'DefinedTermSet',
+        '@id': `${core.pageUrl}#rank-partition`,
+        name: '100 Canonical Ranks Partition across Tracks #01–#20',
+        hasDefinedTerm: [
+          {
+            '@type': 'DefinedTerm',
+            name: 'Core Olympiad Arenas (#01–#15)',
+            description: '60 Canonical Arena Ranks (12 Rating Bands × 5 Disciplines)',
+          },
+          {
+            '@type': 'DefinedTerm',
+            name: 'Track #16 Overall All-Rounder',
+            description: '10 Canonical Composite Tiers',
+          },
+          {
+            '@type': 'DefinedTerm',
+            name: 'Track #17 Championship ELO',
+            description: '8 Canonical Championship Tiers',
+          },
+          {
+            '@type': 'DefinedTerm',
+            name: 'Track #18 Contribution ELO',
+            description: '7 Canonical Contribution Tiers',
+          },
+          {
+            '@type': 'DefinedTerm',
+            name: 'Track #19 HQ Merit ELO',
+            description: '5 Canonical HQ Staff Merit Tiers',
+          },
+          {
+            '@type': 'DefinedTerm',
+            name: 'Track #20 Dual-Layer Academy ELO',
+            description: '3 Group Divisions + 7 Member Academy Ranks (10 Total)',
+          },
+        ],
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${core.pageUrl}#faq`,
+        mainEntity: [
+          {
+            '@type': 'Question',
+            name: 'How are the 100 Canonical Ranks distributed across the 20-ELO ecosystem?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'There are 60 Core Olympiad Arena titles (12 rating bands across 5 domain-isolated arenas governed by Weighted 70/30 Arena ELO) plus 40 Non-Arena tiers: 10 All-Rounder tiers (Track #16), 8 Championship tiers (Track #17), 7 Contribution tiers (Track #18), 5 HQ Merit tiers (Track #19), and 10 Academy tiers (3 Group Divisions + 7 Member Ranks in Track #20).',
+            },
+          },
+        ],
+      },
+    ],
   };
 
   return (

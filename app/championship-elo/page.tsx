@@ -7,40 +7,96 @@ import { ChampionshipFormatExplorer } from '@/components/simulators/Championship
 import { ArenaDomainDeepDive } from '@/components/simulators/ArenaDomainDeepDive';
 import { SettlementTimelineExplorer } from '@/components/simulators/SettlementTimelineExplorer';
 import { SectionHeading } from '@/components/ui/SectionHeading';
+import { buildCoreSchemaNodes, buildPageMetadata } from '@/data/seo-metadata';
 import {
   CardSparkVisual,
   SubpageHeroShowcase,
   TelemetrySectionBanner,
 } from '@/components/ui/TelemetryVisuals';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: '04. Championship ELO & 500-Baseline Calibration (Track #17)',
   description: ROUTES[3].description,
-  alternates: {
-    canonical: `${SITE_META.canonicalBase}championship-elo/`,
-  },
-};
+  path: 'championship-elo/',
+  image: 'championship-strategy.jpg',
+  imageAlt: 'Arithmo-Edge Track #17 Championship ELO & 500-Baseline Calibration',
+  keywords: [
+    'Track #17 Championship ELO',
+    '500-Baseline Calibration',
+    'Seed 0 Provisional Window',
+    'BdMO Special Warm-Up Championship',
+    'The Infinite Gauntlet',
+  ],
+});
 
 export default function ChampionshipEloPage() {
+  const core = buildCoreSchemaNodes({
+    pageTitle: '04. Championship ELO & 500-Baseline Calibration (Track #17)',
+    description: ROUTES[3].description,
+    path: 'championship-elo/',
+    image: 'championship-strategy.jpg',
+    imageCaption: 'Track #17 Championship ELO 500-Baseline calibration trajectory',
+    mainEntityId: `${SITE_META.canonicalBase}championship-elo/#webapp`,
+  });
+
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    name: '04. Championship ELO & 500-Baseline Calibration (Track #17)',
-    url: `${SITE_META.canonicalBase}championship-elo/`,
-    description: ROUTES[3].description,
-    mainEntity: {
-      '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'Which championship formats operate in December 2026 under the staged rollout?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Throughout all of December 2026—including the Dec 21–22 BdMO Special Warm-Up Championship—only Mixed Mathematical Olympiad (#05) and custom seasonal contests operate, backed by Portal #10 Arithmo Forge 5-pillar problem authoring launching Dec 20, 2026. Single-domain arenas #01–#04 unlock sequentially Mid-January – March 2027.',
-          },
+    '@graph': [
+      ...core.nodes,
+      {
+        '@type': 'WebApplication',
+        '@id': `${core.pageUrl}#webapp`,
+        name: 'Track #17 Championship 500-Baseline Calibration & Format Explorer',
+        applicationCategory: 'EducationalApplication',
+        operatingSystem: 'Any',
+        url: core.pageUrl,
+        description: ROUTES[3].description,
+        creator: { '@id': core.orgId },
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'USD',
         },
-      ],
-    },
+      },
+      {
+        '@type': 'Event',
+        '@id': `${core.pageUrl}#bdmo-warmup`,
+        name: 'BdMO Special Warm-Up Championship (Mixed Mathematical Olympiad #05)',
+        startDate: '2026-12-21',
+        endDate: '2026-12-22',
+        eventAttendanceMode: 'https://schema.org/OnlineEventAttendanceMode',
+        eventStatus: 'https://schema.org/EventScheduled',
+        location: {
+          '@type': 'VirtualLocation',
+          url: SITE_META.sisterPortals[0].url,
+        },
+        organizer: { '@id': core.orgId },
+        description:
+          'December 21–22, 2026 BdMO Special Warm-Up Championship operating under Mixed Mathematical Olympiad (#05) and Track #17 Championship ELO telemetry.',
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${core.pageUrl}#faq`,
+        mainEntity: [
+          {
+            '@type': 'Question',
+            name: 'Which championship formats operate in December 2026 under the staged rollout?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Throughout all of December 2026—including the Dec 21–22 BdMO Special Warm-Up Championship—only Mixed Mathematical Olympiad (#05) and custom seasonal contests operate, backed by Portal #10 Arithmo Forge 5-pillar problem authoring launching Dec 20, 2026. Single-domain arenas #01–#04 unlock sequentially Mid-January – March 2027.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'How does the Track #17 500-baseline provisional calibration work?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Championship ELO initializes visibly at Seed 0, while the backend applies a Codeforces-style 500-baseline provisional calibration for the first 6 contests, reverting to standard rating deltas once the solver crosses 500+ or completes 6 contests. Exactly 0.075 × Championship ELO feeds into Track #16.',
+            },
+          },
+        ],
+      },
+    ],
   };
 
   return (

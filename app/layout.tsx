@@ -28,6 +28,17 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_META.canonicalBase),
+  applicationName: 'Arithmo-Edge Telemetry Hub',
+  category: 'Education & Competitive Mathematics',
+  creator: 'Rayaan Tasnim & Jalees Habib',
+  publisher: 'Olympiad Edge',
+  referrer: 'origin-when-cross-origin',
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
   title: {
     default: 'Arithmo-Edge: 20-ELO Rating Telemetry Hub | Olympiad Edge',
     template: '%s | Arithmo-Edge',
@@ -58,6 +69,13 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
   },
   icons: {
     icon: [
@@ -71,6 +89,7 @@ export const metadata: Metadata = {
       },
     ],
     shortcut: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/favicon.ico`,
+    apple: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/assets/img/favicon.svg`,
   },
   openGraph: {
     type: 'website',
@@ -80,13 +99,31 @@ export const metadata: Metadata = {
     description:
       'Real-time non-monotonic 20-ELO Rating Telemetry Hub featuring Weighted (70/30) Arena ELOs (Seed 60) and RMS Track #16 (Seed 240.00). V1.0 launches Dec 16–19 (#05 Mixed General, Portals #00/#07), unlocks Expert TRK-10 & Arithmo Forge #10 on Dec 20, hosts Dec 21–22 BdMO Special Warm-Up (Mixed-only), and unlocks #01–#04 sequentially Mid-Jan – Mar 2027.',
     url: SITE_META.canonicalBase,
+    images: [
+      {
+        url: `${SITE_META.canonicalBase}assets/img/telemetry-hero.jpg`,
+        width: 1376,
+        height: 768,
+        alt: 'Arithmo-Edge: 20-ELO Rating Telemetry Hub constellation architecture',
+        type: 'image/jpeg',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
+    site: '@rayaantasnim',
     creator: '@rayaantasnim',
     title: 'Arithmo-Edge: 20-ELO Rating Telemetry Hub | Olympiad Edge',
     description:
       'Explore all 20 non-monotonic ELO tracks with Weighted (70/30) Arena ELOs (Seed 60), RMS Track #16 (Seed 240.00), Dec 16–19 V1.0 (#05 General, #00/#07), Dec 20 Expert TRK-10 & Arithmo Forge #10, Dec 21–22 BdMO Special Warm-Up, and Mid-Jan – Mar 2027 #01–#04 sequential unlock.',
+    images: [
+      {
+        url: `${SITE_META.canonicalBase}assets/img/telemetry-hero.jpg`,
+        width: 1376,
+        height: 768,
+        alt: 'Arithmo-Edge: 20-ELO Rating Telemetry Hub constellation architecture',
+      },
+    ],
   },
 };
 

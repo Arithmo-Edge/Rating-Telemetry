@@ -18,41 +18,42 @@ import { GovernanceAndFaqSection } from '@/components/simulators/GovernanceAndFa
 import { FormulaBox } from '@/components/ui/FormulaBox';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { CopyButton } from '@/components/ui/CopyButton';
+import { buildCoreSchemaNodes, buildPageMetadata } from '@/data/seo-metadata';
 import {
   CardSparkVisual,
   TelemetryHeroShowcase,
   TelemetrySectionBanner,
 } from '@/components/ui/TelemetryVisuals';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'Arithmo-Edge: 20-ELO Rating Telemetry Hub | Olympiad Edge',
+  ogTitle: 'Arithmo-Edge: 20-ELO Rating Telemetry Hub | Olympiad Edge',
   description: ROUTES[0].description,
-  alternates: {
-    canonical: SITE_META.canonicalBase,
-  },
-};
+  path: '',
+  image: 'telemetry-hero.jpg',
+  imageAlt: 'Arithmo-Edge 20-ELO Rating Telemetry Hub Master Architecture',
+  keywords: [
+    '20-Track Taxonomy Matrix',
+    'Master Composite Simulator',
+    'Dynamic Expectation Engine',
+    '14 Federated Portals',
+  ],
+});
 
 export default function HomePage() {
+  const core = buildCoreSchemaNodes({
+    pageTitle: 'Arithmo-Edge: 20-ELO Rating Telemetry Hub | Olympiad Edge',
+    description: ROUTES[0].description,
+    path: '',
+    image: 'telemetry-hero.jpg',
+    imageCaption: 'Arithmo-Edge 20-ELO Rating Telemetry Hub constellation architecture',
+    mainEntityId: `${SITE_META.canonicalBase}#webapp`,
+  });
+
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
-      {
-        '@type': 'Organization',
-        '@id': `${SITE_META.canonicalBase}#organization`,
-        name: 'Olympiad Edge — Arithmo-Edge',
-        url: SITE_META.canonicalBase,
-        foundingDate: '2026',
-        sameAs: [
-          SITE_META.sourceRepo,
-          SITE_META.sisterPortals[0].url,
-          SITE_META.sisterPortals[1].url,
-        ],
-        founder: SITE_META.founders.map((f) => ({
-          '@type': 'Person',
-          name: f.name,
-          alternateName: f.handle,
-        })),
-      },
+      ...core.nodes,
       {
         '@type': 'Dataset',
         '@id': `${SITE_META.canonicalBase}#dataset`,
@@ -60,6 +61,15 @@ export default function HomePage() {
         description:
           'Complete deterministic non-monotonic 20-track Olympiad rating specification covering Core 15 Arena ELOs (#01–#15, with Tracks #11–#15 computed via Weighted (70/30) round(0.70 × Expert + 0.30 × General) at Seed 60), Track #16 Overall All-Rounder RMS (Seed 240.00), Track #17 Championship ELO (Seed 0 with 500-baseline 6-contest calibration), Track #18 Contribution ELO (General only), Track #19 HQ Merit (HQ staff only), and Track #20 Dual-Layer Academy ELO across 100 Canonical Ranks.',
         url: SITE_META.canonicalBase,
+        inLanguage: 'en-US',
+        creator: { '@id': core.orgId },
+        publisher: { '@id': core.orgId },
+        keywords: [
+          'TRK-01 to TRK-20',
+          'Weighted (70/30) Arena ELO',
+          'Non-Monotonic ELO',
+          '100 Canonical Ranks',
+        ],
       },
       {
         '@type': 'WebApplication',
@@ -67,7 +77,16 @@ export default function HomePage() {
         name: 'Arithmo-Edge 20-ELO Telemetry Console',
         applicationCategory: 'EducationalApplication',
         operatingSystem: 'Any',
+        browserRequirements: 'Requires JavaScript',
         url: SITE_META.canonicalBase,
+        description: ROUTES[0].description,
+        creator: { '@id': core.orgId },
+        publisher: { '@id': core.orgId },
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'USD',
+        },
         featureList: [
           'Staged Rollout Phase 1 (Dec 16–19, 2026): V1.0 launches Core Portal (#00), Public Standings (#07), Mixed Olympiad (#05) General Mode (TRK-05, Seed 200), 2–10p Arena Duels (1–120m), 15-min URL Direct Rival, and 12 Shadow Bots',
           'Staged Rollout Phase 2 (Dec 20, 2026): Expert Mode (TRK-10, Seed 0) activates full Math.round(0.70 × Expert + 0.30 × General) Weighted (70/30) Arena ELO alongside Arithmo Forge (Portal #10) 5-pillar problem authoring',
@@ -115,7 +134,7 @@ export default function HomePage() {
         <div className="grid grid-cols-1 lg:grid-cols-[1.12fr_0.88fr] items-stretch gap-8">
           <div className="flex flex-col justify-center gap-5">
             <div className="font-mono text-xs tracking-wider text-cyan-400">
-              OLYMPIAD EDGE · ARITHMO-EDGE.GITHUB.IO/RATING-TELEMETRY · CANONICAL TELEMETRY HUB
+              OLYMPIAD EDGE · https://release.arithmoedge.com/rating/ · CANONICAL TELEMETRY HUB
             </div>
             <h1 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-bold leading-[1.14] tracking-tight text-white [text-wrap:balance]">
               Arithmo-Edge: 20-ELO Rating Telemetry Hub

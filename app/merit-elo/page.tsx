@@ -14,27 +14,92 @@ import { HqAuditPipelineSimulator } from '@/components/simulators/HqAuditPipelin
 import { GovernanceAndFaqSection } from '@/components/simulators/GovernanceAndFaqSection';
 import { SettlementTimelineExplorer } from '@/components/simulators/SettlementTimelineExplorer';
 import { SectionHeading } from '@/components/ui/SectionHeading';
+import { buildCoreSchemaNodes, buildPageMetadata } from '@/data/seo-metadata';
 import {
   CardSparkVisual,
   SubpageHeroShowcase,
   TelemetrySectionBanner,
 } from '@/components/ui/TelemetryVisuals';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: '06. Contribution ELO, HQ Merit Ladder & Anti-Farm Shield',
   description: ROUTES[5].description,
-  alternates: {
-    canonical: `${SITE_META.canonicalBase}merit-elo/`,
-  },
-};
+  path: 'merit-elo/',
+  image: 'academy-merit.jpg',
+  imageAlt: 'Arithmo-Edge Contribution ELO (Track #18), HQ Merit Ladder (Track #19) & Anti-Farm Shield',
+  keywords: [
+    'Track #18 Contribution ELO',
+    'Track #19 HQ Merit Ladder',
+    'Mutual Exclusion TRK-18 vs TRK-19',
+    '12 Shadow Bots',
+    'Anti-Farm Shield',
+    'Prime Sovereign',
+    'Zero Pay-to-Win',
+  ],
+});
 
 export default function MeritEloPage() {
+  const core = buildCoreSchemaNodes({
+    pageTitle: '06. Contribution ELO, HQ Merit Ladder & Anti-Farm Shield',
+    description: ROUTES[5].description,
+    path: 'merit-elo/',
+    image: 'academy-merit.jpg',
+    imageCaption: 'Contribution Wallet, 5-Tier HQ Merit Ladder & Shadow Bot Anti-Farm Shield',
+    mainEntityId: `${SITE_META.canonicalBase}merit-elo/#webapp`,
+  });
+
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    name: '06. Contribution ELO, HQ Merit Ladder & Anti-Farm Shield',
-    url: `${SITE_META.canonicalBase}merit-elo/`,
-    description: ROUTES[5].description,
+    '@graph': [
+      ...core.nodes,
+      {
+        '@type': 'WebApplication',
+        '@id': `${core.pageUrl}#webapp`,
+        name: 'Contribution Wallet Estimator, HQ Merit Ladder & Anti-Farm Lock Tester',
+        applicationCategory: 'EducationalApplication',
+        operatingSystem: 'Any',
+        url: core.pageUrl,
+        description: ROUTES[5].description,
+        creator: { '@id': core.orgId },
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'USD',
+        },
+      },
+      {
+        '@type': 'DefinedTermSet',
+        '@id': `${core.pageUrl}#hq-ladder`,
+        name: '5-Tier HQ Merit Ladder (Track #19)',
+        hasDefinedTerm: HQ_MERIT_LADDER.map((t) => ({
+          '@type': 'DefinedTerm',
+          name: `${t.tier} (${t.threshold})`,
+          description: `${t.perk} — ${t.authority}`,
+        })),
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${core.pageUrl}#faq`,
+        mainEntity: [
+          {
+            '@type': 'Question',
+            name: 'Are Track #18 Contribution ELO and Track #19 HQ Merit ELO mutually exclusive?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Yes. Track #18 Contribution ELO is exclusively for General Members (Seed 0), while Track #19 HQ Merit ELO is exclusively for HQ Staff (Seed 100, zero backdated ELO). HQ contributions credit Track #19 directly without awarding Track #18.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'How does the 12 Shadow Bot Anti-Farm Shield work?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Across the 12 AI Shadow Bots (Spark BOT 380 to Apex BOT 3140), any bot whose ELO is strictly below the solver’s live Domain Arena ELO is locked as Unrated (Anti-Farm Active). Only bots with ELO greater than or equal to the solver’s live Domain Arena ELO are unlocked as 100% Rated.',
+            },
+          },
+        ],
+      },
+    ],
   };
 
   return (

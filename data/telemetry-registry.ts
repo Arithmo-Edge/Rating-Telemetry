@@ -26,7 +26,7 @@ export const SITE_META: SiteMeta = {
   brand: 'Arithmo-Edge',
   hubTitle: 'Arithmo-Edge: 20-ELO Rating Telemetry Hub',
   poweredBy: 'Olympiad Edge',
-  canonicalBase: 'https://arithmo-edge.github.io/Rating-Telemetry/',
+  canonicalBase: 'https://release.arithmoedge.com/rating/',
   sourceRepo: 'https://github.com/rayaantasnim/Rating-Telemetry',
   founders: [
     { name: 'Rayaan Tasnim', handle: '@rayaantasnim', role: 'Co-Founder & Core System Architect' },
@@ -35,12 +35,12 @@ export const SITE_META: SiteMeta = {
   sisterPortals: [
     {
       name: 'Contest-Portal',
-      url: 'https://arithmo-edge.github.io/Contest-Portal/',
+      url: 'https://release.arithmoedge.com/contest/',
       role: 'Live Arena Matchmaking & Timed Olympiad Rounds',
     },
     {
       name: 'Arithmo-Version',
-      url: 'https://arithmo-edge.github.io/Arithmo-Version/',
+      url: 'https://release.arithmoedge.com/version/',
       role: 'Release Telemetry, SDK Versioning & Changelog Ledger',
     },
   ],

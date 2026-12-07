@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://arithmo-edge.github.io/Rating-Telemetry/sitemap.xml
+Sitemap: https://release.arithmoedge.com/rating/sitemap.xml

@@ -9,27 +9,93 @@ import { AcademyClashSimulator } from '@/components/simulators/AcademyClashSimul
 import { GovernanceAndFaqSection } from '@/components/simulators/GovernanceAndFaqSection';
 import { FormulaBox } from '@/components/ui/FormulaBox';
 import { SectionHeading } from '@/components/ui/SectionHeading';
+import { buildCoreSchemaNodes, buildPageMetadata } from '@/data/seo-metadata';
 import {
   CardSparkVisual,
   SubpageHeroShowcase,
   TelemetrySectionBanner,
 } from '@/components/ui/TelemetryVisuals';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: '05. 20th Academy ELO: Dual-Layer Institutional Architecture (Track #20)',
   description: ROUTES[4].description,
-  alternates: {
-    canonical: `${SITE_META.canonicalBase}academy-elo/`,
-  },
-};
+  path: 'academy-elo/',
+  image: 'academy-merit.jpg',
+  imageAlt: 'Arithmo-Edge Track #20 Dual-Layer Institutional Academy ELO Architecture',
+  keywords: [
+    'Track #20 Academy ELO',
+    'Dual-Handle Isolation',
+    '@username-academyname',
+    'Group Academy ELO',
+    'Member Academy ELO',
+    'Rising Guild',
+    'Premier League',
+    'Sovereign Citadel',
+  ],
+});
 
 export default function AcademyEloPage() {
+  const core = buildCoreSchemaNodes({
+    pageTitle: '05. 20th Academy ELO: Dual-Layer Institutional Architecture (Track #20)',
+    description: ROUTES[4].description,
+    path: 'academy-elo/',
+    image: 'academy-merit.jpg',
+    imageCaption: 'Dual-Layer Institutional & Member Academy ELO Lattice (Track #20)',
+    mainEntityId: `${SITE_META.canonicalBase}academy-elo/#webapp`,
+  });
+
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    name: '05. 20th Academy ELO: Dual-Layer Institutional Architecture (Track #20)',
-    url: `${SITE_META.canonicalBase}academy-elo/`,
-    description: ROUTES[4].description,
+    '@graph': [
+      ...core.nodes,
+      {
+        '@type': 'WebApplication',
+        '@id': `${core.pageUrl}#webapp`,
+        name: '20th Academy ELO Dual-Layer Institutional & Clash Simulator',
+        applicationCategory: 'EducationalApplication',
+        operatingSystem: 'Any',
+        url: core.pageUrl,
+        description: ROUTES[4].description,
+        creator: { '@id': core.orgId },
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'USD',
+        },
+      },
+      {
+        '@type': 'DefinedTermSet',
+        '@id': `${core.pageUrl}#divisions`,
+        name: 'Group Academy ELO Divisions (Layer 1)',
+        hasDefinedTerm: ACADEMY_DIVISIONS.map((d) => ({
+          '@type': 'DefinedTerm',
+          name: `${d.num} · ${d.name}`,
+          description: `Group Academy ELO Band ${d.rangeLabel} (${d.capLabel})`,
+        })),
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${core.pageUrl}#faq`,
+        mainEntity: [
+          {
+            '@type': 'Question',
+            name: 'How does Dual-Handle Isolation protect personal ELO ratings?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Institutional handles (@username-academyname) are bound strictly to Inter-Academy Clashes, academy rosters, and internal Academy Contests, isolating personal @username matchmaking and rating history from institutional roster shifts.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'What happens to the 0.075× Member Academy ELO contribution when a member leaves an academy?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Member Academy ELO feeds 0.075× into Track #16 Overall All-Rounder ELO strictly while academy membership is active, and freezes immediately upon leaving or removal.',
+            },
+          },
+        ],
+      },
+    ],
   };
 
   return (

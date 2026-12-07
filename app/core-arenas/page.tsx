@@ -12,49 +12,95 @@ import { ArenaDomainDeepDive } from '@/components/simulators/ArenaDomainDeepDive
 import { SettlementTimelineExplorer } from '@/components/simulators/SettlementTimelineExplorer';
 import { FormulaBox } from '@/components/ui/FormulaBox';
 import { SectionHeading } from '@/components/ui/SectionHeading';
+import { buildCoreSchemaNodes, buildPageMetadata } from '@/data/seo-metadata';
 import {
   CardSparkVisual,
   SubpageHeroShowcase,
   TelemetrySectionBanner,
 } from '@/components/ui/TelemetryVisuals';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: '02. Core 15 Arena ELOs (5 Arenas × 3 Tiers)',
   description: ROUTES[1].description,
-  alternates: {
-    canonical: `${SITE_META.canonicalBase}core-arenas/`,
-  },
-};
+  path: 'core-arenas/',
+  image: 'core-arenas.jpg',
+  imageAlt: 'Arithmo-Edge Core 15 Arena ELOs — 5 Canonical Olympiad Disciplines × 3 Tiers',
+  keywords: [
+    'Number Theory ELO',
+    'Algebra ELO',
+    'Geometry ELO',
+    'Combinatorics ELO',
+    'Mixed Mathematical Olympiad ELO',
+    'Strict No-Mixed Policy',
+    'Provisional Boost',
+  ],
+});
 
 export default function CoreArenasPage() {
+  const core = buildCoreSchemaNodes({
+    pageTitle: '02. Core 15 Arena ELOs (5 Arenas × 3 Tiers)',
+    description:
+      'Core 15 non-monotonic Domain Arena ELO architecture governed by Weighted (70/30) Arena ELO = Math.round((0.70 × Expert ELO) + (0.30 × General ELO)) initialized at Seed 60, with a 3–4 contest Provisional Boost and anti-smurfing protections.',
+    path: 'core-arenas/',
+    image: 'core-arenas.jpg',
+    imageCaption: 'Core 15 Arena ELOs across 5 Canonical Olympiad Arenas × 3 Tiers',
+    mainEntityId: `${SITE_META.canonicalBase}core-arenas/#webapp`,
+  });
+
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    name: '02. Core 15 Arena ELOs (5 Arenas × 3 Tiers)',
-    url: `${SITE_META.canonicalBase}core-arenas/`,
-    description:
-      'Core 15 non-monotonic Domain Arena ELO architecture governed by Weighted (70/30) Arena ELO = Math.round((0.70 × Expert ELO) + (0.30 × General ELO)) initialized at Seed 60, with a 3–4 contest Provisional Boost and anti-smurfing protections. Staged Rollout: V1.0 (Dec 16–19, 2026) launches #05 Mixed General Mode (TRK-05, Seed 200); Dec 20 unlocks Expert Mode (TRK-10, Seed 0) & Arithmo Forge (#10); Mid-Jan – Mar 2027 sequentially unlocks #01–#04.',
-    mainEntity: {
-      '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'What is the canonical weighted formula for Tracks #11–#15 Domain Arena ELOs?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Domain Arena ELO is Weighted (70/30): Math.round((0.70 × Expert ELO) + (0.30 × General ELO)), prioritizing Olympiad deductive proof mastery (70%) alongside calculation speed (30%) for a baseline seed of 60.',
-          },
+    '@graph': [
+      ...core.nodes,
+      {
+        '@type': 'WebApplication',
+        '@id': `${core.pageUrl}#webapp`,
+        name: 'Core 15 Arena ELO & Head-to-Head Calculator',
+        applicationCategory: 'EducationalApplication',
+        operatingSystem: 'Any',
+        url: core.pageUrl,
+        description: ROUTES[1].description,
+        creator: { '@id': core.orgId },
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'USD',
         },
-        {
-          '@type': 'Question',
-          name: 'When do Mixed (#05), Expert Mode (TRK-10), and Subject Arenas #01–#04 unlock?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'V1.0 (Dec 16–19, 2026) launches Core Portal (#00) and #05 Mixed Mathematical Olympiad in General Mode only (TRK-05, Seed 200). On Dec 20, 2026, Expert Mode (TRK-10, Seed 0) unlocks alongside Arithmo Forge (#10). Throughout December 2026 only Mixed (#05) and custom seasonal contests run; from Mid-January to March 2027, Arenas #01 Number Theory, #02 Algebra, #03 Geometry, and #04 Combinatorics unlock one by one over a 2-month window.',
+      },
+      {
+        '@type': 'ItemList',
+        '@id': `${core.pageUrl}#arenas`,
+        name: '5 Canonical Arithmo-Edge Olympiad Arenas',
+        numberOfItems: CORE_FIVE_DOMAINS.length,
+        itemListElement: CORE_FIVE_DOMAINS.map((domain, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: `#${domain.num} ${domain.name}`,
+          description: `${domain.topics} (${domain.generalTrackNum} General, ${domain.expertTrackNum} Expert, ${domain.arenaTrackNum} Weighted Arena).`,
+        })),
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${core.pageUrl}#faq`,
+        mainEntity: [
+          {
+            '@type': 'Question',
+            name: 'What is the canonical weighted formula for Tracks #11–#15 Domain Arena ELOs?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Domain Arena ELO is Weighted (70/30): Math.round((0.70 × Expert ELO) + (0.30 × General ELO)), prioritizing Olympiad deductive proof mastery (70%) alongside calculation speed (30%) for a baseline seed of 60.',
+            },
           },
-        },
-      ],
-    },
+          {
+            '@type': 'Question',
+            name: 'When do Mixed (#05), Expert Mode (TRK-10), and Subject Arenas #01–#04 unlock?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'V1.0 (Dec 16–19, 2026) launches Core Portal (#00) and #05 Mixed Mathematical Olympiad in General Mode only (TRK-05, Seed 200). On Dec 20, 2026, Expert Mode (TRK-10, Seed 0) unlocks alongside Arithmo Forge (#10). Throughout December 2026 only Mixed (#05) and custom seasonal contests run; from Mid-January to March 2027, Arenas #01 Number Theory, #02 Algebra, #03 Geometry, and #04 Combinatorics unlock one by one over a 2-month window.',
+            },
+          },
+        ],
+      },
+    ],
   };
 
   return (
