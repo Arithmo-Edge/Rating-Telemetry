@@ -1,13 +1,13 @@
 # Arithmo-Edge: 20-ELO Rating Telemetry Hub
 
-[![Canonical Hub](https://img.shields.io/badge/Canonical%20Hub-arithmo--edge.github.io%2FRating--Telemetry-00f0ff?style=flat-square)](https://arithmo-edge.github.io/Rating-Telemetry/)
+[![Canonical Hub](https://img.shields.io/badge/Canonical%20Hub-arithmo--edge.github.io%2FRating--Telemetry-00f0ff?style=flat-square)](release.arithmoedge.com/rating)
 [![Powered By](https://img.shields.io/badge/Powered%20By-Olympiad%20Edge-8b5cf6?style=flat-square)](https://github.com/rayaantasnim/Rating-Telemetry)
-[![Standard](https://img.shields.io/badge/Integrity-Zero%20Pay--to--Win%2020--ELO-10b981?style=flat-square)](https://arithmo-edge.github.io/Rating-Telemetry/merit-elo/)
+[![Standard](https://img.shields.io/badge/Integrity-Zero%20Pay--to--Win%2020--ELO-10b981?style=flat-square)](release.arithmoedge.com/ratingmerit-elo/)
 
 Official telemetry specification, interactive simulation suite, and canonical documentation hub for the **Arithmo-Edge 20-ELO Rating System**, powered by **Olympiad Edge** and co-founded by **Rayaan Tasnim (`@rayaantasnim`)** and **Jalees Habib (`@jaleeshabib`)**.
 
-- **Live Canonical Hub:** [https://arithmo-edge.github.io/Rating-Telemetry/](https://arithmo-edge.github.io/Rating-Telemetry/)
-- **Source Repository:** [https://github.com/rayaantasnim/Rating-Telemetry](https://github.com/rayaantasnim/Rating-Telemetry)
+- **Live Canonical Hub:** [release.arithmoedge.com/rating](release.arithmoedge.com/rating)
+- **Source Repository:** [https://github.com/arithmo-edge/Rating-Telemetry](https://github.com/arithmo-edge/Rating-Telemetry)
 - **Sister Portals (14 Federated Portals · 1 Core + 13 Subsites):** [Contest-Portal](https://arithmo-edge.github.io/Contest-Portal/) · [Arithmo-Version](https://arithmo-edge.github.io/Arithmo-Version/)
 
 ---
@@ -128,7 +128,7 @@ Mutually exclusive with `Track #19`; measures academic and community contributio
 ## Edge Infrastructure, Local Development & Deployment
 
 - **Edge Stack (14 Federated Portals · 1 Core + 13 Subsites):** **GitHub Pages + Cloudflare Workers + Firebase** featuring **Zero GitHub Actions in Live Flow**, a **Cloudflare Worker Secret Vault**, and a **98% Firestore Read-Shield**.
-- **Offline CI Only:** GitHub Actions is reserved strictly for offline CI/CD builds (`.github/workflows/deploy.yml`) and Zero-PII data lake archival, publishing static assets to `https://arithmo-edge.github.io/Rating-Telemetry/`.
+- **Offline CI Only:** GitHub Actions is reserved strictly for offline CI/CD builds (`.github/workflows/deploy.yml`) and Zero-PII data lake archival, publishing static assets to `release.arithmoedge.com/rating`.
 
 ### Local Commands
 ```bash
